@@ -16,27 +16,21 @@ Most of the time when we work with a public study project, we will find that the
 
 ### B) Main Programs
 
-These programs correspond to the basic workflow steps that allow us to obtain the metadata and fastq files associated to our dataset of interest. 
-
-The following programs are:
-* download_metadata_ENA   
-* download_fastqs_ENA
+These programs correspond to the basic workflow steps that allow us to obtain the metadata and fastq files associated to our dataset of interest. The following programs correspond to the Main Programs group:
+* [Download Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Download-Metadata-ENA-Program)   
+* Download Fastqs ENA
 
 ### C) Control Check Programs
 
-These programs correspond to the control points of the workflow that allow us to check, verify and interpret the obtained associated files of our dataset of interest. They are designed to analyze the various files and provide help messages to assist the researcher during the curation process. 
-
-The following programs are:
-* check_metadata_ENA
-* check_fastqs_ENA
+These programs correspond to the control points of the workflow that allow us to check, verify and interpret the obtained associated files of our dataset of interest. They are designed to analyze the various files and provide help messages to assist the researcher during the curation process. The following programs correspond to the Control Check Programs group:
+* Check Metadata ENA
+* Check Fastqs ENA
 
 ### D) Optional Programs
 
-These programs correspond to extra workflow steps that can be really helpful in particular cases, but that are not allways required during the curation process depending on the dataset of interest. They provide further functionalities including merge and filtering of metadata tables, as well as, treatment of fastq files and associated metadata (copy, rename and merge). 
-
-The following programs are: 
-* merge_metadata
-* filter_metadata
-* make_treatment_template_ENA
-* treat_metadata_ENA
-* treat_fastqs
+These programs correspond to extra workflow steps that can be really helpful in particular cases, but that are not allways required during the curation process depending on the dataset of interest. They provide further functionalities including merge and filtering of metadata tables, as well as, treatment of fastq files and associated metadata (copy, rename and merge). The following programs correspond to the Optional Programs group:
+* [Merge Metadata](https://github.com/tbcgit/mtdctk/wiki/Merge-Metadata-Program)
+* Filter Metadata
+* Make Treatment Template ENA
+* Treat Metadata ENA
+* Treat Fastqs
