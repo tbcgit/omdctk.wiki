@@ -1,6 +1,6 @@
 ## Description
 
-The **download_metadata_ENA** program allows downloading the metadata associated with a ENA study project by collecting the information available in the ENA Browser and the data related to the project’s samples using the mg-tooolkit package (https://pypi.org/project/mg-toolkit/). It corresponds to the **Main Programs group**. 
+The **merge_metadata** program allows downloading the metadata associated with a ENA study project by collecting the information available in the ENA Browser and the data related to the project’s samples using the mg-tooolkit package (https://pypi.org/project/mg-toolkit/). It corresponds to the **Main Programs group**. 
 
 Three files will be generated:
 * PROJECT_ENA_browser.tsv
