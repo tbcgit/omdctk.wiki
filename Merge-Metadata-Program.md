@@ -1,6 +1,6 @@
 ## Description
 
-The **merge_metadata program** combines the ENA metadata previously obtained with the download_metadata_ENA program with the publication metadata. A left join will be carried out taking the PROJECT_ENA_metadata.tsv file as reference. After merging it will also analyse the values of the two provided merge columns by performing an intersection to check for the presence of non-common unique values. This program corresponds to the **Optional Programs group**.
+The **merge_metadata program** combines the ENA metadata previously obtained with the download_metadata_ENA program with the publication's metadata. A left join will be carried out taking the `PROJECT_ENA_metadata.tsv` file as reference. After merging it will also analyse the values of the two provided merge columns by performing an intersection to check for the presence of non-common unique values. This program corresponds to the **Optional Programs group**.
 
 **Input Elements:**
 | Input | Type | Description |
@@ -15,7 +15,7 @@ The **merge_metadata program** combines the ENA metadata previously obtained wit
 | `PROJECT_merged_metadata.tsv` | `File` | Merged Metadata Table  |
 
 
-The resulting `PROJECT_ENA_metadata.tsv` file is the one that will be used in the next workflow steps. 
+The resulting `PROJECT_ENA_metadata.tsv` file is the one that will be used in the next workflow steps. To get an idea of what the next step is, check the [workflow's diagram](https://github.com/tbcgit/mtdctk/wiki).
 
 ## Arguments
 
