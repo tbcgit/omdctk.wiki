@@ -41,6 +41,7 @@ The resulting `PROJECT_ENA_metadata.tsv` file is the one that will be used in th
 
 * Download metadata with plain text:  `download_metadata_ENA -p PRJEB10949 --plain_text`
 
-* Download metadata in the specified directory: `download_metadata_ENA -p PRJEB10949 -o /home/user/Desktop/PRJEB10949`
+* Download metadata in the specified directory: 
+`download_metadata_ENA -p PRJEB10949 -o /home/user/Desktop/PRJEB10949`
 
 
