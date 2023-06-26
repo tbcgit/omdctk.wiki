@@ -1,26 +1,18 @@
-# **Meta-Omics Dataset Curation Toolkit (MTD Curation Toolkit)**
+# **MTD Curation Toolkit**
 
 ## Overview
 
-MTD Curation Toolkit is a suite of programs designed for the download and curation of metadata and fastq files of public meta-omics datasets. Centered on the European Nucleotide Archive (ENA), this worflow provides a standardized framework intended to facilitate the arduous task of curating public meta-omics projects.
+Meta-Omics Dataset Curation Toolkit (**MTD Curation Toolkit**) is a suite of programs designed for the download and curation of metadata and fastq files of public meta-omics datasets. Centered on the European Nucleotide Archive (ENA), this worflow provides a standardized framework intended to facilitate the arduous task of curating public meta-omics projects.
 
 ## Implementation
 
-MTD Curation Toolkit is an open source dataset curation package implemented entirely in Python3 (>=3.10). The core functionality depends mainly on standard Python libraries, whereas other aesthetics options (termcolor and tabulate libraries) and functionalities (pandas, mg-toolkit and parfive libraries) are carried out by third-party open source Python libraries. MTD Curation Toolkit is implemented in a workflow fashion in which each program corresponds to a different curation step. Furthermore, it is single-dataset oriented meaning that it is intended to be run for each dataset independently.       
+MTD Curation Toolkit is an open source dataset curation package implemented entirely in Python3 (>=3.10). The core functionality depends mainly on standard Python libraries, whereas other aesthetics options (_termcolor_ and _tabulate_ libraries) and functionalities (_pandas_, _mg-toolkit_ and _parfive_ libraries) are carried out by third-party open source Python libraries. MTD Curation Toolkit is implemented in a workflow fashion in which each program corresponds to a different curation step. Furthermore, it is single dataset oriented meaning that it is intended to be run for each dataset independently.       
 
-## Dependencies
+## Workflow and Programs included in MTD Curation Toolkit
 
-### Module dependencies for downloading functionalities:
-`mg-toolkit parfive aioftp aiohttp`
+[Workflow image]
 
-### Module dependencies for aesthetic purposes:
-`termcolor tabulate tqdm`
-
-## Workflow and programs included in MTD Curation Toolkit
-
-
-
-### A) Explore the original publication
+### A) Explore the Original Publication
 
 Most of the time when we work with a public study project, we will find that there is little or no metadata available. In these case scenario, we will need to survey the original publication. In particular, the most relevant sections will be "Materials and Methods" (where a description of the datasets is usually provided) and "Supplementary Information" (where we can usually find tables of associated metadata, tables of quality control of the files, etc). Nevertheless, exploring the original publication is always useful  as it provides the necessary context for subsequent work. 
 
