@@ -1,0 +1,52 @@
+# **Meta-Omics Dataset Curation Toolkit (MTD Curation Toolkit)**
+
+## Overview
+
+MTD Curation Toolkit is a suite of programs designed for the download and curation of metadata and fastq files of public meta-omics datasets. Centered on the European Nucleotide Archive (ENA), this worflow provides a standardized framework intended to facilitate the arduous task of curating public meta-omics projects.
+
+## Implementation
+
+MTD Curation Toolkit is an open source dataset curation package implemented entirely in Python3 (>=3.10). The core functionality depends mainly on standard Python libraries, whereas other aesthetics options (termcolor and tabulate libraries) and functionalities (pandas, mg-toolkit and parfive libraries) are carried out by third-party open source Python libraries. MTD Curation Toolkit is implemented in a workflow fashion in which each program corresponds to a different curation step. Furthermore, it is single-dataset oriented meaning that it is intended to be run for each dataset independently.       
+
+## Dependencies
+
+### Module dependencies for downloading functionalities:
+`mg-toolkit parfive aioftp aiohttp`
+
+### Module dependencies for aesthetic purposes:
+`termcolor tabulate tqdm`
+
+## Workflow and programs included in MTD Curation Toolkit
+
+
+
+### A) Explore the original publication
+
+Most of the time when we work with a public study project, we will find that there is little or no metadata available. In these case scenario, we will need to survey the original publication. In particular, the most relevant sections will be "Materials and Methods" (where a description of the datasets is usually provided) and "Supplementary Information" (where we can usually find tables of associated metadata, tables of quality control of the files, etc). Nevertheless, exploring the original publication is always useful  as it provides the necessary context for subsequent work. 
+
+### B) Main Programs
+
+These programs correspond to the basic workflow steps that allow us to obtain the metadata and fastq files associated to our dataset of interest. 
+
+The following programs are:
+* download_metadata_ENA   
+* download_fastqs_ENA
+
+### C) Control Check Programs
+
+These programs correspond to the control points of the workflow that allow us to check, verify and interpret the obtained associated files of our dataset of interest. They are designed to analyze the various files and provide help messages to assist the researcher during the curation process. 
+
+The following programs are:
+* check_metadata_ENA
+* check_fastqs_ENA
+
+### D) Optional Programs
+
+These programs correspond to extra workflow steps that can be really helpful in particular cases, but that are not allways required during the curation process depending on the dataset of interest. They provide further functionalities including merge and filtering of metadata tables, as well as, treatment of fastq files and associated metadata (copy, rename and merge). 
+
+The following programs are: 
+* merge_metadata
+* filter_metadata
+* make_treatment_template_ENA
+* treat_metadata_ENA
+* treat_fastqs
