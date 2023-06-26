@@ -1,6 +1,6 @@
 ## Description
 
-The **merge_metadata program** combines the ENA metadata previously obtained with the download_metadata_ENA program with the publication's metadata. A left join will be carried out taking the `PROJECT_ENA_metadata.tsv` file as reference. After merging it will also analyse the values of the two provided merge columns by performing an intersection to check for the presence of non-common unique values. This program corresponds to the **Optional Programs group**.
+The **merge_metadata program** combines the ENA metadata previously obtained from the download_metadata_ENA program with the publication's metadata. A left join will be carried out taking the `PROJECT_ENA_metadata.tsv` file as reference. After merging it will also analyse the values of the two provided merge columns by performing an intersection to check for the presence of non-common unique values. This program corresponds to the **Optional Programs group**.
 
 **Input Elements:**
 | Input | Type | Description |
@@ -13,9 +13,10 @@ The **merge_metadata program** combines the ENA metadata previously obtained wit
 | Output | Type | Description |
 | --- | --- | --- |
 | `PROJECT_merged_metadata.tsv` | `File` | Merged Metadata Table  |
+| `Merge Columns Intersection Checks` | `stdout` | Results of the Merge Columns Intersection Analysis  |
 
 
-The resulting `PROJECT_ENA_metadata.tsv` file is the one that will be used in the next workflow steps. To get an idea of what the next step is, check the [workflow's diagram](https://github.com/tbcgit/mtdctk/wiki).
+The resulting `PROJECT_merged_metadata.tsv` file is the one that will be used in the next workflow steps. To get an idea of what the next step is, check the [workflow's diagram](https://github.com/tbcgit/mtdctk/wiki).
 
 ## Arguments
 
@@ -28,10 +29,10 @@ The resulting `PROJECT_ENA_metadata.tsv` file is the one that will be used in th
 | Parameter | Description |
 | --- | --- |
 | `-h, --help` | Show help message and exit. |
-| `-e, --ena_metadata_table` | Project Accession. Indicate ENA Study Accession. |
-| `-p, --publication_metadata_table` | Output Directory (Optional). Indicate the path to the Output Directory. Output files will be created in the current directory if not indicated. |
-| `-ec, --ena_merge_column` | Output Directory (Optional). Indicate the path to the Output Directory. Output files will be created in the current directory if not indicated. |
-| `-pc, --publication_merge_column` | Output Directory (Optional). Indicate the path to the Output Directory. Output files will be created in the current directory if not indicated. |
+| `-e, --ena_metadata_table` | ENA Metadata Table [Expected sep=TABS]. Indicate the path to the ENA Metadata Table file. |
+| `-p, --publication_metadata_table` | Publication Metadata Table [Expected sep=TABS]. Indicate the path to the Publication Metadata Table file. |
+| `-ec, --ena_merge_column` | ENA Merge Column. ENA Metadata Table column to be used for merging. |
+| `-pc, --publication_merge_column` | Publication Merge Column. Publication Metadata Table column to be used for merging. |
 | `-o, --output_directory` | Output Directory (Optional). Indicate the path to the Output Directory. Output files will be created in the current directory if not indicated. |
 | `-x, --plain_text` | Plain Text Mode (Optional). If indicated, it will enable Plain Text mode, and text will appear without colors. |
 | `-v, --version` | Show program's version number and exit. |
@@ -40,10 +41,13 @@ The resulting `PROJECT_ENA_metadata.tsv` file is the one that will be used in th
 
 **Commands:**
 
-* Download metadata with colored text:  `download_metadata_ENA -p PRJEB10949`
+* Merge metadata with colored text stdout:  
+`merge_metadata -e PRJEB10949_ENA_metadata.tsv -ec run_accession -p PRJEB10949_publication_example.tsv -pc run_accessions`
 
-* Download metadata with plain text:  `download_metadata_ENA -p PRJEB10949 --plain_text`
+* Merge metadata with plain text stdout:  
+`merge_metadata -e PRJEB10949_ENA_metadata.tsv -ec run_accession -p PRJEB10949_publication_example.tsv -pc run_accessions --plain_text`
 
-* Download metadata in the specified directory: `download_metadata_ENA -p PRJEB10949 -o /home/user/Desktop/PRJEB10949`
+* Merge metadata in the specified directory: 
+`merge_metadata -e PRJEB10949_ENA_metadata.tsv -ec run_accession -p PRJEB10949_publication_example.tsv -pc run_accessions -o /home/user/Desktop/PRJEB10949`
 
 
