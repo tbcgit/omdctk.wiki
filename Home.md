@@ -1,6 +1,6 @@
 ## Overview
 
-Meta-Omics Dataset Curation Toolkit (**MTD Curation Toolkit**) is a suite of programs designed for the download and curation of metadata and fastq files of public meta-omics datasets. Centered on the European Nucleotide Archive (ENA), this worflow provides a standardized framework intended to facilitate the arduous task of curating public meta-omics projects.
+Meta-Omics Dataset Curation Toolkit (**MTD Curation Toolkit**) is a suite of programs designed for the download and curation of metadata and fastq files of public meta-omics datasets. Centered on the European Nucleotide Archive (ENA), this workflow provides a standardized framework intended to facilitate the arduous task of curating public meta-omics projects.
 
 ## Implementation
 
