@@ -41,13 +41,10 @@ The resulting `PROJECT_merged_metadata.tsv` file is the one that will be used in
 
 **Commands:**
 
-* Merge metadata with colored text stdout:  
-`merge_metadata -e PRJEB10949_ENA_metadata.tsv -ec run_accession -p PRJEB10949_publication_example.tsv -pc run_accessions`
+* Merge metadata with colored text stdout: `merge_metadata -e PRJEB10949_ENA_metadata.tsv -ec run_accession -p PRJEB10949_publication_example.tsv -pc run_accessions`
 
-* Merge metadata with plain text stdout:  
-`merge_metadata -e PRJEB10949_ENA_metadata.tsv -ec run_accession -p PRJEB10949_publication_example.tsv -pc run_accessions --plain_text`
+* Merge metadata with plain text stdout: `merge_metadata -e PRJEB10949_ENA_metadata.tsv -ec run_accession -p PRJEB10949_publication_example.tsv -pc run_accessions --plain_text`
 
-* Merge metadata in the specified directory: 
-`merge_metadata -e PRJEB10949_ENA_metadata.tsv -ec run_accession -p PRJEB10949_publication_example.tsv -pc run_accessions -o /home/user/Desktop/PRJEB10949`
+* Merge metadata in the specified directory: `merge_metadata -e PRJEB10949_ENA_metadata.tsv -ec run_accession -p PRJEB10949_publication_example.tsv -pc run_accessions -o /home/user/Desktop/PRJEB10949`
 
 
