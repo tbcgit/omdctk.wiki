@@ -1,11 +1,18 @@
 ## Description
 
-The **download_metadata_ENA** program allows downloading the metadata associated with a ENA study project by collecting the information available in the ENA Browser and the data related to the project’s samples using the mg-tooolkit package (https://pypi.org/project/mg-toolkit/). It corresponds to the **Main Programs group**. 
+The **download_metadata_ENA** program allows downloading the metadata associated with a ENA study project by collecting the information available in the ENA Browser and the data related to the project’s samples using the mg-tooolkit package (https://pypi.org/project/mg-toolkit/). A left join will be carried out taking the `PROJECT_ENA_browser.tsv` file as reference. This program corresponds to the **Main Programs group**. 
 
-Three files will be generated:
-* PROJECT_ENA_browser.tsv
-* PROJECT_mg-toolkit.tsv
-* PROJECT_ENA_metadata.tsv
+**Input Elements:**
+| Input | Type | Description |
+| --- | --- | --- |
+| `PROJECT` | `Parameter` | ENA Project Accession |
+
+**Output Elements:**
+| Output | Type | Description |
+| --- | --- | --- |
+| `PROJECT_ENA_browser.tsv` | `File` | ENA Technical Metadata (ENA Browser)  |
+| `PROJECT_mg-toolkit.tsv` | `File` | ENA Samples Metadata (mg-toolkit)  |
+| `PROJECT_ENA_metadata.tsv` | `File` | ENA Metadata Table  |
 
 The resulting `PROJECT_ENA_metadata.tsv` file is the one that will be used in the next workflow steps. 
 
