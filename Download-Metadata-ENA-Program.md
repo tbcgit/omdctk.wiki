@@ -14,7 +14,8 @@ The **download_metadata_ENA** program allows downloading the metadata associated
 | `PROJECT_mg-toolkit.tsv` | `File` | ENA Samples Metadata (mg-toolkit)  |
 | `PROJECT_ENA_metadata.tsv` | `File` | ENA Metadata Table  |
 
-The resulting `PROJECT_ENA_metadata.tsv` file is the one that will be used in the next workflow steps. 
+The resulting `PROJECT_ENA_metadata.tsv` file is the one that will be used in the next workflow steps. To get an idea of what the next step is, check the [workflow's diagram](https://github.com/tbcgit/mtdctk/wiki).
+
 
 ## Arguments
 
