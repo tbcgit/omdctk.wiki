@@ -34,10 +34,10 @@ Furthermore, there is an optional extra function:
 **Usage:**
 ```
 check_metadata_ENA [-h] -t METADATA_TABLE
-                          [-c {fastq_ftp,fastq_aspera,fastq_galaxy,submitted_ftp,submitted_aspera,submitted_galaxy}]
-                          [-p FASTQ_PATTERN] [-s SAMPLE_COLUMN]
-                          [-e EXTRA_COLUMNS_STATS [EXTRA_COLUMNS_STATS ...]]
-                          [-x] [-v]
+                   [-c {fastq_ftp,fastq_aspera,fastq_galaxy,submitted_ftp,submitted_aspera,submitted_galaxy}]
+                   [-p FASTQ_PATTERN] [-s SAMPLE_COLUMN]
+                   [-e EXTRA_COLUMNS_STATS [EXTRA_COLUMNS_STATS ...]]
+                   [-x] [-v]
 ```
 
 **Options:**
