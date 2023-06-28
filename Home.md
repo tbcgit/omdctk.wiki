@@ -23,7 +23,7 @@ These programs correspond to the basic workflow steps that allow us to obtain th
 ### C) Control Check Programs
 
 These programs correspond to the control points of the workflow that allow us to check, verify and interpret the obtained associated files of our dataset of interest. They are designed to analyze the various files and provide help messages to assist the researcher during the curation process. The following programs correspond to the Control Check Programs group:
-* [Check Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Check-Metadata-ENA)
+* [Check Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Check-Metadata-ENA-Program)
 * Check Fastqs ENA
 
 ### D) Optional Programs
