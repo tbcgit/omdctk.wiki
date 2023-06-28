@@ -57,7 +57,11 @@ download_fastqs_ENA -i filtered_PRJEB10949_merged_metadata.tsv --plain_text
 ```
 * Download fastqs from URLs TXT file: 
 ```
-download_fastqs_ENA -i PRJEB10949_error_report_urls.txt
+download_fastqs_ENA -i PRJEB10949_error_report_urls.txt -m LINKS
+```
+* Download fastqs from Metadata Table using "submitted_ftp" instead of the default "fastq_ftp" as ENA Download Column: 
+```
+download_fastqs_ENA -i filtered_PRJEB10949_merged_metadata.tsv -c submitted_ftp
 ```
 * Download 10 fastqs simultaneously instead of 5 from Metadata Table : 
 ```
