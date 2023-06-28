@@ -20,7 +20,7 @@ Furthermore, there is an optional extra function:
 **Input Elements:**
 | Input | Type | Description |
 | --- | --- | --- |
-| `PROJECT_metadata.tsv`  | `File` | One of the Metadata Tables generated in the different steps of the workflow by download_metadata_ENA program (`PROJECT_ENA_metadata.tsv`), merge_metadata program (`PROJECT_merged_metadata.tsv`) or filter_metadata program (`PROJECT_filtered_metadata.tsv`)|
+| `PROJECT_metadata.tsv`  | `File` | Metadata Table. One of the Metadata Tables generated in the different steps of the workflow by download_metadata_ENA program (`PROJECT_ENA_metadata.tsv`), merge_metadata program (`PROJECT_merged_metadata.tsv`) or filter_metadata program (`PROJECT_filtered_metadata.tsv`)|
 
 
 
