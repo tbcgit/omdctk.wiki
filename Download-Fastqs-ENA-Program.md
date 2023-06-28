@@ -73,6 +73,6 @@ download_fastqs_ENA -i filtered_PRJEB10949_merged_metadata.tsv --parfive_verbose
 ```
 * Download fastqs from Metadata Table in the specified directory: 
 ```
-download_fastqs_ENA -i filtered_PRJEB10949_merged_metadata.tsv -o /home/user/Desktop/PRJEB10949
+download_fastqs_ENA -i filtered_PRJEB10949_merged_metadata.tsv -o downloads
 ```
 
