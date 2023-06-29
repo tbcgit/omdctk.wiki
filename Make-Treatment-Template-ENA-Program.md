@@ -73,7 +73,7 @@ make_treatment_template_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d downlo
 ```
 * Make Treatment Template using "fq.gz" instead of the default "fastq.gz" Fastq Pattern: 
 ```
-make_treatment_template_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d downloads -p ".fq.gz" -r1 "_1.fq.gz" -r2 "_2.fq.gz"
+make_treatment_template_ENA -t PROJECT_metadata_files_other_fastq_extension.tsv -d downloads -p ".fq.gz" -r1 "_1.fq.gz" -r2 "_2.fq.gz"
 ```
 * Make Treatment Template including extra sample column candidate: 
 ```
