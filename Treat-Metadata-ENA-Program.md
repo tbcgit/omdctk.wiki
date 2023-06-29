@@ -15,16 +15,15 @@ The resulting `PROJECT_treated_metadata.tsv` file will have the following struct
 * **Treatment Template derived columns**. The following columns are:
     * `Final Sample Name`. The "final_files_sample_name" column indicates the sample names of the final treated fastq files. 
 
-    * `Original Sample Name`. The "original_files_sample_names" column indicates the sample names of the original fastq files. This names are determined based in a sample name separator (-sep parameter), a sample name separator appearence (-n_sep parameter) and the associated Fastq Pattern (-p parameter). For example, for a file named "accession_1.fastq.gz" using -sep="_" and -n_sep=1 we would get "accession" as the original file sample name. In the case of SINGLE fastq files without the separator, the program will try to get original sample name by removing the Fastq Patten. For example, for a file named "accession.fastq.gz" and -p=".fastq.gz" we would get "accession" as the original file sample name. 
+    * `Original Sample Name`. The "original_files_sample_names" column indicates the sample names of the original fastq files. This names are determined based in a sample name separator (-sep parameter), a sample name separator appearence (-n_sep parameter) and the associated Fastq Pattern (-p parameter). For example, for a file named "accession_1.fastq.gz" using -sep="_" and -n_sep=1 we would get "accession" as the original file sample name. In the case of SINGLE fastq files without a separator, the program will try to get original sample name by removing the Fastq Patten. For example, for a file named "accession.fastq.gz" and -p=".fastq.gz" we would get "accession" as the original file sample name. 
 
     * `Treatment Sample Name`. The "treatment_sample_name" column indicates the sample name provided in the the "sample_name" column of the Treatment Template.
 
-    * `Treatment Fastq Type`. The "treatment_fastq_type" column indicates the different fastq types(pair1, pair2 or single) associated to the final sample names as represented in the Treatment Template.  
-
+    * `Treatment Fastq Type`. The "treatment_fastq_type" column indicates the different fastq types (pair1, pair2 or single) associated to the final sample names as represented in the Treatment Template.  
  
 * **Metadata Table derived columns**. This will include the merged metadata for the different columns of the Metadata Table. Except for some unnecessary metadata columns that are not included in the final `PROJECT_treated_metadata.tsv` file (nominal_length, read_count, base_count,  fastq_bytes, fastq_md5, fastq_ftp, fastq_aspera, fastq_galaxy, submitted_bytes, submitted_md5, submitted_ftp, submitted_aspera, submitted_galaxy, submitted_format, sra_bytes, sra_md5, sra_ftp, sra_aspera, sra_galaxy, cram_index_ftp, cram_index_aspera, cram_index_galaxy, nominal_sdev, Read depth).
 
-When combining information for a final sample name, if multiple different values are found these will be separated by a semicolon (;) and the program will generate a warning report that should be used to check possible metadata inconsistencies. In some cases, the program will ignore this circumstance as they are interpreted as a not problematic expected situation (sample_accession, secondary_sample_accession, experiment_accession, run_accession, library_name, experiment_title, experiment_alias, run_alias, sample_alias, broker_name, sample_title, first_public, last_updated, ENA-FIRST-PUBLIC, ENA-LAST-UPDATE, first_created). More non problematic columns can be provided using the Extra No Warning Columns option (-e parameter). 
+When combining information for a final sample name, if multiple different values are found these will be separated by a semicolon (;) and the program will generate a warning report that should be used to check possible metadata inconsistencies. In some cases, the program will ignore this circumstance as they are interpreted as a non problematic expected situation (sample_accession, secondary_sample_accession, experiment_accession, run_accession, library_name, experiment_title, experiment_alias, run_alias, sample_alias, broker_name, sample_title, first_public, last_updated, ENA-FIRST-PUBLIC, ENA-LAST-UPDATE, first_created). More non problematic columns can be provided using the Extra No Warning Columns option (-e parameter). 
 
 **Input Elements:**
 | Input | Type | Description |
@@ -38,7 +37,7 @@ When combining information for a final sample name, if multiple different values
 | `PROJECT_treated_metadata.tsv` | `File` | Treated Metadata Table |
 | `warnings_report.tsv` | `File` | Warnings Report. Only produced if possible metadata inconsistencies were detected. |
 
-The resulting `PROJECT_treated_metadata.tsv` file will be used in the next workflow steps. To get an idea of what the next step is, check the [workflow's diagram](https://github.com/tbcgit/mtdctk/wiki).
+The resulting `PROJECT_treated_metadata.tsv` file will be used in the next steps. To get an idea of what the next step is, check the [workflow's diagram](https://github.com/tbcgit/mtdctk/wiki).
 
 ## Arguments
 
@@ -61,7 +60,7 @@ treat_metadata_ENA [-h] -m METADATA_TABLE -t TREATMENT_TEMPLATE
 | `-c, --ena_download_column` | ENA Download Column (Optional) [Default:fastq_ftp]. Indicate the ENA Metadata Table column that was used to download Fastq files. Permitted options are {fastq_ftp, fastq_aspera, fastq_galaxy, submitted_ftp, submitted_aspera, submitted_galaxy}.|
 | `-e, --extra_no_warning_columns` | Extra No Warning Columns (Optional). Indicate the column names of the Metadata Table that can be safely merged without warning. Provide column names separated by spaces (If a column name has spaces, quote it). |
 | `-sep, --sample_name_sep` | Sample Name separator (Optional). Indicate sample name separator for "fastq_file_name" column in Treatment Template [Default="_"]. |
-| `-n_sep, --sample_name_sep_appereance` | Sample Name separator Appereance (Optional). Indicate by which appereance of the separator the file name can be divided in sample_name + rest [Default=1 appereance].|
+| `-n_sep, --sample_name_sep_appearance` | Sample Name separator appearance (Optional). Indicate by which appearance of the separator the file name can be divided in sample_name + rest [Default=1 appearance].|
 | `-p, --fastq_pattern` | Fastq File Pattern (Optional) [Default:".fastq.gz"]. Indicate the pattern to identify Fastq files. |
 | `-r1, --r1_pattern` | R1 File Pattern (Optional) [Default:"_1.fastq.gz"]. Indicate the pattern to identify R1 PAIRED Fastq files. |
 | `-r2, --r2_pattern` | R2 File Pattern (Optional) [Default:"_2.fastq.gz"]. Indicate the pattern to identify R2 PAIRED Fastq files. |
@@ -87,15 +86,15 @@ treat_metadata_ENA -t treatment_template_filtered_PRJEB10949_merged_metadata_exa
 ```
 * Treat Metadata using "fq.gz" instead of the default "fastq.gz" Fastq Pattern: 
 ```
-treat_metadata_ENA -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -m filtered_PRJEB10949_merged_metadata.tsv -p ".fq.gz" -r1 "_1.fq.gz" -r2 "_2.fq.gz"
+treat_metadata_ENA -t treatment_template_PROJECT_metadata_files_other_fastq_extension.tsv -m PROJECT_metadata_files_other_fastq_extension.tsv -p ".fq.gz" -r1 "_1.fq.gz" -r2 "_2.fq.gz"
 ```
 * Treat Metadata using "submitted_ftp" instead of the default "fastq_ftp" as ENA Download Column:
 ```
-treat_metadata_ENA -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -m filtered_PRJEB10949_merged_metadata.tsv -c submitted_ftp
+treat_metadata_ENA -t treatment_template_PROJECT_metadata_submitted_ftp.tsv -m PROJECT_metadata_submitted_ftp.tsv -c submitted_ftp
 ```
 * Treat Metadata using sep="." and n_sep=2 instead of the defaults:
 ```
-treat_metadata_ENA -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -m filtered_PRJEB10949_merged_metadata.tsv -sep "." -n_sep 2
+treat_metadata_ENA -t treatment_template_PROJECT_metadata_sep_point_nsep_2.tsv -m PROJECT_metadata_sep_point_nsep_2.tsv -sep "." -n_sep 2
 ```
 * Treat Metadata and save results in the specified directory:
 ```
