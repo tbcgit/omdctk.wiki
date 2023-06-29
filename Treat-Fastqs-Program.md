@@ -44,7 +44,7 @@ treat_fastqs [-h] -t TREATMENT_TEMPLATE -i INPUT_DIRECTORY -o OUTPUT_DIRECTORY
 | `-h, --help` | Show help message and exit. |
 | `-t, --treatment_template` | Treatment Template [Expected sep=TABS]. Indicate the path to the Treatment Template file. |
 | `-i, --input_directory` | Input Directory. Indicate the path to the Input Directory with the Fastq files to treat.|
-| `-o, --output_directory` | Output Directory. Indicate the path to the Output Directory to save the resulting files.|
+| `-o, --output_directory` | Output Directory. Indicate the path to the Output Directory to save the resulting treated Fastq files.|
 | `-p, --fastq_pattern` | Fastq File Pattern (Optional) [Default:".fastq.gz"]. Indicate the pattern to identify Fastq files. |
 | `-r1, --r1_pattern` | R1 File Pattern (Optional) [Default:"_1.fastq.gz"]. Indicate the pattern to identify R1 PAIRED Fastq files. |
 | `-r2, --r2_pattern` | R2 File Pattern (Optional) [Default:"_2.fastq.gz"]. Indicate the pattern to identify R2 PAIRED Fastq files. |
