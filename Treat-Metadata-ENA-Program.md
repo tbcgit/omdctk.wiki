@@ -15,7 +15,7 @@ The resulting `PROJECT_treated_metadata.tsv` file will have the following struct
 * **Treatment Template derived columns**. The following columns are:
     * `Final Sample Name`. The "final_files_sample_name" column indicates the sample names of the final treated fastq files. 
 
-    * `Original Sample Name`. The "original_files_sample_names" column indicates the sample names of the original fastq files. This names are determined based in a sample name separator (-sep parameter), a sample name separator appearence (-n_sep parameter) and the associated fastq pattern (-p parameter). 
+    * `Original Sample Name`. The "original_files_sample_names" column indicates the sample names of the original fastq files. This names are determined based in a sample name separator (-sep parameter), a sample name separator appearence (-n_sep parameter) and the associated Fastq Pattern (-p parameter). For example, for a file named "accession_1.fastq.gz" using -sep="_" and -n_sep=1 we would get "accession" as the original file sample name. In the case of SINGLE fastq files without the separator, the program will try to get original sample name by removing the Fastq Patten. For example, for a file named "accession.fastq.gz" and -p=".fastq.gz" we would get "accession" as the original file sample name. 
 
     * `Treatment Sample Name`. The "treatment_sample_name" column indicates the sample name provided in the the "sample_name" column of the Treatment Template.
 
@@ -24,60 +24,48 @@ The resulting `PROJECT_treated_metadata.tsv` file will have the following struct
  
 * **Metadata Table derived columns**. This will include the merged metadata for the different columns of the Metadata Table. Except for some unnecessary metadata columns that are not included in the final `PROJECT_treated_metadata.tsv` file (nominal_length, read_count, base_count,  fastq_bytes, fastq_md5, fastq_ftp, fastq_aspera, fastq_galaxy, submitted_bytes, submitted_md5, submitted_ftp, submitted_aspera, submitted_galaxy, submitted_format, sra_bytes, sra_md5, sra_ftp, sra_aspera, sra_galaxy, cram_index_ftp, cram_index_aspera, cram_index_galaxy, nominal_sdev, Read depth).
 
-When combining information for a final sample name, if multiple different values are found these will be separated by a semicolon(;). In some cases, the program will ignore this circumstance as they are interpreted as a not problematic expected situation ('sample_accession', 'secondary_sample_accession', 'experiment_accession', 
-                                  'run_accession', 'library_name', 'experiment_title', 'experiment_alias', 
-                                  'run_alias', 'sample_alias', 'broker_name','sample_title', 'first_public',
-                                  'last_updated', 'ENA-FIRST-PUBLIC', 'ENA-LAST-UPDATE', 'first_created')
-
-
-this program checks if there are metadata columns by final sample names that present multiple values
-
-
-
-
-
-
-
-Warnings(if there is more than 1 value after merging): EXTRA_NO_WARNING_COLUMNS y DEFAULT_ENA_NO_WARNING_COLUMNS
-
-warning_report_4_treated_PROJECT.tsv
-
-
-
-
+When combining information for a final sample name, if multiple different values are found these will be separated by a semicolon (;) and the program will generate a warning report that should be used to check possible metadata inconsistencies. In some cases, the program will ignore this circumstance as they are interpreted as a not problematic expected situation (sample_accession, secondary_sample_accession, experiment_accession, run_accession, library_name, experiment_title, experiment_alias, run_alias, sample_alias, broker_name, sample_title, first_public, last_updated, ENA-FIRST-PUBLIC, ENA-LAST-UPDATE, first_created). More non problematic columns can be provided using the Extra No Warning Columns option (-e parameter). 
 
 **Input Elements:**
 | Input | Type | Description |
 | --- | --- | --- |
-| `PROJECT_treatment_template.tsv`  | `File` |  Final Curated Treatment Template   |
-| `/directory/path/input` | `Directory` | Downloaded Fastqs Directory |
-| `/directory/path/output` | `Directory` | Treated Fastqs Directory |
+| `PROJECT_metadata.tsv`  | `File` |  Metadata Table. One of the Metadata Tables generated in the different steps of the workflow by download_metadata_ENA program (`PROJECT_ENA_metadata.tsv`), merge_metadata program (`PROJECT_merged_metadata.tsv`) or filter_metadata program (`PROJECT_filtered_metadata.tsv`)   |
+| `PROJECT_treatment_template.tsv` | `File` | Final Curated Treatment Template |
 
 **Output Elements:**
 | Output | Type | Description |
 | --- | --- | --- |
-| `sample.fastq.gz` | `Files` | Various Treated Fastq Files |
+| `PROJECT_treated_metadata.tsv` | `File` | Treated Metadata Table |
+| `warnings_report.tsv` | `File` | Warnings Report. Only produced if possible metadata inconsistencies were detected. |
 
-The resulting fastq files are the ones that will be used in the next workflow steps. To get an idea of what the next step is, check the [workflow's diagram](https://github.com/tbcgit/mtdctk/wiki).
+The resulting `PROJECT_treated_metadata.tsv` file will be used in the next workflow steps. To get an idea of what the next step is, check the [workflow's diagram](https://github.com/tbcgit/mtdctk/wiki).
 
 ## Arguments
 
 **Usage:**
 ```
-treat_fastqs [-h] -t TREATMENT_TEMPLATE -i INPUT_DIRECTORY -o OUTPUT_DIRECTORY 
-             [-p FASTQ_PATTERN] [-r1 R1_PATTERN] [-r2 R2_PATTERN] [-x] [-v]
+treat_metadata_ENA [-h] -m METADATA_TABLE -t TREATMENT_TEMPLATE 
+                   [-c {fastq_ftp,fastq_aspera,fastq_galaxy,submitted_ftp,submitted_aspera,submitted_galaxy}]
+                   [-e EXTRA_NO_WARNING_COLUMNS [EXTRA_NO_WARNING_COLUMNS ...]] 
+                   [-sep SAMPLE_NAME_SEP] [-n_sep SAMPLE_NAME_SEP_APPEREANCE] 
+                   [-p FASTQ_PATTERN] [-r1 R1_PATTERN] [-r2 R2_PATTERN]
+                   [-o OUTPUT_DIRECTORY] [-x] [-v]
 ```
 **Options:**
 
 | Parameter | Description |
 | --- | --- |
 | `-h, --help` | Show help message and exit. |
+| `-m, --metadata_table` | Metadata Table [Expected sep=TABS]. Indicate the path to the Metadata Table file. |
 | `-t, --treatment_template` | Treatment Template [Expected sep=TABS]. Indicate the path to the Treatment Template file. |
-| `-i, --input_directory` | Input Directory. Indicate the path to the Input Directory with the Fastq files to treat.|
-| `-o, --output_directory` | Output Directory. Indicate the path to the Output Directory to save the resulting files.|
+| `-c, --ena_download_column` | ENA Download Column (Optional) [Default:fastq_ftp]. Indicate the ENA Metadata Table column that was used to download Fastq files. Permitted options are {fastq_ftp, fastq_aspera, fastq_galaxy, submitted_ftp, submitted_aspera, submitted_galaxy}.|
+| `-e, --extra_no_warning_columns` | Extra No Warning Columns (Optional). Indicate the column names of the Metadata Table that can be safely merged without warning. Provide column names separated by spaces (If a column name has spaces, quote it). |
+| `-sep, --sample_name_sep` | Sample Name separator (Optional). Indicate sample name separator for "fastq_file_name" column in Treatment Template [Default="_"]. |
+| `-n_sep, --sample_name_sep_appereance` | Sample Name separator Appereance (Optional). Indicate by which appereance of the separator the file name can be divided in sample_name + rest [Default=1 appereance].|
 | `-p, --fastq_pattern` | Fastq File Pattern (Optional) [Default:".fastq.gz"]. Indicate the pattern to identify Fastq files. |
 | `-r1, --r1_pattern` | R1 File Pattern (Optional) [Default:"_1.fastq.gz"]. Indicate the pattern to identify R1 PAIRED Fastq files. |
 | `-r2, --r2_pattern` | R2 File Pattern (Optional) [Default:"_2.fastq.gz"]. Indicate the pattern to identify R2 PAIRED Fastq files. |
+| `-o, --output_directory` | Output Directory. Indicate the path to the Output Directory to save the resulting files.|
 | `-x, --plain_text` | Plain Text Mode (Optional). If indicated, it will enable Plain Text mode, and text will appear without colors. |
 | `-v, --version` | Show program's version number and exit. |
 
@@ -85,15 +73,31 @@ treat_fastqs [-h] -t TREATMENT_TEMPLATE -i INPUT_DIRECTORY -o OUTPUT_DIRECTORY
 
 **Commands:**
 
-* Treat Fastqs with colored text stdout: 
+* Treat Metadata with colored text stdout: 
 ```
-treat_fastqs -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -i downloads -o treated_files
+treat_metadata_ENA -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -m filtered_PRJEB10949_merged_metadata.tsv 
 ```
-* Treat Fastqs with plain text stdout: 
+* Treat Metadata with plain text stdout: 
 ```
-treat_fastqs -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -i downloads -o treated_files --plain_text
+treat_metadata_ENA -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -m filtered_PRJEB10949_merged_metadata.tsv --plain_text
 ```
-* Treat Fastqs using "fq.gz" instead of the default "fastq.gz" Fastq Pattern: 
+* Treat Metadata indicating extra no warning columns: 
 ```
-treat_fastqs -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -i downloads -o treated_files -p ".fq.gz" -r1 "_1.fq.gz" -r2 "_2.fq.gz"
+treat_metadata_ENA -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -m filtered_PRJEB10949_merged_metadata.tsv --extra_no_warning_columns Run Sample run_accessions run_label 
+```
+* Treat Metadata using "fq.gz" instead of the default "fastq.gz" Fastq Pattern: 
+```
+treat_metadata_ENA -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -m filtered_PRJEB10949_merged_metadata.tsv -p ".fq.gz" -r1 "_1.fq.gz" -r2 "_2.fq.gz"
+```
+* Treat Metadata using "submitted_ftp" instead of the default "fastq_ftp" as ENA Download Column:
+```
+treat_metadata_ENA -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -m filtered_PRJEB10949_merged_metadata.tsv -c submitted_ftp
+```
+* Treat Metadata using sep="." and n_sep=2 instead of the defaults:
+```
+treat_metadata_ENA -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -m filtered_PRJEB10949_merged_metadata.tsv -sep "." -n_sep 2
+```
+* Treat Metadata and save results in the specified directory:
+```
+treat_metadata_ENA -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -m filtered_PRJEB10949_merged_metadata.tsv -o /home/user/Desktop/PRJEB10949
 ```
