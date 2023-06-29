@@ -59,7 +59,7 @@ filter_metadata -t PRJEB10949_merged_metadata.tsv -f PRJEB10949_filterfile_examp
 ```
 filter_metadata -t PRJEB10949_merged_metadata.tsv -f PRJEB10949_filterfile_example.tsv --plain_text
 ```
-* Filter metadata in the specified directory: 
+* Filter metadata and save results in the specified directory: 
 ```
 filter_metadata -t PRJEB10949_merged_metadata.tsv -f PRJEB10949_filterfile_example.tsv -o /home/user/Desktop/PRJEB10949
 ```
