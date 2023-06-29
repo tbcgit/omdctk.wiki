@@ -79,7 +79,7 @@ make_treatment_template_ENA -t PROJECT_metadata_files_other_fastq_extension.tsv 
 ```
 make_treatment_template_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d downloads --extra_sample_columns sample_column
 ```
-* Make Treatment Template in the specified directory: 
+* Make Treatment Template and save results in the specified directory: 
 ```
 make_treatment_template_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d downloads -o /home/user/Desktop/PRJEB10949
 ```
