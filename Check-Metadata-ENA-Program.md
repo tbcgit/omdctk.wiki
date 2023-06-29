@@ -73,3 +73,7 @@ check_metadata_ENA -t PRJEB10949_merged_metadata.tsv -s sample_column
 ```
 check_metadata_ENA -t PRJEB10949_merged_metadata.tsv -e tissue "common name"
 ```
+* Check metadata using "submitted_ftp" instead of the default "fastq_ftp" as ENA Download Column:
+```
+check_metadata_ENA -t PRJEB10949_merged_metadata.tsv -c submitted_ftp
+```
