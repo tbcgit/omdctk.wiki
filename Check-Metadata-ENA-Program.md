@@ -46,7 +46,7 @@ check_metadata_ENA [-h] -t METADATA_TABLE
 | --- | --- |
 | `-h, --help` | Show help message and exit. |
 | `-t, --metadata_table` | Metadata Table [Expected sep=TABS]. Indicate the path to the Metadata Table file. |
-| `-c, --ena_download_column` | ENA Download Column (Optional) [Default:fastq_ftp]. Indicate the ENA Metadata Table column with the links to download. Permitted options are {fastq_ftp,fastq_aspera,fastq_galaxy,submitted_ftp,submitted_aspera,submitted_galaxy}.  |
+| `-c, --ena_download_column` | ENA Download Column (Optional) [Default:fastq_ftp]. Indicate the ENA Metadata Table column with the download links. Permitted options are {fastq_ftp,fastq_aspera,fastq_galaxy,submitted_ftp,submitted_aspera,submitted_galaxy}.  |
 | `-p, --fastq_pattern` | Fastq File Pattern (Optional) [Default:".fastq.gz"]. Indicate the pattern to identify Fastq files. |
 | `-s, --sample_column` | Sample Column (Optional) [Default:sample_alias]. Indicate the Metadata Table column to be used as samples. |
 | `-e, --extra_columns_stats` | Extra Columns Stats (Optional). Indicate the names for the extra columns to check appearances separated by spaces (If a column name has spaces, quote it). |
