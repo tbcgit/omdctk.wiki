@@ -28,7 +28,7 @@ The provided fastq files can be treated in three different modes:
 | --- | --- | --- |
 | `sample.fastq.gz` | `Files` | Various Treated Fastq Files |
 
-The resulting fastq files are the ones that will be used in the next workflow steps. To get an idea of what the next step is, check the [workflow's diagram](https://github.com/tbcgit/mtdctk/wiki).
+The resulting fastq files are the ones that will be used in the next steps. To get an idea of what the next step is, check the [workflow's diagram](https://github.com/tbcgit/mtdctk/wiki).
 
 ## Arguments
 
