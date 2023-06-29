@@ -61,7 +61,7 @@ check_fastqs_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d downloads -c subm
 ```
 * Check fastqs using  "fq.gz" instead of the default "fastq.gz" Fastq Pattern: 
 ```
-check_fastqs_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d downloads -p ".fq.gz"
+check_fastqs_ENA -t PROJECT_metadata_files_other_fastq_extension.tsv -d downloads -p ".fq.gz"
 ```
 * Check fastqs using additional MD5 Check mode: 
 ```
