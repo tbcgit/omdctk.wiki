@@ -65,5 +65,5 @@ treat_fastqs -t treatment_template_filtered_PRJEB10949_merged_metadata_example.t
 ```
 * Treat Fastqs using "fq.gz" instead of the default "fastq.gz" Fastq Pattern: 
 ```
-treat_fastqs -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -i downloads -o treated_files -p ".fq.gz" -r1 "_1.fq.gz" -r2 "_2.fq.gz"
+treat_fastqs -t treatment_template_PROJECT_metadata_files_other_fastq_extension.tsv -i downloads -o treated_files -p ".fq.gz" -r1 "_1.fq.gz" -r2 "_2.fq.gz"
 ```
