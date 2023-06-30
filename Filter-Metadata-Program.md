@@ -1,6 +1,6 @@
 ## Description
 
-The **filter_metadata** program allows different filtering operations to be performed in a sequential manner on the previously generated Metadata Table based on the filtering information provided by the Filter Table. This program corresponds to the **Optional Programs group**.
+The **filter_metadata** program allows different filtering operations to be performed sequentially on the previously generated Metadata Table based on the filtering information provided by the Filter Table. This program corresponds to the **Optional Programs group**.
 
 The Filter Table file must contain five columns of interest:
 
@@ -10,11 +10,11 @@ The Filter Table file must contain five columns of interest:
 
 * **Action**. Indicates the action to be applied with the filter. This column must be indicated as “action” in the table header. For the categorical filter, the permitted actions are “keep” and “drop”. Whereas for the numerical filter, the permitted actions are “greater”, “greater_equal”, “equal”, “less” and “less_equal”. 
 
-* **NA Treatment**. Indicates the action to be applied with the filter for NA values. This column must be indicated as “NA_treatment” in the table header. The permitted actions are “no” (no NA Treatment will be applied for filtering), “keep” (apply the Action filter and keep NAs) and “drop” (apply the Action filter and drop NAs).
+* **NA Treatment**. Indicates the action to be applied with the filter for not available (NA) values. This column must be indicated as “NA_treatment” in the table header. The permitted actions are “no” (no NA Treatment will be applied for filtering), “keep” (apply the Action filter and keep NAs) and “drop” (apply the Action filter and drop NAs).
 
 * **Values**. Indicates the values of the associated columns of the Metadata Table to be used during the filtering process. This column must be indicated as “values” in the table header. The values are expected to be formatted as a Python list. For numerical filters, only one numeric value is expected. Whereas for categorical filters, multiple values can be provided. 
 
-For further details check the [following example]().
+For further details, check the [following example]().
 
 **Input Elements:**
 | Input | Type | Description |
