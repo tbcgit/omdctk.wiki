@@ -4,7 +4,7 @@ Meta-Omics Dataset Curation Toolkit (**MTD Curation Toolkit**) is a suite of pro
 
 ## Implementation
 
-MTD Curation Toolkit is an open source dataset curation package implemented entirely in Python3 (>=3.10). The core functionality depends mainly on standard Python libraries, whereas other aesthetics options (_termcolor_ and _tabulate_ libraries) and functionalities (_pandas_, _mg-toolkit_ and _parfive_ libraries) are carried out by third-party open source Python libraries. MTD Curation Toolkit is implemented in a workflow fashion in which each program corresponds to a different curation step. Furthermore, it is single dataset oriented meaning that it is intended to be run for each dataset independently.       
+MTD Curation Toolkit is an open source dataset curation package implemented entirely in Python3 (>=3.10). The core functionality depends mainly on standard Python libraries, whereas other aesthetics options (_termcolor_ and _tabulate_ libraries) and functionalities (_pandas_, _mg-toolkit_ and _parfive_ libraries) are carried out by third-party open source Python libraries. MTD Curation Toolkit is implemented in a workflow fashion in which each program corresponds to a different curation step. Furthermore, it is single dataset oriented, meaning that it is intended to be run for each dataset independently.       
 
 ## Workflow and Programs included in MTD Curation Toolkit
 
@@ -12,7 +12,7 @@ MTD Curation Toolkit is an open source dataset curation package implemented enti
 
 ### A) Explore the Original Publication
 
-Most of the time when we work with a public study project, we will find that there is little or no metadata available. In these case scenario, we will need to survey the original publication. In particular, the most relevant sections will be "Materials and Methods" (where a description of the datasets is usually provided) and "Supplementary Information" (where we can usually find tables of associated metadata, tables of quality control of the files, etc). Nevertheless, exploring the original publication is always useful  as it provides the necessary context for subsequent work. 
+Most of the time when we work with a public study project, we will find that there is little or no metadata available. In these case scenario, we will need to survey the original publication. In particular, the most relevant sections will be "Materials and Methods" (where a description of the datasets is usually provided) and "Supplementary Information" (where we can usually find tables of associated metadata, tables of quality control of the files, etc.). Nevertheless, exploring the original publication is always useful  as it provides the necessary context for subsequent work. Furthermore, it is also worthwhile to be aware of the following [Considerations for Curating Meta-omics Datasets](https://github.com/tbcgit/mtdctk/wiki/Considerations-for-Curating-Metaomics-Datasets).
 
 ### B) Main Programs
 
@@ -28,7 +28,7 @@ These programs correspond to the control points of the workflow that allow us to
 
 ### D) Optional Programs
 
-These programs correspond to extra workflow steps that can be really helpful in particular cases, but that are not allways required during the curation process depending on the dataset of interest. They provide further functionalities including merge and filtering of metadata tables, as well as, treatment of fastq files and associated metadata (copy, rename and merge). The following programs correspond to the Optional Programs group:
+These programs correspond to extra workflow steps that can be really helpful in particular cases, but that are not always required during the curation process, depending on the dataset of interest. They provide further functionalities including merge and filtering of metadata tables, as well as, treatment of fastq files and associated metadata (copy, rename and merge). The following programs correspond to the Optional Programs group:
 * [Merge Metadata](https://github.com/tbcgit/mtdctk/wiki/Merge-Metadata-Program)
 * [Filter Metadata](https://github.com/tbcgit/mtdctk/wiki/Filter-Metadata-Program)
 * [Make Treatment Template ENA](https://github.com/tbcgit/mtdctk/wiki/Make-Treatment-Template-ENA-Program)
