@@ -4,9 +4,9 @@ The **download_fastqs_ENA** program allows downloading the associated fastq file
 
 There are two execution modes available:
 
-* **ENA Metadata Mode**. This mode will process the information from the previously generated Metadata Table file for the indicated ENA Download Column (-c parameter) and download the corresponding fastq files. If download errors are detected a report with the conflicting URLs and error codes will be generated. 
+* **ENA Metadata Mode**. This mode will process the information from the previously generated Metadata Table file for the indicated ENA Download Column (-c parameter) and download the corresponding fastq files. If download errors are detected, a report with the conflicting URLs and error codes will be generated. 
 
-* **LINKS Mode**. This mode will download the provided urls in the Links TXT file (in which each line corresponds to an URL). This mode is especially useful, in order to re-launch URLs from error reports that could not be downloaded in previous attempts. 
+* **LINKS Mode**. This mode will download the provided URLs in the Links TXT file (in which each line corresponds to a URL). This mode is especially useful, in order to re-launch URLs from error reports that could not be downloaded in previous attempts. 
 
 **Input Elements:**
 | Input | Type | Description |
