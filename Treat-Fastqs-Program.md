@@ -4,7 +4,7 @@ The **treat_fastqs** program allows different treatment operations to be perform
 
 The provided fastq files can be treated in three different modes:
 
-* **Merge Mode**. This treatment will merge the samples with the same sample name generating a new merged file in the Output Directory, if the combination of fastq types is a permitted configuration. It must be indicated with “merge” in the treatment column. Permitted configurations for this mode are: 
+* **Merge Mode**. This treatment will merge the samples with the same sample name, generating a new merged file in the Output Directory, if the combination of fastq types is a permitted configuration. It must be indicated with “merge” in the treatment column. Permitted configurations for this mode are: 
   1) _An equal number of PAIRED and SINGLE Fastq files with more than 1 file per Fastq type_ [Number of pair1(s) > 1; Number of pair2(s) > 1; Number of single(s) > 1; Number of pair1(s) = Number of pair2(s) = Number of single(s)].
   2) _An equal number of PAIRED Fastq files with more than 1 file per fastq type_ [Number of pair1(s) > 1; Number of pair2(s) > 1; Number of single(s) = 0; Number of pair1(s) = Number of pair2(s)]. 
   3) _More than one SINGLE Fastq file_ [Number of pair1(s) = 0; Number of pair2(s) = 0; Number of single(s) > 1].
@@ -14,7 +14,7 @@ The provided fastq files can be treated in three different modes:
   2) _A pair of PAIRED Fastq files_ [Number of pair1(s) = 1; Number of pair2(s) = 1; Number of single(s) = 0].
   3) _A unique SINGLE Fastq file_ [Number of pair1(s) = 0; Number of pair2(s) = 0; Number of single(s) = 1].
 
-* **Copy Mode**.  This treatment will copy the specified fastq file in the Output Directory ignoring the value in the sample name column. It must be indicated with “copy” in the treatment column.  
+* **Copy Mode**.  This treatment will copy the specified fastq file to the Output Directory, ignoring the value in the sample name column. It must be indicated with “copy” in the treatment column.  
 
 **Input Elements:**
 | Input | Type | Description |
