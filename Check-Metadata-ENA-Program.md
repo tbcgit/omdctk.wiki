@@ -15,7 +15,7 @@ The analyses are divided into four main parts:
 If warnings are detected during the various checks, advice messages will be displayed indicating what could be the reasons for concern and what should be done. 
 
 Furthermore, there is an optional extra function: 
-* **Extra Columns Stats**. When used extra statistics will be calculated for each column name provided by the user (-e parameter): (1) Number of run accessions, (2) Number of samples in  the Sample Accession Column, (3)  Number of samples in  the provided Sample Column (-s parameter). This function is interesting to obtain statistics on relevant variables that are not analyzed by default.
+* **Extra Columns Stats**. When used, extra statistics will be calculated for each column name provided by the user (-e parameter): (1) Number of run accessions, (2) Number of samples in  the Sample Accession Column, (3)  Number of samples in  the provided Sample Column (-s parameter). This function is interesting to obtain statistics on relevant variables that are not analyzed by default.
 
 **Input Elements:**
 | Input | Type | Description |
