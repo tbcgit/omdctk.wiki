@@ -1,6 +1,6 @@
 ## Description
 
-The **make_treatment_template_ENA** program allows to generate a raw treatment file template using the information available in the previously generated metadata table and the downloaded fastq files. The resulting template file must be further curated so that it can be used by the next programs of the workflow treat_fastqs and treat_metadata_ENA (the three programs together can be used for the extra treatment of fastq files and associated metadata). This program corresponds to the **Optional Programs group**. 
+The **make_treatment_template_ENA** program allows generating a raw treatment file template using the information available in the previously generated metadata table and the downloaded fastq files. The resulting template file must be further curated so that it can be used by the next programs of the workflow treat_fastqs and treat_metadata_ENA (the three programs together can be used for the extra treatment of fastq files and associated metadata). This program corresponds to the **Optional Programs group**. 
 
 By default, the raw template will have the following structure:
 
@@ -12,7 +12,7 @@ By default, the raw template will have the following structure:
 
 * **Treatment**. The fourth element will be an empty column named "treatment" in which the user will have to indicate the treatment for each file. Valid options are "merge", "rename" or "copy". This column must be indicated as "treatment" in the final curated treatment template header.    
 
-For further details check the following [curated treatment template example]().
+For further details, check the following [curated treatment template example]().
 
 **Input Elements:**
 | Input | Type | Description |
