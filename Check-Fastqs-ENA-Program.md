@@ -6,7 +6,7 @@ The analyses are divided into two main parts:
 
 * **Main Information**. Some relevant default information will be displayed: (1) Number of run accessions, (2) Number of unique sample accessions, (3) Number of unique sample aliases, (4) Appearances per library layout, (5) Number of URLs expected to be downloaded, (6) Number of fastq files in the provided directory.
 
-* **Fastq Checks**. Some relevant checks will be carried out for the fastq files: (1) Check that the expected files from the Metadata Table exist in the provided directory, (2) Check if there are fastq files in the provided directory absent in the Metadata Table, (3) Check if there are fastq files of the provided directory with multiple matches in the Metadata Table. Furthermore, it has an optional mode (parameter -m) for checking that the MD5 sumchecks of the downloaded files match with the corresponding MD5s in the Metadata Table.
+* **Fastq Checks**. Some relevant checks will be carried out for the fastq files: (1) Check that the expected files from the Metadata Table exist in the provided directory, (2) Check if there are fastq files in the provided directory absent in the Metadata Table, (3) Check if there are fastq files of the provided directory with multiple matches in the Metadata Table. Furthermore, it has an optional mode (parameter -m) for checking that the MD5 sum checks of the downloaded files match with the corresponding MD5s in the Metadata Table.
 
 If warnings are detected during the various checks, advice messages will be displayed indicating what could be the reasons for concern and what should be done. 
 
