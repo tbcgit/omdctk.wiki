@@ -746,9 +746,66 @@ Thus all filters have been applied successfully and we can continue to the next 
 
 **Command**:
 ```
+download_fastqs_ENA -i filtered_PRJEB10949_merged_metadata.tsv -o /home/sapies/Desktop/Example/downloads/
 ```
 **Output**:
 ```
+################################################################
+##                                                            ##
+##    __  __ _____ ___     ___              _   _             ##
+##   |  \/  |_   _|   \   / __|  _ _ _ __ _| |_(_)___ _ _     ##
+##   | |\/| | | | | |) |  |(_| || | '_/ _` |  _| / _ \ ' \    ##
+##   |_|  |_| |_| |___/   \___\_,_|_| \__,_|\__|_\___/_||_|   ##
+##                 _____         _ _   _ _                    ##
+##                |_   _|__  ___| | |_(_) |_                  ##
+##                  | |/ _ \/ _ \ | / / |  _|                 ##
+##                  |_|\___/\___/_|_\_\_|\__|                 ##
+##                                                            ##
+##   download_fastqs_ENA.py                                   ##
+##    * v1 - 29 Jun 2023 *                                    ##
+##                                                            ##
+################################################################
+
+Program Parameters:
+┌─────────────────────┬─────────────────────────────────────────┐
+│ Argument            │ Value                                   │
+├─────────────────────┼─────────────────────────────────────────┤
+│ input_file          │ filtered_PRJEB10949_merged_metadata.tsv │
+│ mode                │ ENA                                     │
+│ ena_download_column │ fastq_ftp                               │
+│ max_conn            │ 5                                       │
+│ parfive_verbose     │ False                                   │
+│ output_directory    │ /home/sapies/Desktop/Example/downloads/ │
+│ plain_text          │ False                                   │
+└─────────────────────┴─────────────────────────────────────────┘
+
+Loading Input File:
+
+Metadata Table file:
+filtered_PRJEB10949_merged_metadata.tsv
+
+Main Information:
+
+1) Number of run_accessions: 21
+
+2) Number of unique sample_accessions: 21
+
+3) Number of unique sample_alias: 21
+
+4) Appearances per library_layout:
+unique_values  counts
+       PAIRED      21
+
+5) Number of URLs to download: 42
+
+Downloading Files (parfive):
+
+Downloader version:
+parfive
+2.0.2
+
+Resulting files saved in:
+/home/sapies/Desktop/Example/downloads/
 ```
 
 ### 2.2) Checking of Downloaded Fastq Files 
