@@ -812,9 +812,77 @@ Resulting files saved in:
 
 **Command**:
 ```
+check_fastqs_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d /home/sapies/Desktop/Example/downloads --md5_check
 ```
 **Output**:
 ```
+################################################################
+##                                                            ##
+##    __  __ _____ ___     ___              _   _             ##
+##   |  \/  |_   _|   \   / __|  _ _ _ __ _| |_(_)___ _ _     ##
+##   | |\/| | | | | |) |  |(_| || | '_/ _` |  _| / _ \ ' \    ##
+##   |_|  |_| |_| |___/   \___\_,_|_| \__,_|\__|_\___/_||_|   ##
+##                 _____         _ _   _ _                    ##
+##                |_   _|__  ___| | |_(_) |_                  ##
+##                  | |/ _ \/ _ \ | / / |  _|                 ##
+##                  |_|\___/\___/_|_\_\_|\__|                 ##
+##                                                            ##
+##   check_fastqs_ENA.py                                      ##
+##    * v1 - 29 Jun 2023 *                                    ##
+##                                                            ##
+################################################################
+
+Program Parameters:
+┌─────────────────────┬─────────────────────────────────────────┐
+│ Argument            │ Value                                   │
+├─────────────────────┼─────────────────────────────────────────┤
+│ metadata_table      │ filtered_PRJEB10949_merged_metadata.tsv │
+│ fastqs_directory    │ /home/sapies/Desktop/Example/downloads  │
+│ ena_download_column │ fastq_ftp                               │
+│ fastq_pattern       │ .fastq.gz                               │
+│ md5_check           │ True                                    │
+│ plain_text          │ False                                   │
+└─────────────────────┴─────────────────────────────────────────┘
+
+Loading File:
+
+Metadata Table file:
+filtered_PRJEB10949_merged_metadata.tsv
+
+Main Information:
+
+1) Number of run_accessions: 21
+
+2) Number of unique sample_accessions: 21
+
+3) Number of unique sample_alias: 21
+
+4) Appearances per library_layout:
+unique_values  counts
+       PAIRED      21
+
+5) Number of URLs expected to be downloaded: 42
+
+6) Number of Fastq files in the provided Fastqs Directory: 42
+
+Fastqs' Checks:
+
+1) Check that expected files from the Metadata Table exist in the provided directory:
+All the expected Fastq files from the Metadata Table are in the provided directory!
+
+2) Check if there are Fastq files of the provided directory absent in the Metadata Table:
+There are no extra Fastq files in the provided directory!
+
+3) Check if there are Fastq files of the provided directory with multiple matches in the Metadata Table:
+All Fastq files in the provided directory have a unique run_accession match with the Metadata Table!
+
+4) Check that expected MD5s from the Metadata Table match calculated MD5s:
+
+This may take a while...
+  o Total number of Fastqs detected in Metadata Table: 42
+  o Total number of warnings for MD5s : 0
+
+All MD5s present in the Metadata Table match the MD5s calculated for their corresponding Fastq files!
 ```
 
 ## 3) Further Treatment of Metadata and Fastq Files
@@ -823,26 +891,284 @@ Resulting files saved in:
 
 **Command**:
 ```
+make_treatment_template_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d /home/sapies/Desktop/Example/downloads --extra_sample_columns sample_column -o /home/sapies/Desktop/Example/
 ```
 **Output**:
 ```
+################################################################
+##                                                            ##
+##    __  __ _____ ___     ___              _   _             ##
+##   |  \/  |_   _|   \   / __|  _ _ _ __ _| |_(_)___ _ _     ##
+##   | |\/| | | | | |) |  |(_| || | '_/ _` |  _| / _ \ ' \    ##
+##   |_|  |_| |_| |___/   \___\_,_|_| \__,_|\__|_\___/_||_|   ##
+##                 _____         _ _   _ _                    ##
+##                |_   _|__  ___| | |_(_) |_                  ##
+##                  | |/ _ \/ _ \ | / / |  _|                 ##
+##                  |_|\___/\___/_|_\_\_|\__|                 ##
+##                                                            ##
+##   make_treatment_template_ENA.py                           ##
+##    * v1 - 29 Jun 2023 *                                    ##
+##                                                            ##
+################################################################
+
+Program Parameters:
+┌──────────────────────┬─────────────────────────────────────────┐
+│ Argument             │ Value                                   │
+├──────────────────────┼─────────────────────────────────────────┤
+│ metadata_table       │ filtered_PRJEB10949_merged_metadata.tsv │
+│ fastqs_directory     │ /home/sapies/Desktop/Example/downloads  │
+│ ena_download_column  │ fastq_ftp                               │
+│ fastq_pattern        │ .fastq.gz                               │
+│ r1_pattern           │ _1.fastq.gz                             │
+│ r2_pattern           │ _2.fastq.gz                             │
+│ extra_sample_columns │ ['sample_column']                       │
+│ output_directory     │ /home/sapies/Desktop/Example/           │
+│ plain_text           │ False                                   │
+└──────────────────────┴─────────────────────────────────────────┘
+
+Loading File:
+
+Metadata Table file:
+filtered_PRJEB10949_merged_metadata.tsv
+
+Main Information:
+
+1) Number of run_accessions: 21
+
+2) Number of unique sample_accessions: 21
+
+3) Number of unique sample_alias: 21
+
+4) Appearances per library_layout:
+unique_values  counts
+       PAIRED      21
+
+5) Number of URLs expected to be downloaded: 42
+
+6) Number of Fastq files in the provided Fastqs Directory: 42
+
+Creating Raw Treatment Template:
+
+Saving results in file:
+/home/sapies/Desktop/Example/raw_treatment_template_filtered_PRJEB10949_merged_metadata.tsv
 ```
 
 ### 3.2) Treat Metadata
 
 **Command**:
 ```
+treat_metadata_ENA -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -m filtered_PRJEB10949_merged_metadata.tsv -o /home/sapies/Desktop/Example/ --extra_no_warning_columns Run Sample run_accessions run_label
 ```
 **Output**:
 ```
+################################################################
+##                                                            ##
+##    __  __ _____ ___     ___              _   _             ##
+##   |  \/  |_   _|   \   / __|  _ _ _ __ _| |_(_)___ _ _     ##
+##   | |\/| | | | | |) |  |(_| || | '_/ _` |  _| / _ \ ' \    ##
+##   |_|  |_| |_| |___/   \___\_,_|_| \__,_|\__|_\___/_||_|   ##
+##                 _____         _ _   _ _                    ##
+##                |_   _|__  ___| | |_(_) |_                  ##
+##                  | |/ _ \/ _ \ | / / |  _|                 ##
+##                  |_|\___/\___/_|_\_\_|\__|                 ##
+##                                                            ##
+##   treat_metadata_ENA.py                                    ##
+##    * v1 - 29 Jun 2023 *                                    ##
+##                                                            ##
+################################################################
+
+Program Parameters:
+┌────────────────────────────┬────────────────────────────────────────────────────────────────────┐
+│ Argument                   │ Value                                                              │
+├────────────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ metadata_table             │ filtered_PRJEB10949_merged_metadata.tsv                            │
+│ treatment_template         │ treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv │
+│ ena_download_column        │ fastq_ftp                                                          │
+│ extra_no_warning_columns   │ ['Run', 'Sample', 'run_accessions', 'run_label']                   │
+│ sample_name_sep            │ _                                                                  │
+│ sample_name_sep_appearance │ 1                                                                  │
+│ fastq_pattern              │ .fastq.gz                                                          │
+│ r1_pattern                 │ _1.fastq.gz                                                        │
+│ r2_pattern                 │ _2.fastq.gz                                                        │
+│ output_directory           │ /home/sapies/Desktop/Example/                                      │
+│ plain_text                 │ False                                                              │
+└────────────────────────────┴────────────────────────────────────────────────────────────────────┘
+
+Loading Files:
+
+Treatment Template file:
+treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv
+
+Metadata Table file:
+filtered_PRJEB10949_merged_metadata.tsv
+
+Pre-treatment Information:
+
+  o Number of Samples in Treatment Template: 12
+  o Number of Lines in the Original Metadata Table: 21
+
+Treat Metadata:
+
+Treating metadata ...
+
+Post-treatment Information:
+
+  o Number of Lines in the Treated Metadata Table: 12
+
+Saving results in file:
+/home/sapies/Desktop/Example/treated_filtered_PRJEB10949_merged_metadata.tsv
 ```
 
 ### 3.3) Treat Fastqs
 
 **Command**:
 ```
+treat_fastqs -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -i /home/sapies/Desktop/Example/downloads -o /home/sapies/Desktop/Example/treated_files
 ```
 **Output**:
 ```
+################################################################
+##                                                            ##
+##    __  __ _____ ___     ___              _   _             ##
+##   |  \/  |_   _|   \   / __|  _ _ _ __ _| |_(_)___ _ _     ##
+##   | |\/| | | | | |) |  |(_| || | '_/ _` |  _| / _ \ ' \    ##
+##   |_|  |_| |_| |___/   \___\_,_|_| \__,_|\__|_\___/_||_|   ##
+##                 _____         _ _   _ _                    ##
+##                |_   _|__  ___| | |_(_) |_                  ##
+##                  | |/ _ \/ _ \ | / / |  _|                 ##
+##                  |_|\___/\___/_|_\_\_|\__|                 ##
+##                                                            ##
+##   treat_fastqs.py                                          ##
+##    * v1 - 29 Jun 2023 *                                    ##
+##                                                            ##
+################################################################
+
+Program Parameters:
+┌────────────────────┬────────────────────────────────────────────────────────────────────┐
+│ Argument           │ Value                                                              │
+├────────────────────┼────────────────────────────────────────────────────────────────────┤
+│ treatment_template │ treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv │
+│ input_directory    │ /home/sapies/Desktop/Example/downloads                             │
+│ output_directory   │ /home/sapies/Desktop/Example/treated_files                         │
+│ fastq_pattern      │ .fastq.gz                                                          │
+│ r1_pattern         │ _1.fastq.gz                                                        │
+│ r2_pattern         │ _2.fastq.gz                                                        │
+│ plain_text         │ False                                                              │
+└────────────────────┴────────────────────────────────────────────────────────────────────┘
+
+Loading Files:
+
+Treatment Template file:
+treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv
+
+Pre-treatment Information:
+
+  o Number of Samples in Treatment Template: 12
+  o Number of Fastq files in Treatment Template: 42
+
+Treat Fastqs:
+
+Sample:  Ileum-1
+Treatment: merge
+Number of Fastq files: 6
+Configuration: Number of pair1(s) = 3; Number of pair2(s) = 3; Number of single(s) = 0
+Paired Merging:
+['ERR1049857_1.fastq.gz', 'ERR1049913_1.fastq.gz', 'ERR1049924_1.fastq.gz']  >  Ileum-1_1.fastq.gz
+['ERR1049857_2.fastq.gz', 'ERR1049913_2.fastq.gz', 'ERR1049924_2.fastq.gz']  >  Ileum-1_2.fastq.gz
+
+Sample:  Ileum-2
+Treatment: merge
+Number of Fastq files: 6
+Configuration: Number of pair1(s) = 3; Number of pair2(s) = 3; Number of single(s) = 0
+Paired Merging:
+['ERR1049859_1.fastq.gz', 'ERR1049915_1.fastq.gz', 'ERR1049925_1.fastq.gz']  >  Ileum-2_1.fastq.gz
+['ERR1049859_2.fastq.gz', 'ERR1049915_2.fastq.gz', 'ERR1049925_2.fastq.gz']  >  Ileum-2_2.fastq.gz
+
+Sample:  Ileum-3
+Treatment: merge
+Number of Fastq files: 4
+Configuration: Number of pair1(s) = 2; Number of pair2(s) = 2; Number of single(s) = 0
+Paired Merging:
+['ERR1049911_1.fastq.gz', 'ERR1049923_1.fastq.gz']  >  Ileum-3_1.fastq.gz
+['ERR1049911_2.fastq.gz', 'ERR1049923_2.fastq.gz']  >  Ileum-3_2.fastq.gz
+
+Sample:  Ileum-4
+Treatment: merge
+Number of Fastq files: 4
+Configuration: Number of pair1(s) = 2; Number of pair2(s) = 2; Number of single(s) = 0
+Paired Merging:
+['ERR1049917_1.fastq.gz', 'ERR1049926_1.fastq.gz']  >  Ileum-4_1.fastq.gz
+['ERR1049917_2.fastq.gz', 'ERR1049926_2.fastq.gz']  >  Ileum-4_2.fastq.gz
+
+Sample:  Ileum-5
+Treatment: merge
+Number of Fastq files: 6
+Configuration: Number of pair1(s) = 3; Number of pair2(s) = 3; Number of single(s) = 0
+Paired Merging:
+['ERR1049861_1.fastq.gz', 'ERR1049919_1.fastq.gz', 'ERR1049927_1.fastq.gz']  >  Ileum-5_1.fastq.gz
+['ERR1049861_2.fastq.gz', 'ERR1049919_2.fastq.gz', 'ERR1049927_2.fastq.gz']  >  Ileum-5_2.fastq.gz
+
+Sample:  Ileum-6
+Treatment: merge
+Number of Fastq files: 4
+Configuration: Number of pair1(s) = 2; Number of pair2(s) = 2; Number of single(s) = 0
+Paired Merging:
+['ERR1049921_1.fastq.gz', 'ERR1049928_1.fastq.gz']  >  Ileum-6_1.fastq.gz
+['ERR1049921_2.fastq.gz', 'ERR1049928_2.fastq.gz']  >  Ileum-6_2.fastq.gz
+
+Sample:  Liver-1
+Treatment: copy
+Number of Fastq files: 2
+Configuration: Number of pair1(s) = 1; Number of pair2(s) = 1; Number of single(s) = 0
+Copying file(s):
+['ERR1049851_1.fastq.gz']  >  ERR1049851_1.fastq.gz
+['ERR1049851_2.fastq.gz']  >  ERR1049851_2.fastq.gz
+
+Sample:  Liver-2
+Treatment: copy
+Number of Fastq files: 2
+Configuration: Number of pair1(s) = 1; Number of pair2(s) = 1; Number of single(s) = 0
+Copying file(s):
+['ERR1049852_1.fastq.gz']  >  ERR1049852_1.fastq.gz
+['ERR1049852_2.fastq.gz']  >  ERR1049852_2.fastq.gz
+
+Sample:  Liver-3
+Treatment: copy
+Number of Fastq files: 2
+Configuration: Number of pair1(s) = 1; Number of pair2(s) = 1; Number of single(s) = 0
+Copying file(s):
+['ERR1049853_1.fastq.gz']  >  ERR1049853_1.fastq.gz
+['ERR1049853_2.fastq.gz']  >  ERR1049853_2.fastq.gz
+
+Sample:  MAT-1
+Treatment: rename
+Number of Fastq files: 2
+Configuration: Number of pair1(s) = 1; Number of pair2(s) = 1; Number of single(s) = 0
+Renaming file(s):
+['ERR1049854_1.fastq.gz']  >  MAT-1_1.fastq.gz
+['ERR1049854_2.fastq.gz']  >  MAT-1_2.fastq.gz
+
+Sample:  MAT-2
+Treatment: rename
+Number of Fastq files: 2
+Configuration: Number of pair1(s) = 1; Number of pair2(s) = 1; Number of single(s) = 0
+Renaming file(s):
+['ERR1049855_1.fastq.gz']  >  MAT-2_1.fastq.gz
+['ERR1049855_2.fastq.gz']  >  MAT-2_2.fastq.gz
+
+Sample:  MAT-3
+Treatment: rename
+Number of Fastq files: 2
+Configuration: Number of pair1(s) = 1; Number of pair2(s) = 1; Number of single(s) = 0
+Renaming file(s):
+['ERR1049856_1.fastq.gz']  >  MAT-3_1.fastq.gz
+['ERR1049856_2.fastq.gz']  >  MAT-3_2.fastq.gz
+
+Post-treatment Information:
+
+  o Number of Fastq files in Output Directory: 24
+
+Resulting files saved in:
+/home/sapies/Desktop/Example/treated_files
 ```
 
