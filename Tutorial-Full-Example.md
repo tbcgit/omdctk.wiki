@@ -1,0 +1,791 @@
+## Overview
+
+In this tutorial we will work with the **PRJEB10949** project to perform a complete dataset curation using all available workflow programs as an example. This dataset is also used by the test_mtdctk program for testing that the installation was successful.
+## 1) Collection and Initial Processing of Metadata
+
+### 1.1) Download Metadata from ENA
+First we download the information available in ENA using the [Download Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Download-Metadata-ENA-Program) program.
+
+**Command**:
+```
+download_metadata_ENA -p PRJEB10949 -o /home/sapies/Desktop/Example/
+```
+**Output**:
+```
+################################################################
+##                                                            ##
+##    __  __ _____ ___     ___              _   _             ##
+##   |  \/  |_   _|   \   / __|  _ _ _ __ _| |_(_)___ _ _     ##
+##   | |\/| | | | | |) |  |(_| || | '_/ _` |  _| / _ \ ' \    ##
+##   |_|  |_| |_| |___/   \___\_,_|_| \__,_|\__|_\___/_||_|   ##
+##                 _____         _ _   _ _                    ##
+##                |_   _|__  ___| | |_(_) |_                  ##
+##                  | |/ _ \/ _ \ | / / |  _|                 ##
+##                  |_|\___/\___/_|_\_\_|\__|                 ##
+##                                                            ##
+##   download_metadata_ENA.py                                 ##
+##    * v1 - 29 Jun 2023 *                                    ##
+##                                                            ##
+################################################################
+
+Program Parameters:
+┌──────────────────┬───────────────────────────────┐
+│ Argument         │ Value                         │
+├──────────────────┼───────────────────────────────┤
+│ project          │ PRJEB10949                    │
+│ output_directory │ /home/sapies/Desktop/Example/ │
+│ plain_text       │ False                         │
+└──────────────────┴───────────────────────────────┘
+
+ENA Technical Metadata (ENA Browser):
+
+Downloading:
+https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB10949&result=read_run&fields=study_accession,secondary_study_accession,sample_accession,secondary_sample_accession,experiment_accession,run_accession,submission_accession,tax_id,scientific_name,instrument_platform,instrument_model,library_name,nominal_length,library_layout,library_strategy,library_source,library_selection,read_count,base_count,center_name,first_public,last_updated,experiment_title,study_title,study_alias,experiment_alias,run_alias,fastq_bytes,fastq_md5,fastq_ftp,fastq_aspera,fastq_galaxy,submitted_bytes,submitted_md5,submitted_ftp,submitted_aspera,submitted_galaxy,submitted_format,sra_bytes,sra_md5,sra_ftp,sra_aspera,sra_galaxy,sample_alias,broker_name,sample_title,nominal_sdev,first_created&format=tsv&download=true&limit=0
+
+Saved file:
+/home/sapies/Desktop/Example/PRJEB10949_ENA_browser.tsv
+
+Loading file:
+/home/sapies/Desktop/Example/PRJEB10949_ENA_browser.tsv
+
+ENA Samples Metadata (mg-toolkit):
+
+Downloading with:
+mg-toolkit
+0.10.1
+
+Saving in file:
+/home/sapies/Desktop/Example/PRJEB10949_mg-toolkit.tsv
+
+Creating ENA Metadata Table:
+
+Combining results:
+Left Join by Run Accessions using ENA Technical Metadata Table as Reference
+
+Saving results in file:
+/home/sapies/Desktop/Example/PRJEB10949_ENA_metadata.tsv
+```
+As we can see, the program has collected the information available in the ENA Browser and the data related to the project’s samples using the mg-tooolkit package (https://pypi.org/project/mg-toolkit/). A left join has also been carried out, taking the `PRJEB10949_ENA_browser.tsv` file as reference against the `PRJEB10949_mg-toolkit.tsv` file. The resulting `PRJEB10949_ENA_metadata.tsv` file is the one that will be used in the next workflow step. 
+
+### 1.2) Metadata Merging
+
+In this case we have no additional metadata in the publication (https://doi.org/10.1371/journal.pone.0142334). However, after examining the ENA metadata we were able to generate some extra columns of interest (sample_column, replicate, run_label, miseq_kit) which have been included in the `PRJEB10949_publication_example.tsv` test file. Therefore, we are going to take advantage of this file to exemplify how to merge metadata tables using the [Merge Metadata](https://github.com/tbcgit/mtdctk/wiki/Merge-Metadata-Program) program. 
+
+**Command**:
+```
+merge_metadata -e PRJEB10949_ENA_metadata.tsv -ec run_accession -p PRJEB10949_publication_example.tsv -pc run_accessions -o /home/sapies/Desktop/Example/
+```
+**Output**:
+```
+################################################################
+##                                                            ##
+##    __  __ _____ ___     ___              _   _             ##
+##   |  \/  |_   _|   \   / __|  _ _ _ __ _| |_(_)___ _ _     ##
+##   | |\/| | | | | |) |  |(_| || | '_/ _` |  _| / _ \ ' \    ##
+##   |_|  |_| |_| |___/   \___\_,_|_| \__,_|\__|_\___/_||_|   ##
+##                 _____         _ _   _ _                    ##
+##                |_   _|__  ___| | |_(_) |_                  ##
+##                  | |/ _ \/ _ \ | / / |  _|                 ##
+##                  |_|\___/\___/_|_\_\_|\__|                 ##
+##                                                            ##
+##   merge_metadata.py                                        ##
+##    * v1 - 29 Jun 2023 *                                    ##
+##                                                            ##
+################################################################
+
+Program Parameters:
+┌────────────────────────────┬────────────────────────────────────┐
+│ Argument                   │ Value                              │
+├────────────────────────────┼────────────────────────────────────┤
+│ ena_metadata_table         │ PRJEB10949_ENA_metadata.tsv        │
+│ publication_metadata_table │ PRJEB10949_publication_example.tsv │
+│ ena_merge_column           │ run_accession                      │
+│ publication_merge_column   │ run_accessions                     │
+│ output_directory           │ /home/sapies/Desktop/Example/      │
+│ plain_text                 │ False                              │
+└────────────────────────────┴────────────────────────────────────┘
+
+Loading Files:
+
+ENA Metadata Table file:
+PRJEB10949_ENA_metadata.tsv
+
+Publication Metadata Table file:
+PRJEB10949_publication_example.tsv
+
+Creating Merged Metadata Table:
+
+Combining tables:
+Left Join using ENA Metadata Table as Reference
+
+Saving results in file:
+/home/sapies/Desktop/Example/PRJEB10949_merged_metadata.tsv
+
+Merge Columns Intersection Checks:
+
+Check merge columns' unique values:
+ENA Merge Column selected: run_accession
+Publication Merge Column selected: run_accessions
+
+Unique values:
+  o ENA Merge Column (total unique values): 181
+  o Publication Merge Column (total unique values): 181
+
+All unique values are common between the merge columns provided!
+```
+As we can see, the program has combined the `PRJEB10949_ENA_metadata.tsv` file (ENA Metadata Table) with the `PRJEB10949_publication_example.tsv` test file (Publication Metadata Table). A left join has been carried out, taking the `PRJEB10949_ENA_metadata.tsv` file as reference against the `PRJEB10949_publication_example.tsv` test file. Furthermore,  after merging, it has also performed an intersection analysis of the two provided merge columns. In this particular case, all values are common between the two merge columns provided. This is an interesting feature to detect orphan merge values between metadata tables. The resulting `PRJEB10949_merged_metadata.tsv` file is the one that will be used in the next workflow steps. 
+
+
+### 1.3) Initial Metadata Check 
+
+Now, we are going to check the metadata of the `PRJEB10949_merged_metadata.tsv` file.
+
+**Command**:
+```
+check_metadata_ENA -t PRJEB10949_merged_metadata.tsv
+```
+**Output**:
+```
+################################################################
+##                                                            ##
+##    __  __ _____ ___     ___              _   _             ##
+##   |  \/  |_   _|   \   / __|  _ _ _ __ _| |_(_)___ _ _     ##
+##   | |\/| | | | | |) |  |(_| || | '_/ _` |  _| / _ \ ' \    ##
+##   |_|  |_| |_| |___/   \___\_,_|_| \__,_|\__|_\___/_||_|   ##
+##                 _____         _ _   _ _                    ##
+##                |_   _|__  ___| | |_(_) |_                  ##
+##                  | |/ _ \/ _ \ | / / |  _|                 ##
+##                  |_|\___/\___/_|_\_\_|\__|                 ##
+##                                                            ##
+##   check_metadata_ENA.py                                    ##
+##    * v1 - 29 Jun 2023 *                                    ##
+##                                                            ##
+################################################################
+
+Program Parameters:
+┌─────────────────────┬────────────────────────────────┐
+│ Argument            │ Value                          │
+├─────────────────────┼────────────────────────────────┤
+│ metadata_table      │ PRJEB10949_merged_metadata.tsv │
+│ ena_download_column │ fastq_ftp                      │
+│ fastq_pattern       │ .fastq.gz                      │
+│ sample_column       │ sample_alias                   │
+│ extra_columns_stats │                                │
+│ plain_text          │ False                          │
+└─────────────────────┴────────────────────────────────┘
+
+Loading File:
+
+Metadata Table file:
+PRJEB10949_merged_metadata.tsv
+
+Runs' Stats:
+
+1) Number of run_accessions: 181
+
+2) Appearances per scientific_name(tax_id):
+                unique_values  counts
+          Mus musculus(10090)     112
+synthetic metagenome(1235509)      69
+
+3) Appearances per instrument_model(instrument_platform):
+           unique_values  counts
+Illumina MiSeq(ILLUMINA)     181
+
+4) Appearances per library_layout:
+unique_values  counts
+       PAIRED     181
+
+5) Appearances per library_strategy+library_source:
+       unique_values  counts
+AMPLICON+METAGENOMIC     181
+
+Runs' Checks:
+
+1) Check that library_layout and ENA Download Column match:
+ENA Download Column selected: fastq_ftp
+Fastq File Pattern provided: .fastq.gz
+- Total number of runs: 181
+- Total number of warning runs: 0
+
+All library_layouts for ENA Download Column match for all run_accessions!
+- All PAIRED run_accessions have only 2 associated Fastq files
+
+2) Check if original uploaded Fastqs are available:
+- Is submitted_ftp available? True
+- Is submitted_aspera available? True
+- Is submitted_galaxy available? True
+
+There are original submitted Fastqs columns available!
+
+3) Check if there are duplicated Fastq file names in the original uploaded Fastqs column:
+Using the following submitted Fastqs column: submitted_ftp
+No duplicates were detected!
+
+Sample Stats:
+
+1) Stats for "sample_accession":
+
+1.1) Number of unique samples for "sample_accession": 181
+
+1.2) Samples per scientific_name(tax_id) in "sample_accession":
+                       values  counts
+          Mus musculus(10090)     112
+synthetic metagenome(1235509)      69
+
+1.3) Samples per instrument_model(instrument_platform) in "sample_accession":
+                  values  counts
+Illumina MiSeq(ILLUMINA)     181
+
+1.4) Samples per library_layout in "sample_accession":
+values  counts
+PAIRED     181
+
+1.5) Samples per library_strategy+library_source in "sample_accession":
+              values  counts
+AMPLICON+METAGENOMIC     181
+
+1.6) Groups of samples in "sample_accession" by number of run_accessions:
+
+Group with  1  run_accession(s) per sample:
+- Total number of samples in this group: 181
+
+2) Stats for "sample_alias":
+
+2.1) Number of unique samples for "sample_alias": 181
+
+2.2) Samples per scientific_name(tax_id) in "sample_alias":
+                       values  counts
+          Mus musculus(10090)     112
+synthetic metagenome(1235509)      69
+
+2.3) Samples per instrument_model(instrument_platform) in "sample_alias":
+                  values  counts
+Illumina MiSeq(ILLUMINA)     181
+
+2.4) Samples per library_layout in "sample_alias":
+values  counts
+PAIRED     181
+
+2.5) Samples per library_strategy+library_source in "sample_alias":
+              values  counts
+AMPLICON+METAGENOMIC     181
+
+2.6) Groups of samples in "sample_alias" by number of run_accessions:
+
+Group with  1  run_accession(s) per sample:
+- Total number of samples in this group: 181
+
+Sample Checks:
+
+1) Does the number of run_accessions equal the number of samples?
+- Number of runs equals samples in "sample_accessions": True
+- Number of runs equals samples in "sample_alias": True
+
+2) Does the number of samples equal each other between "sample_accession" and "sample_alias"?
+- Number of samples in "sample_alias" equals samples in "sample_accession": True
+
+2.1) Check samples for "sample_accession":
+- Total number of samples: 181
+- Total number of warning samples: 0
+All samples in "sample_accession" have only one match with "sample_alias"!
+
+2.2) Check samples for "sample_alias":
+- Total number of samples: 181
+- Total number of warning samples: 0
+All samples in "sample_alias" have only one match with "sample_accession"!
+
+3) Is there more than one library_strategy+library_source per sample?
+
+3.1) Check samples for "sample_accession":
+- Total number of samples: 181
+- Total number of warning samples: 0
+All samples in "sample_accession" have only one match per "library_strategy+library_source"!
+
+3.2) Check samples for "sample_alias":
+- Total number of samples: 181
+- Total number of warning samples: 0
+All samples in "sample_alias" have only one match per "library_strategy+library_source"!
+
+4) Is there more than one scientific_name(tax_id) per sample?
+
+4.1) Check samples for "sample_accession":
+- Total number of samples: 181
+- Total number of warning samples: 0
+All samples in "sample_accession" have only one match per "scientific_name(tax_id)"!
+
+4.2) Check samples for "sample_alias":
+- Total number of samples: 181
+- Total number of warning samples: 0
+All samples in "sample_alias" have only one match per "scientific_name(tax_id)"!
+
+5) Is there more than one instrument_model(instrument_platform) per sample?
+
+5.1) Check samples for "sample_accession":
+- Total number of samples: 181
+- Total number of warning samples: 0
+All samples in "sample_accession" have only one match per "instrument_model(instrument_platform)"!
+
+5.2) Check samples for "sample_alias":
+- Total number of samples: 181
+- Total number of warning samples: 0
+All samples in "sample_alias" have only one match per "instrument_model(instrument_platform)"!
+
+6) Is there more than one library_layout per sample?
+
+6.1) Check samples for "sample_accession":
+- Total number of samples: 181
+- Total number of warning samples: 0
+All samples in "sample_accession" have only one type of library_layout!
+
+6.2) Check samples for "sample_alias":
+- Total number of samples: 181
+- Total number of warning samples: 0
+All samples in "sample_alias" have only one type of library_layout!
+```
+Let's explore the metadata checking results:
+
+* **Runs' Stats**. The following relevant statistics have been calculated for the run accessions: 1) There are a total of 181 run accessions; 2) There are 112 Mus musculus(10090) runs and 69 synthetic metagenome(1235509) runs; 3) All runs used Illumina MiSeq sequencing; 4) All runs have a PAIRED fastq files layout; 5) All runs have AMPLICON+METAGENOMIC data. 
+
+* **Runs' Checks**. The following relevant checks for run accessions have been performed: 1) After checking library_layouts and the fastq_ftp download column, we see that all PAIRED run_accessions have only 2 associated fastq files; 2) The original submitted fastqs columns are available; 3) the submitted_ftp download column was used to check for duplicated fast file names, none were detected.
+
+* **Sample Stats**. After checking the relevant statistics that have been calculated for the "sample_accession" and "sample_alias" sample columns, we see that in this particular case this two sample column are equivalent in terms of statistics: 1) There are a total of 181 sample accessions and sample aliases; 2) There are 112 Mus musculus(10090) samples and 69 synthetic metagenome(1235509) samples; 3) All samples used Illumina MiSeq sequencing; 4) All samples have a PAIRED fastq files layout; 5) All samples have AMPLICON+METAGENOMIC data; 6) All samples have a only one run accession associated. 
+
+* **Sample Checks**. The following relevant checks for samples have been performed: 1) Number of samples equals the number of run accessions; 2) Number of samples equal each other between sample_accession and sample_alias sample columns. Furthermore, all samples in "sample_accession" have only one match with samples in "sample_alias" and vice versa; 3) All samples have only one match per "library_strategy+library_source" combination, which means that each sample has only one type of data associated (AMPLICON+METAGENOMICS); 4) All samples have only one scientific_name(tax_id) combination per sample; 5) All samples have only one instrument_model(instrument_platform) combination; 6) All samples have only one type of library_layout (PAIRED).
+
+In this particular case, there were no warning elements to further curate after the checking process. However, we have gained some useful knowledge about this dataset.       
+
+### 1.4) Metadata Filtering
+Next we are going to apply some filters to the `PRJEB10949_merged_metadata.tsv` file. For this purpose we will use the `PRJEB10949_filterfile_example.tsv` test file, which contains the following information:
+
+| variable | filter_type | action | NA_treatment | values |
+| --- | --- | --- | --- | --- |
+| read_count | numerical | greater_equal | no | [10000] |
+| scientific_name | categorical | drop | no | ['synthetic metagenome'] |
+| miseq_kit | numerical | equal | keep | [3] |
+| replicate | categorical | keep | keep | ['new'] |
+| tissue | categorical | drop | keep | ['Brain', 'Heart', 'Muscle'] |
+
+**Command**:
+```
+filter_metadata -t PRJEB10949_merged_metadata.tsv -f PRJEB10949_filterfile_example.tsv -o /home/sapies/Desktop/Example/
+```
+**Output**:
+```
+################################################################
+##                                                            ##
+##    __  __ _____ ___     ___              _   _             ##
+##   |  \/  |_   _|   \   / __|  _ _ _ __ _| |_(_)___ _ _     ##
+##   | |\/| | | | | |) |  |(_| || | '_/ _` |  _| / _ \ ' \    ##
+##   |_|  |_| |_| |___/   \___\_,_|_| \__,_|\__|_\___/_||_|   ##
+##                 _____         _ _   _ _                    ##
+##                |_   _|__  ___| | |_(_) |_                  ##
+##                  | |/ _ \/ _ \ | / / |  _|                 ##
+##                  |_|\___/\___/_|_\_\_|\__|                 ##
+##                                                            ##
+##   filter_metadata.py                                       ##
+##    * v1 - 29 Jun 2023 *                                    ##
+##                                                            ##
+################################################################
+
+Program Parameters:
+┌──────────────────┬───────────────────────────────────┐
+│ Argument         │ Value                             │
+├──────────────────┼───────────────────────────────────┤
+│ metadata_table   │ PRJEB10949_merged_metadata.tsv    │
+│ filter_table     │ PRJEB10949_filterfile_example.tsv │
+│ output_directory │ /home/sapies/Desktop/Example/     │
+│ plain_text       │ False                             │
+└──────────────────┴───────────────────────────────────┘
+
+Loading Files:
+
+Metadata Table file:
+PRJEB10949_merged_metadata.tsv
+
+Filter Table file:
+PRJEB10949_filterfile_example.tsv
+
+Filtering Metadata Table:
+
+Filter Variable:  read_count
+Values:  [10000]
+Filter Type:  numerical
+Filter Action:  greater_equal
+NA Treatment:  no
+
+Filter Variable:  scientific_name
+Values:  ['synthetic metagenome']
+Filter Type:  categorical
+Filter Action:  drop
+NA Treatment:  no
+
+Filter Variable:  miseq_kit
+Values:  [3]
+Filter Type:  numerical
+Filter Action:  equal
+NA Treatment:  keep
+
+Filter Variable:  replicate
+Values:  ['new']
+Filter Type:  categorical
+Filter Action:  keep
+NA Treatment:  keep
+
+Filter Variable:  tissue
+Values:  ['Brain', 'Heart', 'Muscle']
+Filter Type:  categorical
+Filter Action:  drop
+NA Treatment:  keep
+
+Saving results in file:
+/home/sapies/Desktop/Example/filtered_PRJEB10949_merged_metadata.tsv
+```
+As we can see, the program has sequentially applied different filters on the Metadata Table. The resulting `filtered_PRJEB10949_merged_metadata.tsv` file is the one that will be used in the next workflow steps. 
+
+### 1.5) Metadata Check After Filtering
+
+Now, let's check the metadata again after the previous filtering step.
+
+**Command**:
+```
+check_metadata_ENA -t filtered_PRJEB10949_merged_metadata.tsv -e read_count scientific_name miseq_kit replicate tissue
+```
+**Output**:
+```
+################################################################
+##                                                            ##
+##    __  __ _____ ___     ___              _   _             ##
+##   |  \/  |_   _|   \   / __|  _ _ _ __ _| |_(_)___ _ _     ##
+##   | |\/| | | | | |) |  |(_| || | '_/ _` |  _| / _ \ ' \    ##
+##   |_|  |_| |_| |___/   \___\_,_|_| \__,_|\__|_\___/_||_|   ##
+##                 _____         _ _   _ _                    ##
+##                |_   _|__  ___| | |_(_) |_                  ##
+##                  | |/ _ \/ _ \ | / / |  _|                 ##
+##                  |_|\___/\___/_|_\_\_|\__|                 ##
+##                                                            ##
+##   check_metadata_ENA.py                                    ##
+##    * v1 - 29 Jun 2023 *                                    ##
+##                                                            ##
+################################################################
+
+Program Parameters:
+┌─────────────────────┬─────────────────────────────────────────┐
+│ Argument            │ Value                                   │
+├─────────────────────┼─────────────────────────────────────────┤
+│ metadata_table      │ filtered_PRJEB10949_merged_metadata.tsv │
+│ ena_download_column │ fastq_ftp                               │
+│ fastq_pattern       │ .fastq.gz                               │
+│ sample_column       │ sample_alias                            │
+│ extra_columns_stats │                                         │
+│ plain_text          │ False                                   │
+└─────────────────────┴─────────────────────────────────────────┘
+
+Loading File:
+
+Metadata Table file:
+filtered_PRJEB10949_merged_metadata.tsv
+
+Runs' Stats:
+
+1) Number of run_accessions: 21
+
+2) Appearances per scientific_name(tax_id):
+      unique_values  counts
+Mus musculus(10090)      21
+
+3) Appearances per instrument_model(instrument_platform):
+           unique_values  counts
+Illumina MiSeq(ILLUMINA)      21
+
+4) Appearances per library_layout:
+unique_values  counts
+       PAIRED      21
+
+5) Appearances per library_strategy+library_source:
+       unique_values  counts
+AMPLICON+METAGENOMIC      21
+
+Runs' Checks:
+
+1) Check that library_layout and ENA Download Column match:
+ENA Download Column selected: fastq_ftp
+Fastq File Pattern provided: .fastq.gz
+- Total number of runs: 21
+- Total number of warning runs: 0
+
+All library_layouts for ENA Download Column match for all run_accessions!
+- All PAIRED run_accessions have only 2 associated Fastq files
+
+2) Check if original uploaded Fastqs are available:
+- Is submitted_ftp available? True
+- Is submitted_aspera available? True
+- Is submitted_galaxy available? True
+
+There are original submitted Fastqs columns available!
+
+3) Check if there are duplicated Fastq file names in the original uploaded Fastqs column:
+Using the following submitted Fastqs column: submitted_ftp
+No duplicates were detected!
+
+Sample Stats:
+
+1) Stats for "sample_accession":
+
+1.1) Number of unique samples for "sample_accession": 21
+
+1.2) Samples per scientific_name(tax_id) in "sample_accession":
+             values  counts
+Mus musculus(10090)      21
+
+1.3) Samples per instrument_model(instrument_platform) in "sample_accession":
+                  values  counts
+Illumina MiSeq(ILLUMINA)      21
+
+1.4) Samples per library_layout in "sample_accession":
+values  counts
+PAIRED      21
+
+1.5) Samples per library_strategy+library_source in "sample_accession":
+              values  counts
+AMPLICON+METAGENOMIC      21
+
+1.6) Groups of samples in "sample_accession" by number of run_accessions:
+
+Group with  1  run_accession(s) per sample:
+- Total number of samples in this group: 21
+
+2) Stats for "sample_alias":
+
+2.1) Number of unique samples for "sample_alias": 21
+
+2.2) Samples per scientific_name(tax_id) in "sample_alias":
+             values  counts
+Mus musculus(10090)      21
+
+2.3) Samples per instrument_model(instrument_platform) in "sample_alias":
+                  values  counts
+Illumina MiSeq(ILLUMINA)      21
+
+2.4) Samples per library_layout in "sample_alias":
+values  counts
+PAIRED      21
+
+2.5) Samples per library_strategy+library_source in "sample_alias":
+              values  counts
+AMPLICON+METAGENOMIC      21
+
+2.6) Groups of samples in "sample_alias" by number of run_accessions:
+
+Group with  1  run_accession(s) per sample:
+- Total number of samples in this group: 21
+
+Sample Checks:
+
+1) Does the number of run_accessions equal the number of samples?
+- Number of runs equals samples in "sample_accessions": True
+- Number of runs equals samples in "sample_alias": True
+
+2) Does the number of samples equal each other between "sample_accession" and "sample_alias"?
+- Number of samples in "sample_alias" equals samples in "sample_accession": True
+
+2.1) Check samples for "sample_accession":
+- Total number of samples: 21
+- Total number of warning samples: 0
+All samples in "sample_accession" have only one match with "sample_alias"!
+
+2.2) Check samples for "sample_alias":
+- Total number of samples: 21
+- Total number of warning samples: 0
+All samples in "sample_alias" have only one match with "sample_accession"!
+
+3) Is there more than one library_strategy+library_source per sample?
+
+3.1) Check samples for "sample_accession":
+- Total number of samples: 21
+- Total number of warning samples: 0
+All samples in "sample_accession" have only one match per "library_strategy+library_source"!
+
+3.2) Check samples for "sample_alias":
+- Total number of samples: 21
+- Total number of warning samples: 0
+All samples in "sample_alias" have only one match per "library_strategy+library_source"!
+
+4) Is there more than one scientific_name(tax_id) per sample?
+
+4.1) Check samples for "sample_accession":
+- Total number of samples: 21
+- Total number of warning samples: 0
+All samples in "sample_accession" have only one match per "scientific_name(tax_id)"!
+
+4.2) Check samples for "sample_alias":
+- Total number of samples: 21
+- Total number of warning samples: 0
+All samples in "sample_alias" have only one match per "scientific_name(tax_id)"!
+
+5) Is there more than one instrument_model(instrument_platform) per sample?
+
+5.1) Check samples for "sample_accession":
+- Total number of samples: 21
+- Total number of warning samples: 0
+All samples in "sample_accession" have only one match per "instrument_model(instrument_platform)"!
+
+5.2) Check samples for "sample_alias":
+- Total number of samples: 21
+- Total number of warning samples: 0
+All samples in "sample_alias" have only one match per "instrument_model(instrument_platform)"!
+
+6) Is there more than one library_layout per sample?
+
+6.1) Check samples for "sample_accession":
+- Total number of samples: 21
+- Total number of warning samples: 0
+All samples in "sample_accession" have only one type of library_layout!
+
+6.2) Check samples for "sample_alias":
+- Total number of samples: 21
+- Total number of warning samples: 0
+All samples in "sample_alias" have only one type of library_layout!
+
+Extra Stats:
+
+- Extra stats for "read_count":
+
+Skipping extra column!
+This extra column has already been deeply explored or does not make sense to get stats!
+
+- Extra stats for "scientific_name":
+
+1) Run_accessions per "scientific_name":
+      values  counts
+Mus musculus      21
+
+2) Samples per "scientific_name" in "sample_accession":
+      values  counts
+Mus musculus      21
+
+3) Samples per "scientific_name" in "sample_alias":
+      values  counts
+Mus musculus      21
+
+- Extra stats for "miseq_kit":
+
+1) Run_accessions per "miseq_kit":
+ values  counts
+    3.0      15
+    NaN       6
+
+2) Samples per "miseq_kit" in "sample_accession":
+ values  counts
+    3.0      15
+    NaN       6
+
+3) Samples per "miseq_kit" in "sample_alias":
+ values  counts
+    3.0      15
+    NaN       6
+
+- Extra stats for "replicate":
+
+1) Run_accessions per "replicate":
+values  counts
+   new      15
+   NaN       6
+
+2) Samples per "replicate" in "sample_accession":
+values  counts
+   new      15
+   NaN       6
+
+3) Samples per "replicate" in "sample_alias":
+values  counts
+   new      15
+   NaN       6
+
+- Extra stats for "tissue":
+
+1) Run_accessions per "tissue":
+        values  counts
+         Ileum      15
+         Liver       3
+Adipose tissue       3
+
+2) Samples per "tissue" in "sample_accession":
+        values  counts
+         Ileum      15
+Adipose tissue       3
+         Liver       3
+
+3) Samples per "tissue" in "sample_alias":
+        values  counts
+         Ileum      15
+Adipose tissue       3
+         Liver       3
+
+```
+
+After applying the previous filters we see that: 1) There are a total of 21 surviving runs/samples; 2) There are 21 Mus musculus(10090) runs/samples. 
+
+We also used the extra stats parameter to get appearances statistics for the filtering variables:
+
+* **Variable read_count**. In this particular case, the program skips to generate appearances statistics since ENA read_count column is treated as numerical variable by the program. If we open the `filtered_PRJEB10949_merged_metadata.tsv` file we can see that all surviving run accessions have more than 10,000 counts. 
+
+* **Variable scientific_name**. There are no surviving 'synthetic metagenome' in the scientific_name column.
+
+* **Variable miseq_kit**. We can see that only run accessions with NA values or equal to 3 were kept in the miseq_kit column.
+
+* **Variable replicate**. We can see that only run accessions with NA values or that were stated as 'new' were kept in the replicate column.
+
+* **Variable tissue**. There are no run accessions related to 'Brain', 'Heart' or 'Muscle' in the tissue column. 
+
+Thus all filters have been applied successfully and we can continue to the next workflow steps. 
+
+## 2) Collection and Checking of Fastq Files
+
+### 2.1) Download Fastqs from ENA
+
+**Command**:
+```
+```
+**Output**:
+```
+```
+
+### 2.2) Checking of Downloaded Fastq Files 
+
+**Command**:
+```
+```
+**Output**:
+```
+```
+
+## 3) Further Treatment of Metadata and Fastq Files
+
+### 3.1) Make Raw Treatment Template
+
+**Command**:
+```
+```
+**Output**:
+```
+```
+
+### 3.2) Treat Metadata
+
+**Command**:
+```
+```
+**Output**:
+```
+```
+
+### 3.3) Treat Fastqs
+
+**Command**:
+```
+```
+**Output**:
+```
+```
+
