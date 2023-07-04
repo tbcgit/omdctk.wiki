@@ -12,7 +12,7 @@ By default, the raw template will have the following structure:
 
 * **Treatment**. The fourth element will be an empty column named "treatment" in which the user will have to indicate the treatment for each file. Valid options are "merge", "rename" or "copy". This column must be indicated as "treatment" in the final curated treatment template header.    
 
-For further details, check the following [curated treatment template example]().
+For further details, check the `treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv` test file.
 
 **Input Elements:**
 | Input | Type | Description |
