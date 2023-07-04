@@ -28,7 +28,7 @@ These programs correspond to the control points of the workflow that allow us to
 
 ### D) Optional Programs
 
-These programs correspond to extra workflow steps that can be really helpful in particular cases, but that are not always required during the curation process, depending on the dataset of interest. They provide further functionalities including merge and filtering of metadata tables, as well as, treatment of fastq files and associated metadata (copy, rename and merge). The following programs correspond to the Optional Programs group:
+These programs correspond to extra workflow steps that can be really helpful in particular cases, but that are not always required during the curation process, depending on the dataset of interest. They provide further functionalities including merge and filtering of metadata tables, as well as, treatment of fastq files (copy, rename and merge) and combine the associated metadata. The following programs correspond to the Optional Programs group:
 * [Merge Metadata](https://github.com/tbcgit/mtdctk/wiki/Merge-Metadata-Program)
 * [Filter Metadata](https://github.com/tbcgit/mtdctk/wiki/Filter-Metadata-Program)
 * [Make Treatment Template ENA](https://github.com/tbcgit/mtdctk/wiki/Make-Treatment-Template-ENA-Program)
