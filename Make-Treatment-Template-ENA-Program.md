@@ -83,4 +83,4 @@ make_treatment_template_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d downlo
 ```
 make_treatment_template_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d downloads -o /home/user/Desktop/PRJEB10949
 ```
-
+</p>
