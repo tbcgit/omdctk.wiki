@@ -903,7 +903,7 @@ In this particular dataset, we had technical replicates for the different sample
 
 ### 3.1) Make Raw Treatment Template
 
-First, we will generate a raw treatment 
+First, we will generate a raw treatment template using the [Make Treatment Template ENA](https://github.com/tbcgit/mtdctk/wiki/Make-Treatment-Template-ENA-Program) program. 
 
 **Command**:
 ```
@@ -968,6 +968,9 @@ Creating Raw Treatment Template:
 Saving results in file:
 /home/sapies/Desktop/Example/raw_treatment_template_filtered_PRJEB10949_merged_metadata.tsv
 ```
+The resulting `raw_treatment_template_filtered_PRJEB10949_merged_metadata.tsv` file will be further curated so that it can be used by the next programs of the workflow [Treat Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Merge-Metadata-Program) and [Treat Fastqs](https://github.com/tbcgit/mtdctk/wiki/Treat-Fastqs-Program) programs. The three programs together can be used for the extra treatment of fastq files and associated metadata. 
+
+After examining the candidate columns provided by the program we selected the column named "sample_column" as sample_name column. With respect to the treatment values, we will apply the copy mode to the surviving Liver samples (Liver-1, Liver-2, Liver-3), the merge mode to the surviving MAT samples (MAT-1, MAT-2, MAT-3) and merge mode to the surviving Illeum samples (Illeum-1, Illeum-2, Illeum-3, Illeum-4, Illeum-5, Illeum-6). Thus generating the `treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv` test file that will be used for the remaining treatment steps.    
 
 ### 3.2) Treat Metadata
 
