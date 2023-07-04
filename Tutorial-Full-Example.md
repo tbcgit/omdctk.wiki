@@ -970,9 +970,11 @@ Saving results in file:
 ```
 The resulting `raw_treatment_template_filtered_PRJEB10949_merged_metadata.tsv` file will be further curated so that it can be used by the next programs of the workflow [Treat Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Merge-Metadata-Program) and [Treat Fastqs](https://github.com/tbcgit/mtdctk/wiki/Treat-Fastqs-Program) programs. The three programs together can be used for the extra treatment of fastq files and associated metadata. 
 
-After examining the candidate columns provided by the program we selected the column named "sample_column" as sample_name column. With respect to the treatment values, we will apply the copy mode to the surviving Liver samples (Liver-1, Liver-2, Liver-3), the merge mode to the surviving MAT samples (MAT-1, MAT-2, MAT-3) and merge mode to the surviving Illeum samples (Illeum-1, Illeum-2, Illeum-3, Illeum-4, Illeum-5, Illeum-6). Thus generating the `treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv` test file that will be used for the remaining treatment steps.    
+After examining the candidate columns provided by the program we selected the column named "sample_column" as sample_name column. With respect to the treatment values, we will apply the copy mode to the surviving Liver samples (Liver-1, Liver-2, Liver-3), the merge mode to the surviving MAT samples (MAT-1, MAT-2, MAT-3) and merge mode to the surviving Illeum samples (Illeum-1, Illeum-2, Illeum-3, Illeum-4, Illeum-5, Illeum-6). Thus generating the final `treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv` test file that will be used for the remaining treatment steps.    
 
 ### 3.2) Treat Metadata
+
+Now, we will use the [Treat Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Treat-Metadata-ENA-Program) program to combine and treat the metadata associated to the fastq files based on the treatment information provided by the final `treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv` test file. After examining the `filtered_PRJEB10949_merged_metadata.tsv` file the following metadata columns (Run, Sample, run_accessions, run_label) will be indicated as Extra No Warning Columns.
 
 **Command**:
 ```
@@ -1037,6 +1039,8 @@ Post-treatment Information:
 Saving results in file:
 /home/sapies/Desktop/Example/treated_filtered_PRJEB10949_merged_metadata.tsv
 ```
+Initially the `filtered_PRJEB10949_merged_metadata.tsv` file presented 21 run accessions. After treatment the resulting `treated_filtered_PRJEB10949_merged_metadata.tsv` file presents information about 12 samples. When combining information for a final sample name, if multiple different values are found, these will be separated by a semicolon (;) and the program will generate a warning report that should be used to check possible metadata inconsistencies. In this particular case no warnings were raised. The resulting `treated_filtered_PRJEB10949_merged_metadata.tsv` contains the final Metadata Table for this example. For further details about the structure of this file see the [Treat Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Treat-Metadata-ENA-Program) program documentation.     
+
 
 ### 3.3) Treat Fastqs
 
