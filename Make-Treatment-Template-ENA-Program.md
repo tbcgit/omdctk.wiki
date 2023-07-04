@@ -1,6 +1,6 @@
 ## Description
 
-The **make_treatment_template_ENA** program allows generating a raw treatment file template using the information available in the previously generated metadata table and the downloaded fastq files. The resulting template file must be further curated so that it can be used by the next programs of the workflow treat_fastqs and treat_metadata_ENA (the three programs together can be used for the extra treatment of fastq files and associated metadata). This program corresponds to the **Optional Programs group**. 
+The **make_treatment_template_ENA** program allows generating a raw treatment file template using the information available in the previously generated metadata table and the downloaded fastq files. The resulting template file must be further curated so that it can be used by the next programs of the workflow [Treat Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Merge-Metadata-Program) and [Treat Fastqs](https://github.com/tbcgit/mtdctk/wiki/Treat-Fastqs-Program) programs. The three programs together can be used for the extra treatment of fastq files and associated metadata. This program corresponds to the **Optional Programs group**. 
 
 By default, the raw template will have the following structure:
 
