@@ -138,7 +138,7 @@ As we can see, the program has combined the `PRJEB10949_ENA_metadata.tsv` file (
 
 ### 1.3) Initial Metadata Check 
 
-Now, we are going to check the metadata of the `PRJEB10949_merged_metadata.tsv` file.
+Now, we are going to check the metadata of the `PRJEB10949_merged_metadata.tsv` file using the [Check Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Check-Metadata-ENA-Program) program.
 
 **Command**:
 ```
@@ -353,10 +353,10 @@ Let's explore the metadata checking results:
 
 * **Sample Checks**. The following relevant checks for samples have been performed: 1) Number of samples equals the number of run accessions; 2) Number of samples equal each other between sample_accession and sample_alias sample columns. Furthermore, all samples in "sample_accession" have only one match with samples in "sample_alias" and vice versa; 3) All samples have only one match per "library_strategy+library_source" combination, which means that each sample has only one type of data associated (AMPLICON+METAGENOMICS); 4) All samples have only one scientific_name(tax_id) combination per sample; 5) All samples have only one instrument_model(instrument_platform) combination; 6) All samples have only one type of library_layout (PAIRED).
 
-In this particular case, there were no warning elements to further curate after the checking process. However, we have gained some useful knowledge about this dataset.       
+In this particular case, there were no warning elements to further curate after the checking process. However, we have gained some useful knowledge about this dataset and we can proceed with the next workflow steps.       
 
 ### 1.4) Metadata Filtering
-Next we are going to apply some filters to the `PRJEB10949_merged_metadata.tsv` file. For this purpose we will use the `PRJEB10949_filterfile_example.tsv` test file, which contains the following information:
+Next we are going to apply some filters to the `PRJEB10949_merged_metadata.tsv` file using the [Filter Metadata](https://github.com/tbcgit/mtdctk/wiki/Filter-Metadata-Program) program. For this purpose we will use the `PRJEB10949_filterfile_example.tsv` test file, which contains the following information:
 
 | variable | filter_type | action | NA_treatment | values |
 | --- | --- | --- | --- | --- |
@@ -744,6 +744,8 @@ Thus all filters have been applied successfully and we can continue to the next 
 
 ### 2.1) Download Fastqs from ENA
 
+Now, we download the associated available fastq files in ENA using the [Download Fastqs ENA](https://github.com/tbcgit/mtdctk/wiki/Download-Fastqs-ENA-Program) program.
+
 **Command**:
 ```
 download_fastqs_ENA -i filtered_PRJEB10949_merged_metadata.tsv -o /home/sapies/Desktop/Example/downloads/
@@ -807,8 +809,11 @@ parfive
 Resulting files saved in:
 /home/sapies/Desktop/Example/downloads/
 ```
+As we can see, the program has downloaded the available fastq files of interest from ENA using the parfive package (https://pypi.org/project/parfive/). A total of 42 fastq files (21 PAIRED fastq files) have been downloaded using the `filtered_PRJEB10949_merged_metadata.tsv` file as reference. The resulting fastq files have been saved in the "downloads" output directory.
 
 ### 2.2) Checking of Downloaded Fastq Files 
+
+Now, we are going to check the integrity of the downloaded fastq files using the [Check Fastqs ENA](https://github.com/tbcgit/mtdctk/wiki/Check-Fastqs-ENA-Program) program.
 
 **Command**:
 ```
@@ -884,10 +889,21 @@ This may take a while...
 
 All MD5s present in the Metadata Table match the MD5s calculated for their corresponding Fastq files!
 ```
+Let's explore the fastqs checking results:
+
+* **Main Information**. The following relevant statistics have been calculated: 1) There are a total of 21 run accessions; 2) There are a total of 21 sample accessions; 3) There are a total od 21 sample aliases; 4) All runs have a PAIRED fastq files layout; 5) The number of URLs expected to be donwloaded were 42 files; 6) The number of fastq files in the provided fastqs directory is 42 files.
+
+* **Fastqs' Checks**. The following relevant checks for the downloaded fastq files have been performed: 1) All the expected fastq files from the Metadata Table are in the provided fastqs directory; 2) There are no extra fastq files in the provided directory; 3) All fastq files in the provided directory have a unique run accession match with the Metadata Table; 4) All MD5s present in the Metadata Table match the MD5s calculated for their corresponding fastq files (optional check). 
+
+In this particular case, there were no warning elements to further curate after the checking process. However, we have gained some useful knowledge about this dataset and we can proceed with the next workflow steps.
 
 ## 3) Further Treatment of Metadata and Fastq Files
 
+In this particular dataset, we had technical replicates for the different samples. We will take advantage of this condition to do a treatment of fastq files (copy, rename and merge) and combine the associated metadata.
+
 ### 3.1) Make Raw Treatment Template
+
+First, we will generate a raw treatment 
 
 **Command**:
 ```
