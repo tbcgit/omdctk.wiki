@@ -8,7 +8,7 @@ MTD Curation Toolkit is an open source dataset curation package implemented enti
 
 ## Workflow and Programs included in MTD Curation Toolkit
 
-[Workflow image]
+[[https://github.com/tbcgit/mtdctk/blob/main/misc/MTD_Curation_Toolkit_diagram.drawio.png]]
 
 ### A) Explore the Original Publication
 
