@@ -1,6 +1,6 @@
 ## Overview
 
-In this tutorial, we will work with the **PRJEB10949** project to perform a complete dataset curation using all available workflow programs as an example. This dataset is also used by the [Test mtdctk]() program to test that the installation was successful.
+In this tutorial, we will work with the **PRJEB10949** project to perform a complete dataset curation using all available workflow programs as an example. This dataset is also used by the [Test mtdctk](https://github.com/tbcgit/mtdctk/wiki/Test-mtdctk-Program) program to test that the installation was successful.
 ## 1) Collection and Initial Processing of Metadata
 
 ### 1.1) Download Metadata from ENA
