@@ -1,10 +1,10 @@
 ## Overview
 
-In this tutorial we will work with the **PRJEB10949** project to perform a complete dataset curation using all available workflow programs as an example. This dataset is also used by the test_mtdctk program for testing that the installation was successful.
+In this tutorial, we will work with the **PRJEB10949** project to perform a complete dataset curation using all available workflow programs as an example. This dataset is also used by the [Test mtdctk]() program to test that the installation was successful.
 ## 1) Collection and Initial Processing of Metadata
 
 ### 1.1) Download Metadata from ENA
-First we download the information available in ENA using the [Download Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Download-Metadata-ENA-Program) program.
+First, we download the information available in ENA using the [Download Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Download-Metadata-ENA-Program) program.
 
 **Command**:
 ```
@@ -69,7 +69,7 @@ As we can see, the program has collected the information available in the ENA Br
 
 ### 1.2) Metadata Merging
 
-In this case we have no additional metadata in the publication (https://doi.org/10.1371/journal.pone.0142334). However, after examining the ENA metadata we were able to generate some extra columns of interest (sample_column, replicate, run_label, miseq_kit) which have been included in the `PRJEB10949_publication_example.tsv` test file. Therefore, we are going to take advantage of this file to exemplify how to merge metadata tables using the [Merge Metadata](https://github.com/tbcgit/mtdctk/wiki/Merge-Metadata-Program) program. 
+In this case, we have no additional metadata in the publication (https://doi.org/10.1371/journal.pone.0142334). However, after examining the ENA metadata, we were able to generate some extra columns of interest (sample_column, replicate, run_label, miseq_kit) which have been included in the `PRJEB10949_publication_example.tsv` test file. Therefore, we are going to take advantage of this file to ilustrate how to merge metadata tables using the [Merge Metadata](https://github.com/tbcgit/mtdctk/wiki/Merge-Metadata-Program) program. 
 
 **Command**:
 ```
@@ -133,7 +133,7 @@ Unique values:
 
 All unique values are common between the merge columns provided!
 ```
-As we can see, the program has combined the `PRJEB10949_ENA_metadata.tsv` file (ENA Metadata Table) with the `PRJEB10949_publication_example.tsv` test file (Publication Metadata Table). A left join has been carried out, taking the `PRJEB10949_ENA_metadata.tsv` file as reference against the `PRJEB10949_publication_example.tsv` test file. Furthermore,  after merging, it has also performed an intersection analysis of the two provided merge columns. In this particular case, all values are common between the two merge columns provided. This is an interesting feature to detect orphan merge values between metadata tables. The resulting `PRJEB10949_merged_metadata.tsv` file is the one that will be used in the next workflow steps. 
+As we can see, the program has combined the `PRJEB10949_ENA_metadata.tsv` file (ENA Metadata Table) with the `PRJEB10949_publication_example.tsv` test file (Publication Metadata Table). A left join has been carried out, taking the `PRJEB10949_ENA_metadata.tsv` file as reference against the `PRJEB10949_publication_example.tsv` test file. Furthermore,  after merging, it also performed an intersection analysis of the two provided merge columns. In this particular case, all values are common between the two merge columns provided. This is an interesting feature to detect orphan merge values between metadata tables. The resulting `PRJEB10949_merged_metadata.tsv` file is the one that will be used in the next workflow steps. 
 
 
 ### 1.3) Initial Metadata Check 
@@ -347,16 +347,16 @@ Let's explore the metadata checking results:
 
 * **Runs' Stats**. The following relevant statistics have been calculated for the run accessions: 1) There are a total of 181 run accessions; 2) There are 112 Mus musculus(10090) runs and 69 synthetic metagenome(1235509) runs; 3) All runs used Illumina MiSeq sequencing; 4) All runs have a PAIRED fastq files layout; 5) All runs have AMPLICON+METAGENOMIC data. 
 
-* **Runs' Checks**. The following relevant checks for run accessions have been performed: 1) After checking library_layouts and the fastq_ftp download column, we see that all PAIRED run_accessions have only 2 associated fastq files; 2) The original submitted fastqs columns are available; 3) the submitted_ftp download column was used to check for duplicated fast file names, none were detected.
+* **Runs' Checks**. The following relevant checks for run accessions have been performed: 1) After checking library_layouts and the fastq_ftp download column, we see that all PAIRED run accessions have only 2 associated fastq files; 2) The original submitted fastqs columns are available; 3) the submitted_ftp download column was used to check for duplicated fast file names, but none were detected.
 
-* **Sample Stats**. After checking the relevant statistics that have been calculated for the "sample_accession" and "sample_alias" sample columns, we see that in this particular case this two sample column are equivalent in terms of statistics: 1) There are a total of 181 sample accessions and sample aliases; 2) There are 112 Mus musculus(10090) samples and 69 synthetic metagenome(1235509) samples; 3) All samples used Illumina MiSeq sequencing; 4) All samples have a PAIRED fastq files layout; 5) All samples have AMPLICON+METAGENOMIC data; 6) All samples have a only one run accession associated. 
+* **Sample Stats**. After checking the relevant statistics that have been calculated for the sample_accession and sample_alias sample columns, we see that in this particular case these two sample columns are equivalent in terms of statistics: 1) There are a total of 181 sample accessions and sample aliases; 2) There are 112 Mus musculus(10090) samples and 69 synthetic metagenome(1235509) samples; 3) All samples used Illumina MiSeq sequencing; 4) All samples have a PAIRED fastq files layout; 5) All samples have AMPLICON+METAGENOMIC data; 6) All samples have a only one run accession associated. 
 
-* **Sample Checks**. The following relevant checks for samples have been performed: 1) Number of samples equals the number of run accessions; 2) Number of samples equal each other between sample_accession and sample_alias sample columns. Furthermore, all samples in "sample_accession" have only one match with samples in "sample_alias" and vice versa; 3) All samples have only one match per "library_strategy+library_source" combination, which means that each sample has only one type of data associated (AMPLICON+METAGENOMICS); 4) All samples have only one scientific_name(tax_id) combination per sample; 5) All samples have only one instrument_model(instrument_platform) combination; 6) All samples have only one type of library_layout (PAIRED).
+* **Sample Checks**. The following relevant checks for samples have been performed: 1) Number of samples equals the number of run accessions; 2) Number of samples equal each other between sample_accession and sample_alias sample columns. Furthermore, all samples in sample_accession have only one match with samples in sample_alias and vice versa; 3) All samples have only one match per "library_strategy+library_source" combination, which means that each sample has only one type of data associated (AMPLICON+METAGENOMICS); 4) All samples have only one scientific_name(tax_id) combination per sample; 5) All samples have only one instrument_model(instrument_platform) combination; 6) All samples have only one type of library_layout (PAIRED).
 
-In this particular case, there were no warning elements to further curate after the checking process. However, we have gained some useful knowledge about this dataset and we can proceed with the next workflow steps.       
+In this particular case, there were no warning elements to further curate after the checking process. However, we have gained some useful knowledge about this dataset, and we can proceed with the next workflow steps.       
 
 ### 1.4) Metadata Filtering
-Next we are going to apply some filters to the `PRJEB10949_merged_metadata.tsv` file using the [Filter Metadata](https://github.com/tbcgit/mtdctk/wiki/Filter-Metadata-Program) program. For this purpose we will use the `PRJEB10949_filterfile_example.tsv` test file, which contains the following information:
+Next, we are going to apply some filters to the `PRJEB10949_merged_metadata.tsv` file using the [Filter Metadata](https://github.com/tbcgit/mtdctk/wiki/Filter-Metadata-Program) program. For this purpose, we will use the `PRJEB10949_filterfile_example.tsv` test file, which contains the following information:
 
 | variable | filter_type | action | NA_treatment | values |
 | --- | --- | --- | --- | --- |
@@ -441,7 +441,7 @@ NA Treatment:  keep
 Saving results in file:
 /home/sapies/Desktop/Example/filtered_PRJEB10949_merged_metadata.tsv
 ```
-As we can see, the program has sequentially applied different filters on the Metadata Table. The resulting `filtered_PRJEB10949_merged_metadata.tsv` file is the one that will be used in the next workflow steps. 
+As we can see, the program has sequentially applied different filters to the Metadata Table. The resulting `filtered_PRJEB10949_merged_metadata.tsv` file is the one that will be used in the next workflow steps. 
 
 ### 1.5) Metadata Check After Filtering
 
@@ -724,11 +724,11 @@ Adipose tissue       3
 
 ```
 
-After applying the previous filters we see that: 1) There are a total of 21 surviving runs/samples; 2) There are 21 Mus musculus(10090) runs/samples. 
+After applying the previous filters, we see that: 1) There are a total of 21 surviving runs/samples; 2) There are 21 Mus musculus(10090) runs/samples. 
 
 We also used the extra stats parameter to get appearances statistics for the filtering variables:
 
-* **Variable read_count**. In this particular case, the program skips to generate appearances statistics since ENA read_count column is treated as numerical variable by the program. If we open the `filtered_PRJEB10949_merged_metadata.tsv` file we can see that all surviving run accessions have more than 10,000 counts. 
+* **Variable read_count**. In this particular case, the program skips generating to generate appearances statistics since the ENA read_count column is treated as a numerical variable by the program. If we open the `filtered_PRJEB10949_merged_metadata.tsv` file we can see that all surviving run accessions have more than 10,000 counts. 
 
 * **Variable scientific_name**. There are no surviving 'synthetic metagenome' in the scientific_name column.
 
@@ -738,7 +738,7 @@ We also used the extra stats parameter to get appearances statistics for the fil
 
 * **Variable tissue**. There are no run accessions related to 'Brain', 'Heart' or 'Muscle' in the tissue column. 
 
-Thus all filters have been applied successfully and we can continue to the next workflow steps. 
+Thus, all filters have been applied successfully, and we can continue to the next workflow steps. 
 
 ## 2) Collection and Checking of Fastq Files
 
@@ -891,15 +891,15 @@ All MD5s present in the Metadata Table match the MD5s calculated for their corre
 ```
 Let's explore the fastqs checking results:
 
-* **Main Information**. The following relevant statistics have been calculated: 1) There are a total of 21 run accessions; 2) There are a total of 21 sample accessions; 3) There are a total od 21 sample aliases; 4) All runs have a PAIRED fastq files layout; 5) The number of URLs expected to be donwloaded were 42 files; 6) The number of fastq files in the provided fastqs directory is 42 files.
+* **Main Information**. The following relevant statistics have been calculated: 1) There are a total of 21 run accessions; 2) There are a total of 21 sample accessions; 3) There are a total of 21 sample aliases; 4) All runs have a PAIRED fastq files layout; 5) The number of URLs expected to be downloaded was 42 files; 6) The number of fastq files in the provided fastqs directory is 42 files.
 
 * **Fastqs' Checks**. The following relevant checks for the downloaded fastq files have been performed: 1) All the expected fastq files from the Metadata Table are in the provided fastqs directory; 2) There are no extra fastq files in the provided directory; 3) All fastq files in the provided directory have a unique run accession match with the Metadata Table; 4) All MD5s present in the Metadata Table match the MD5s calculated for their corresponding fastq files (optional check). 
 
-In this particular case, there were no warning elements to further curate after the checking process. However, we have gained some useful knowledge about this dataset and we can proceed with the next workflow steps.
+In this particular case, there were no warning elements to further curate after the checking process. However, we have gained some useful knowledge about this dataset, and we can proceed with the next workflow steps.
 
 ## 3) Further Treatment of Metadata and Fastq Files
 
-In this particular dataset, we had technical replicates for the different samples. We will take advantage of this condition to do a treatment of fastq files (copy, rename and merge) and combine the associated metadata.
+In this particular dataset, we had technical replicates for the different samples. We will take advantage of this condition to do a treatment of fastq files (copy, rename, and merge) and combine the associated metadata.
 
 ### 3.1) Make Raw Treatment Template
 
@@ -968,13 +968,13 @@ Creating Raw Treatment Template:
 Saving results in file:
 /home/sapies/Desktop/Example/raw_treatment_template_filtered_PRJEB10949_merged_metadata.tsv
 ```
-The resulting `raw_treatment_template_filtered_PRJEB10949_merged_metadata.tsv` file will be further curated so that it can be used by the next programs of the workflow [Treat Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Merge-Metadata-Program) and [Treat Fastqs](https://github.com/tbcgit/mtdctk/wiki/Treat-Fastqs-Program) programs. The three programs together can be used for the extra treatment of fastq files and associated metadata. 
+The resulting `raw_treatment_template_filtered_PRJEB10949_merged_metadata.tsv` file will be further curated so that it can be used by the next programs of the workflow, [Treat Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Merge-Metadata-Program) and [Treat Fastqs](https://github.com/tbcgit/mtdctk/wiki/Treat-Fastqs-Program) programs. The three programs together can be used for the extra treatment of fastq files and associated metadata. 
 
-After examining the candidate columns provided by the program we selected the column named "sample_column" as sample_name column. With respect to the treatment values, we will apply the copy mode to the surviving Liver samples (Liver-1, Liver-2, Liver-3), the merge mode to the surviving MAT samples (MAT-1, MAT-2, MAT-3) and merge mode to the surviving Illeum samples (Illeum-1, Illeum-2, Illeum-3, Illeum-4, Illeum-5, Illeum-6). Thus generating the final `treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv` test file that will be used for the remaining treatment steps.    
+After examining the candidate columns provided by the program, we selected the column named "sample_column" as the sample_name column. With respect to the treatment values, we will apply the copy mode to the surviving Liver samples (Liver-1, Liver-2, Liver-3), the merge mode to the surviving MAT samples (MAT-1, MAT-2, MAT-3), and merge mode to the surviving Ileum samples (Ileum-1, Ileum-2, Ileum-3, Ileum-4, Ileum-5, Ileum-6). Thus generating the final `treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv` test file that will be used for the remaining treatment steps.    
 
 ### 3.2) Treat Metadata
 
-Now, we will use the [Treat Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Treat-Metadata-ENA-Program) program to combine and treat the metadata associated to the fastq files based on the treatment information provided by the final `treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv` test file. After examining the `filtered_PRJEB10949_merged_metadata.tsv` file the following metadata columns (Run, Sample, run_accessions, run_label) will be indicated as Extra No Warning Columns.
+Now, we will use the [Treat Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Treat-Metadata-ENA-Program) program to combine and treat the metadata associated with the fastq files based on the treatment information provided by the final `treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv` test file. After examining the `filtered_PRJEB10949_merged_metadata.tsv` file the following metadata columns (Run, Sample, run_accessions, run_label) will be indicated as Extra No Warning Columns.
 
 **Command**:
 ```
@@ -1039,10 +1039,11 @@ Post-treatment Information:
 Saving results in file:
 /home/sapies/Desktop/Example/treated_filtered_PRJEB10949_merged_metadata.tsv
 ```
-Initially the `filtered_PRJEB10949_merged_metadata.tsv` file presented 21 run accessions. After treatment the resulting `treated_filtered_PRJEB10949_merged_metadata.tsv` file presents information about 12 samples. When combining information for a final sample name, if multiple different values are found, these will be separated by a semicolon (;) and the program will generate a warning report that should be used to check possible metadata inconsistencies. In this particular case no warnings were raised. The resulting `treated_filtered_PRJEB10949_merged_metadata.tsv` contains the final Metadata Table for this example. For further details about the structure of this file see the [Treat Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Treat-Metadata-ENA-Program) program documentation.     
-
+Initially, the `filtered_PRJEB10949_merged_metadata.tsv` file presented 21 run accessions. After treatment, the resulting `treated_filtered_PRJEB10949_merged_metadata.tsv` file presents information about 12 samples. When combining information for a final sample name, if multiple different values are found, these will be separated by a semicolon (;), and the program will generate a warning report that should be used to check for possible metadata inconsistencies. In this particular case, no warnings were raised. The resulting `treated_filtered_PRJEB10949_merged_metadata.tsv` contains the final Metadata Table for this example. For further details about the structure of this file, see the [Treat Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Treat-Metadata-ENA-Program) program documentation.     
 
 ### 3.3) Treat Fastqs
+
+Finally, we will use the [Treat Fastqs](https://github.com/tbcgit/mtdctk/wiki/Treat-Fastqs-Program) program to perform the different treatment operations on the downloaded fastq files based on the treatment information provided by the final `treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv` test file.
 
 **Command**:
 ```
@@ -1194,4 +1195,4 @@ Post-treatment Information:
 Resulting files saved in:
 /home/sapies/Desktop/Example/treated_files
 ```
-
+As we can see, the program has treated the corresponding fast files. A total of 42 fastq files (21 PAIRED fastq files) have been treated, generating a final set of 24 fastq files (12 PAIRED fastq files). The resulting fastq files saved in the "treated_files" output directory correspond to the final fastq files for this example.
