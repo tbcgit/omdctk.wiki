@@ -1043,7 +1043,7 @@ Initially, the `filtered_PRJEB10949_merged_metadata.tsv` file presented 21 run a
 
 ### 3.3) Treat Fastqs
 
-Finally, we will use the [Treat Fastqs](https://github.com/tbcgit/mtdctk/wiki/Treat-Fastqs-Program) program to perform the different treatment operations on the downloaded fastq files based on the treatment information provided by the final `treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv` test file.
+Finally, we will use the [Treat Fastqs](https://github.com/tbcgit/mtdctk/wiki/Treat-Fastqs-Program) program to perform the different treatment operations on the fastq files based on the treatment information provided by the final `treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv` test file.
 
 **Command**:
 ```
