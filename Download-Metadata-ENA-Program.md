@@ -50,5 +50,5 @@ download_metadata_ENA -p PRJEB10949 --plain_text
 download_metadata_ENA -p PRJEB10949 -o Example
 ```
 
-To see a full complete and detailed example, see the [Tutorial Full Example](https://github.com/tbcgit/omdctk/wiki/Tutorial-Full-Example) page.
+To see a full and detailed example, see the [Tutorial Full Example](https://github.com/tbcgit/omdctk/wiki/Tutorial-Full-Example) page.
 
