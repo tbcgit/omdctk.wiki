@@ -45,7 +45,7 @@ download_metadata_ENA -p PRJEB10949
 ```
 download_metadata_ENA -p PRJEB10949 --plain_text
 ```
-* Download metadata in the specified directory: 
+* Download metadata in the specified directory (Example): 
 ```
 download_metadata_ENA -p PRJEB10949 -o Example
 ```
