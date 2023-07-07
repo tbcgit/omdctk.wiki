@@ -1,6 +1,6 @@
 ## Requirements
 
-Python3 (>=3.10)
+This package requires Python3 (**>=3.10**)
 
 ## Installation methods
 
@@ -9,6 +9,10 @@ Python3 (>=3.10)
 This is the easiest way to install MTD Curation Toolkit. pip is the package manager for the Python Package Manager(PyPI).
 
 ```
+## Check that python3 version (>=3.10)
+python3 --version
+
+## Install package
 pip install mtdctk==1.0
 ```
 
@@ -27,8 +31,11 @@ pip install mtdctk==1.0
 ## Clone GitHub repository
 git clone https://github.com/tbcgit/mtdctk.git
 
-##Enter directory
+##Enter directory were the pyproject.toml file is located
 cd mtdctk/src/mtdctk
+
+## Check that python3 version (>=3.10)
+python3 --version
 
 ##Install package locally
 pip install .
@@ -36,11 +43,15 @@ pip install .
 
 ## Test installation
 
-To check that the installation was successful, we will use the [Test mtdctk](https://github.com/tbcgit/mtdctk/wiki/Test-mtdctk-Program) program. This program will test all the programs in the package using the **PRJEB10949** project.
+To check that the installation was successful, we will use the [Test mtdctk](https://github.com/tbcgit/mtdctk/wiki/Test-mtdctk-Program) program. This program will test all the programs in the package using the **PRJEB10949** project. Take into account that you need to provide an already existing directory with the Output Directory parameter (-o parameter). This would be the location in which all the resulting files and sub-directories will be generated. Furthermore, the test may take a few minutes depending on your computer and internet connection. 
 
-**Command**:
+**Commands**:
 ```
-test_mtdctk -o /home/user/Desktop/Example
+## Create Example directory
+mkdir Example
+
+## Run test
+test_mtdctk -o Example
 ```
 
 **Output**:
@@ -65,14 +76,14 @@ Program Parameters:
 ┌──────────────────┬─────────┐
 │ Argument         │ Value   │
 ├──────────────────┼─────────┤
-│ output_directory │ prueba/ │
+│ output_directory │ Example │
 │ plain_text       │ False   │
 └──────────────────┴─────────┘
 
 1) Testing download_metadata_ENA.py:
 
 Command:
-download_metadata_ENA -p PRJEB10949 -o prueba/ --plain_text
+download_metadata_ENA -p PRJEB10949 -o Example --plain_text
 
 This may take a while...
 
@@ -85,7 +96,7 @@ Preparation:
 Coping Publication Metadata Table Example in Output Directory
 
 Command:
-merge_metadata -e PRJEB10949_ENA_metadata.tsv -ec run_accession -p PRJEB10949_publication_example.tsv -pc run_accessions -o prueba/ --plain_text
+merge_metadata -e PRJEB10949_ENA_metadata.tsv -ec run_accession -p PRJEB10949_publication_example.tsv -pc run_accessions -o Example --plain_text
 
 Result: 
 Success! All expected files have been generated!
@@ -107,7 +118,7 @@ Preparation:
 Coping Filter Table Example in Output Directory
 
 Command:
-filter_metadata -t PRJEB10949_merged_metadata.tsv -f PRJEB10949_filterfile_example.tsv -o prueba/ --plain_text
+filter_metadata -t PRJEB10949_merged_metadata.tsv -f PRJEB10949_filterfile_example.tsv -o Example --plain_text
 
 Result: 
 Success! All expected files have been generated!
@@ -118,7 +129,7 @@ Preparation:
 Creating Download Subdirectory
 
 Command:
-download_fastqs_ENA -i filtered_PRJEB10949_merged_metadata.tsv -o prueba/downloads --plain_text
+download_fastqs_ENA -i filtered_PRJEB10949_merged_metadata.tsv -o Example/downloads --plain_text
 
 Result: 
 Success! All expected files have been generated!
@@ -129,7 +140,7 @@ Preparation:
 Reading package reference output log file
 
 Command:
-check_fastqs_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d prueba/downloads --md5_check --plain_text
+check_fastqs_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d Example/downloads --md5_check --plain_text
 
 Result: 
 Success! The program stdout matches the expected output!
@@ -137,7 +148,7 @@ Success! The program stdout matches the expected output!
 7) Testing make_treatment_template_ENA.py:
 
 Command:
-make_treatment_template_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d prueba/downloads --extra_sample_columns sample_column -o prueba/ --plain_text
+make_treatment_template_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d Example/downloads --extra_sample_columns sample_column -o Example --plain_text
 
 Result: 
 Success! All expected files have been generated!
@@ -149,7 +160,7 @@ Coping Treatment Template Example in Output Directory
 Creating Treated Files Subdirectory
 
 Command:
-treat_fastqs -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -i prueba/downloads -o prueba/treated_files --plain_text
+treat_fastqs -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -i Example/downloads -o Example/treated_files --plain_text
 
 Result: 
 Success! All expected files have been generated!
@@ -157,7 +168,7 @@ Success! All expected files have been generated!
 9) Testing treat_metadata_ENA.py:
 
 Command:
-treat_metadata_ENA -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -m filtered_PRJEB10949_merged_metadata.tsv -o prueba/ --extra_no_warning_columns Run Sample run_accessions run_label --plain_text
+treat_metadata_ENA -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -m filtered_PRJEB10949_merged_metadata.tsv -o Example --extra_no_warning_columns Run Sample run_accessions run_label --plain_text
 
 Result: 
 Success! All expected files have been generated!
