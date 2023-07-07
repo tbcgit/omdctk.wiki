@@ -1,41 +1,50 @@
 ## Overview
 
-In this tutorial, we will work with the **PRJEB10949** project to perform a complete dataset curation using all available workflow programs as an example. This dataset is also used by the [Test mtdctk](https://github.com/tbcgit/mtdctk/wiki/Test-mtdctk-Program) program to test that the installation was successful.
+In this tutorial, we will work with the **PRJEB10949** project to perform a complete dataset curation using all available workflow programs as an example. This dataset is also used by the [Test omdctk](https://github.com/tbcgit/omdctk/wiki/Test-omdctk-Program) program to test that the installation was successful. 
+
 ## 1) Collection and Initial Processing of Metadata
 
 ### 1.1) Download Metadata from ENA
-First, we download the information available in ENA using the [Download Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Download-Metadata-ENA-Program) program.
 
-**Command**:
+First, we download the information available in ENA using the [Download Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Download-Metadata-ENA-Program) program. To do this tutorial in a neat and tidy way, we will previously generate a directory called Example and execute the different programs.
+
+**Commands**:
 ```
-download_metadata_ENA -p PRJEB10949 -o /home/sapies/Desktop/Example/
+## Create Example directory
+mkdir Example
+
+## Enter Example directory
+cd Example
+
+## Download metadata
+download_metadata_ENA -p PRJEB10949
 ```
 **Output**:
 ```
 ################################################################
 ##                                                            ##
-##    __  __ _____ ___     ___              _   _             ##
-##   |  \/  |_   _|   \   / __|  _ _ _ __ _| |_(_)___ _ _     ##
-##   | |\/| | | | | |) |  |(_| || | '_/ _` |  _| / _ \ ' \    ##
-##   |_|  |_| |_| |___/   \___\_,_|_| \__,_|\__|_\___/_||_|   ##
+##    ___  __  __ ___      ___              _   _             ##
+##   / _ \|  \/  |   \    / __|  _ _ _ __ _| |_(_)___ _ _     ##
+##   |(_)|| |\/| | |) |   |(_| || | '_/ _` |  _| / _ \ ' \    ##
+##   \___/|_|  |_|___/    \___\_,_|_| \__,_|\__|_\___/_||_|   ##
 ##                 _____         _ _   _ _                    ##
 ##                |_   _|__  ___| | |_(_) |_                  ##
 ##                  | |/ _ \/ _ \ | / / |  _|                 ##
 ##                  |_|\___/\___/_|_\_\_|\__|                 ##
 ##                                                            ##
 ##   download_metadata_ENA.py                                 ##
-##    * v1 - 29 Jun 2023 *                                    ##
+##    * v1 - 7 Jul 2023 *                                     ##
 ##                                                            ##
 ################################################################
 
 Program Parameters:
-┌──────────────────┬───────────────────────────────┐
-│ Argument         │ Value                         │
-├──────────────────┼───────────────────────────────┤
-│ project          │ PRJEB10949                    │
-│ output_directory │ /home/sapies/Desktop/Example/ │
-│ plain_text       │ False                         │
-└──────────────────┴───────────────────────────────┘
+┌──────────────────┬────────────┐
+│ Argument         │ Value      │
+├──────────────────┼────────────┤
+│ project          │ PRJEB10949 │
+│ output_directory │            │
+│ plain_text       │ False      │
+└──────────────────┴────────────┘
 
 ENA Technical Metadata (ENA Browser):
 
@@ -65,31 +74,32 @@ Left Join by Run Accessions using ENA Technical Metadata Table as Reference
 Saving results in file:
 /home/sapies/Desktop/Example/PRJEB10949_ENA_metadata.tsv
 ```
+
 As we can see, the program has collected the information available in the ENA Browser and the data related to the project’s samples using the mg-tooolkit package (https://pypi.org/project/mg-toolkit/). A left join has also been carried out, taking the `PRJEB10949_ENA_browser.tsv` file as reference against the `PRJEB10949_mg-toolkit.tsv` file. The resulting `PRJEB10949_ENA_metadata.tsv` file is the one that will be used in the next workflow step. 
 
 ### 1.2) Metadata Merging
 
-In this case, we have no additional metadata in the publication (https://doi.org/10.1371/journal.pone.0142334). However, after examining the ENA metadata, we were able to generate some extra columns of interest (sample_column, replicate, run_label, miseq_kit) which have been included in the `PRJEB10949_publication_example.tsv` test file. Therefore, we are going to take advantage of this file to ilustrate how to merge metadata tables using the [Merge Metadata](https://github.com/tbcgit/mtdctk/wiki/Merge-Metadata-Program) program. 
+In this case, we have no additional metadata in the publication (https://doi.org/10.1371/journal.pone.0142334). However, after examining the ENA metadata, we were able to generate some extra columns of interest (sample_column, replicate, run_label, miseq_kit) which have been included in the [`PRJEB10949_publication_example.tsv`]() test file. Therefore, we are going to take advantage of this file to illustrate how to merge metadata tables using the [Merge Metadata](https://github.com/tbcgit/omdctk/wiki/Merge-Metadata-Program) program. 
 
 **Command**:
 ```
-merge_metadata -e PRJEB10949_ENA_metadata.tsv -ec run_accession -p PRJEB10949_publication_example.tsv -pc run_accessions -o /home/sapies/Desktop/Example/
+merge_metadata -e PRJEB10949_ENA_metadata.tsv -ec run_accession -p PRJEB10949_publication_example.tsv -pc run_accessions
 ```
 **Output**:
 ```
 ################################################################
 ##                                                            ##
-##    __  __ _____ ___     ___              _   _             ##
-##   |  \/  |_   _|   \   / __|  _ _ _ __ _| |_(_)___ _ _     ##
-##   | |\/| | | | | |) |  |(_| || | '_/ _` |  _| / _ \ ' \    ##
-##   |_|  |_| |_| |___/   \___\_,_|_| \__,_|\__|_\___/_||_|   ##
+##    ___  __  __ ___      ___              _   _             ##
+##   / _ \|  \/  |   \    / __|  _ _ _ __ _| |_(_)___ _ _     ##
+##   |(_)|| |\/| | |) |   |(_| || | '_/ _` |  _| / _ \ ' \    ##
+##   \___/|_|  |_|___/    \___\_,_|_| \__,_|\__|_\___/_||_|   ##
 ##                 _____         _ _   _ _                    ##
 ##                |_   _|__  ___| | |_(_) |_                  ##
 ##                  | |/ _ \/ _ \ | / / |  _|                 ##
 ##                  |_|\___/\___/_|_\_\_|\__|                 ##
 ##                                                            ##
 ##   merge_metadata.py                                        ##
-##    * v1 - 29 Jun 2023 *                                    ##
+##    * v1 - 7 Jul 2023 *                                     ##
 ##                                                            ##
 ################################################################
 
@@ -101,7 +111,7 @@ Program Parameters:
 │ publication_metadata_table │ PRJEB10949_publication_example.tsv │
 │ ena_merge_column           │ run_accession                      │
 │ publication_merge_column   │ run_accessions                     │
-│ output_directory           │ /home/sapies/Desktop/Example/      │
+│ output_directory           │                                    │
 │ plain_text                 │ False                              │
 └────────────────────────────┴────────────────────────────────────┘
 
@@ -133,12 +143,12 @@ Unique values:
 
 All unique values are common between the merge columns provided!
 ```
-As we can see, the program has combined the `PRJEB10949_ENA_metadata.tsv` file (ENA Metadata Table) with the `PRJEB10949_publication_example.tsv` test file (Publication Metadata Table). A left join has been carried out, taking the `PRJEB10949_ENA_metadata.tsv` file as reference against the `PRJEB10949_publication_example.tsv` test file. Furthermore,  after merging, it also performed an intersection analysis of the two provided merge columns. In this particular case, all values are common between the two merge columns provided. This is an interesting feature to detect orphan merge values between metadata tables. The resulting `PRJEB10949_merged_metadata.tsv` file is the one that will be used in the next workflow steps. 
 
+As we can see, the program has combined the `PRJEB10949_ENA_metadata.tsv` file (ENA Metadata Table) with the `PRJEB10949_publication_example.tsv` test file (Publication Metadata Table). A left join has been carried out, taking the `PRJEB10949_ENA_metadata.tsv` file as reference against the `PRJEB10949_publication_example.tsv` test file. Furthermore,  after merging, it also performed an intersection analysis of the two provided merge columns. In this particular case, all values are common between the two merge columns provided. This is an interesting feature to detect orphan merge values between metadata tables. The resulting `PRJEB10949_merged_metadata.tsv` file is the one that will be used in the next workflow steps. 
 
 ### 1.3) Initial Metadata Check 
 
-Now, we are going to check the metadata of the `PRJEB10949_merged_metadata.tsv` file using the [Check Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Check-Metadata-ENA-Program) program.
+Now, we are going to check the metadata of the `PRJEB10949_merged_metadata.tsv` file using the [Check Metadata ENA](https://github.com/tbcgit/omdctk/wiki/Check-Metadata-ENA-Program) program.
 
 **Command**:
 ```
@@ -148,17 +158,17 @@ check_metadata_ENA -t PRJEB10949_merged_metadata.tsv
 ```
 ################################################################
 ##                                                            ##
-##    __  __ _____ ___     ___              _   _             ##
-##   |  \/  |_   _|   \   / __|  _ _ _ __ _| |_(_)___ _ _     ##
-##   | |\/| | | | | |) |  |(_| || | '_/ _` |  _| / _ \ ' \    ##
-##   |_|  |_| |_| |___/   \___\_,_|_| \__,_|\__|_\___/_||_|   ##
+##    ___  __  __ ___      ___              _   _             ##
+##   / _ \|  \/  |   \    / __|  _ _ _ __ _| |_(_)___ _ _     ##
+##   |(_)|| |\/| | |) |   |(_| || | '_/ _` |  _| / _ \ ' \    ##
+##   \___/|_|  |_|___/    \___\_,_|_| \__,_|\__|_\___/_||_|   ##
 ##                 _____         _ _   _ _                    ##
 ##                |_   _|__  ___| | |_(_) |_                  ##
 ##                  | |/ _ \/ _ \ | / / |  _|                 ##
 ##                  |_|\___/\___/_|_\_\_|\__|                 ##
 ##                                                            ##
 ##   check_metadata_ENA.py                                    ##
-##    * v1 - 29 Jun 2023 *                                    ##
+##    * v1 - 7 Jul 2023 *                                     ##
 ##                                                            ##
 ################################################################
 
@@ -343,6 +353,7 @@ All samples in "sample_accession" have only one type of library_layout!
 - Total number of warning samples: 0
 All samples in "sample_alias" have only one type of library_layout!
 ```
+
 Let's explore the metadata checking results:
 
 * **Runs' Stats**. The following relevant statistics have been calculated for the run accessions: 1) There are a total of 181 run accessions; 2) There are 112 Mus musculus(10090) runs and 69 synthetic metagenome(1235509) runs; 3) All runs used Illumina MiSeq sequencing; 4) All runs have a PAIRED fastq files layout; 5) All runs have AMPLICON+METAGENOMIC data. 
@@ -356,7 +367,8 @@ Let's explore the metadata checking results:
 In this particular case, there were no warning elements to further curate after the checking process. However, we have gained some useful knowledge about this dataset, and we can proceed with the next workflow steps.       
 
 ### 1.4) Metadata Filtering
-Next, we are going to apply some filters to the `PRJEB10949_merged_metadata.tsv` file using the [Filter Metadata](https://github.com/tbcgit/mtdctk/wiki/Filter-Metadata-Program) program. For this purpose, we will use the `PRJEB10949_filterfile_example.tsv` test file, which contains the following information:
+
+Next, we are going to apply some filters to the `PRJEB10949_merged_metadata.tsv` file using the [Filter Metadata](https://github.com/tbcgit/omdctk/wiki/Filter-Metadata-Program) program. For this purpose, we will use the [`PRJEB10949_filterfile_example.tsv`]() test file, which contains the following information:
 
 | variable | filter_type | action | NA_treatment | values |
 | --- | --- | --- | --- | --- |
@@ -366,25 +378,27 @@ Next, we are going to apply some filters to the `PRJEB10949_merged_metadata.tsv`
 | replicate | categorical | keep | keep | ['new'] |
 | tissue | categorical | drop | keep | ['Brain', 'Heart', 'Muscle'] |
 
+For further details about the structure of this file and the expected values for the different columns, see the [Filter Metadata](https://github.com/tbcgit/omdctk/wiki/Filter-Metadata-Program) program documentation. 
+
 **Command**:
 ```
-filter_metadata -t PRJEB10949_merged_metadata.tsv -f PRJEB10949_filterfile_example.tsv -o /home/sapies/Desktop/Example/
+filter_metadata -t PRJEB10949_merged_metadata.tsv -f PRJEB10949_filterfile_example.tsv
 ```
 **Output**:
 ```
 ################################################################
 ##                                                            ##
-##    __  __ _____ ___     ___              _   _             ##
-##   |  \/  |_   _|   \   / __|  _ _ _ __ _| |_(_)___ _ _     ##
-##   | |\/| | | | | |) |  |(_| || | '_/ _` |  _| / _ \ ' \    ##
-##   |_|  |_| |_| |___/   \___\_,_|_| \__,_|\__|_\___/_||_|   ##
+##    ___  __  __ ___      ___              _   _             ##
+##   / _ \|  \/  |   \    / __|  _ _ _ __ _| |_(_)___ _ _     ##
+##   |(_)|| |\/| | |) |   |(_| || | '_/ _` |  _| / _ \ ' \    ##
+##   \___/|_|  |_|___/    \___\_,_|_| \__,_|\__|_\___/_||_|   ##
 ##                 _____         _ _   _ _                    ##
 ##                |_   _|__  ___| | |_(_) |_                  ##
 ##                  | |/ _ \/ _ \ | / / |  _|                 ##
 ##                  |_|\___/\___/_|_\_\_|\__|                 ##
 ##                                                            ##
 ##   filter_metadata.py                                       ##
-##    * v1 - 29 Jun 2023 *                                    ##
+##    * v1 - 7 Jul 2023 *                                     ##
 ##                                                            ##
 ################################################################
 
@@ -394,7 +408,7 @@ Program Parameters:
 ├──────────────────┼───────────────────────────────────┤
 │ metadata_table   │ PRJEB10949_merged_metadata.tsv    │
 │ filter_table     │ PRJEB10949_filterfile_example.tsv │
-│ output_directory │ /home/sapies/Desktop/Example/     │
+│ output_directory │                                   │
 │ plain_text       │ False                             │
 └──────────────────┴───────────────────────────────────┘
 
@@ -441,11 +455,12 @@ NA Treatment:  keep
 Saving results in file:
 /home/sapies/Desktop/Example/filtered_PRJEB10949_merged_metadata.tsv
 ```
+
 As we can see, the program has sequentially applied different filters to the Metadata Table. The resulting `filtered_PRJEB10949_merged_metadata.tsv` file is the one that will be used in the next workflow steps. 
 
 ### 1.5) Metadata Check After Filtering
 
-Now, let's check the metadata again after the previous filtering step.
+Now, let's check the metadata again after filtering. In this case, we will also include the extra stats parameter (-e parameter) indicating the filtering variables to get some extra appearance stats.
 
 **Command**:
 ```
@@ -455,31 +470,31 @@ check_metadata_ENA -t filtered_PRJEB10949_merged_metadata.tsv -e read_count scie
 ```
 ################################################################
 ##                                                            ##
-##    __  __ _____ ___     ___              _   _             ##
-##   |  \/  |_   _|   \   / __|  _ _ _ __ _| |_(_)___ _ _     ##
-##   | |\/| | | | | |) |  |(_| || | '_/ _` |  _| / _ \ ' \    ##
-##   |_|  |_| |_| |___/   \___\_,_|_| \__,_|\__|_\___/_||_|   ##
+##    ___  __  __ ___      ___              _   _             ##
+##   / _ \|  \/  |   \    / __|  _ _ _ __ _| |_(_)___ _ _     ##
+##   |(_)|| |\/| | |) |   |(_| || | '_/ _` |  _| / _ \ ' \    ##
+##   \___/|_|  |_|___/    \___\_,_|_| \__,_|\__|_\___/_||_|   ##
 ##                 _____         _ _   _ _                    ##
 ##                |_   _|__  ___| | |_(_) |_                  ##
 ##                  | |/ _ \/ _ \ | / / |  _|                 ##
 ##                  |_|\___/\___/_|_\_\_|\__|                 ##
 ##                                                            ##
 ##   check_metadata_ENA.py                                    ##
-##    * v1 - 29 Jun 2023 *                                    ##
+##    * v1 - 7 Jul 2023 *                                     ##
 ##                                                            ##
 ################################################################
 
 Program Parameters:
-┌─────────────────────┬─────────────────────────────────────────┐
-│ Argument            │ Value                                   │
-├─────────────────────┼─────────────────────────────────────────┤
-│ metadata_table      │ filtered_PRJEB10949_merged_metadata.tsv │
-│ ena_download_column │ fastq_ftp                               │
-│ fastq_pattern       │ .fastq.gz                               │
-│ sample_column       │ sample_alias                            │
-│ extra_columns_stats │                                         │
-│ plain_text          │ False                                   │
-└─────────────────────┴─────────────────────────────────────────┘
+┌─────────────────────┬───────────────────────────────────────────────────────────────────────┐
+│ Argument            │ Value                                                                 │
+├─────────────────────┼───────────────────────────────────────────────────────────────────────┤
+│ metadata_table      │ filtered_PRJEB10949_merged_metadata.tsv                               │
+│ ena_download_column │ fastq_ftp                                                             │
+│ fastq_pattern       │ .fastq.gz                                                             │
+│ sample_column       │ sample_alias                                                          │
+│ extra_columns_stats │ ['read_count', 'scientific_name', 'miseq_kit', 'replicate', 'tissue'] │
+│ plain_text          │ False                                                                 │
+└─────────────────────┴───────────────────────────────────────────────────────────────────────┘
 
 Loading File:
 
@@ -721,7 +736,6 @@ Adipose tissue       3
          Ileum      15
 Adipose tissue       3
          Liver       3
-
 ```
 
 After applying the previous filters, we see that: 1) There are a total of 21 surviving runs/samples; 2) There are 21 Mus musculus(10090) runs/samples. 
@@ -744,27 +758,31 @@ Thus, all filters have been applied successfully, and we can continue to the nex
 
 ### 2.1) Download Fastqs from ENA
 
-Now, we download the associated available fastq files in ENA using the [Download Fastqs ENA](https://github.com/tbcgit/mtdctk/wiki/Download-Fastqs-ENA-Program) program.
+Now, we download the associated available fastq files from ENA using the [Download Fastqs ENA](https://github.com/tbcgit/omdctk/wiki/Download-Fastqs-ENA-Program) program. We will previously generate a directory called downloads that will be used as Output Directory.
 
-**Command**:
+**Commands**:
 ```
-download_fastqs_ENA -i filtered_PRJEB10949_merged_metadata.tsv -o /home/sapies/Desktop/Example/downloads/
+##Create downloads directory
+mkdir downloads
+
+##Download fastqs
+download_fastqs_ENA -i filtered_PRJEB10949_merged_metadata.tsv -o downloads
 ```
 **Output**:
 ```
 ################################################################
 ##                                                            ##
-##    __  __ _____ ___     ___              _   _             ##
-##   |  \/  |_   _|   \   / __|  _ _ _ __ _| |_(_)___ _ _     ##
-##   | |\/| | | | | |) |  |(_| || | '_/ _` |  _| / _ \ ' \    ##
-##   |_|  |_| |_| |___/   \___\_,_|_| \__,_|\__|_\___/_||_|   ##
+##    ___  __  __ ___      ___              _   _             ##
+##   / _ \|  \/  |   \    / __|  _ _ _ __ _| |_(_)___ _ _     ##
+##   |(_)|| |\/| | |) |   |(_| || | '_/ _` |  _| / _ \ ' \    ##
+##   \___/|_|  |_|___/    \___\_,_|_| \__,_|\__|_\___/_||_|   ##
 ##                 _____         _ _   _ _                    ##
 ##                |_   _|__  ___| | |_(_) |_                  ##
 ##                  | |/ _ \/ _ \ | / / |  _|                 ##
 ##                  |_|\___/\___/_|_\_\_|\__|                 ##
 ##                                                            ##
 ##   download_fastqs_ENA.py                                   ##
-##    * v1 - 29 Jun 2023 *                                    ##
+##    * v1 - 7 Jul 2023 *                                     ##
 ##                                                            ##
 ################################################################
 
@@ -777,7 +795,7 @@ Program Parameters:
 │ ena_download_column │ fastq_ftp                               │
 │ max_conn            │ 5                                       │
 │ parfive_verbose     │ False                                   │
-│ output_directory    │ /home/sapies/Desktop/Example/downloads/ │
+│ output_directory    │ downloads                               │
 │ plain_text          │ False                                   │
 └─────────────────────┴─────────────────────────────────────────┘
 
@@ -807,33 +825,33 @@ parfive
 2.0.2
 
 Resulting files saved in:
-/home/sapies/Desktop/Example/downloads/
+downloads
 ```
-As we can see, the program has downloaded the available fastq files of interest from ENA using the parfive package (https://pypi.org/project/parfive/). A total of 42 fastq files (21 PAIRED fastq files) have been downloaded using the `filtered_PRJEB10949_merged_metadata.tsv` file as reference. The resulting fastq files have been saved in the "downloads" output directory.
+As we can see, the program has downloaded the available fastq files of interest from ENA using the parfive package (https://pypi.org/project/parfive/). A total of 42 fastq files (21 PAIRED fastq files) have been downloaded using the `filtered_PRJEB10949_merged_metadata.tsv` file as reference. The resulting fastq files have been saved in the downloads Output Directory.
 
 ### 2.2) Checking of Downloaded Fastq Files 
 
-Now, we are going to check the integrity of the downloaded fastq files using the [Check Fastqs ENA](https://github.com/tbcgit/mtdctk/wiki/Check-Fastqs-ENA-Program) program.
+Now, we are going to check the integrity of the downloaded fastq files using the [Check Fastqs ENA](https://github.com/tbcgit/omdctk/wiki/Check-Fastqs-ENA-Program) program.
 
 **Command**:
 ```
-check_fastqs_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d /home/sapies/Desktop/Example/downloads --md5_check
+check_fastqs_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d downloads --md5_check
 ```
 **Output**:
 ```
 ################################################################
 ##                                                            ##
-##    __  __ _____ ___     ___              _   _             ##
-##   |  \/  |_   _|   \   / __|  _ _ _ __ _| |_(_)___ _ _     ##
-##   | |\/| | | | | |) |  |(_| || | '_/ _` |  _| / _ \ ' \    ##
-##   |_|  |_| |_| |___/   \___\_,_|_| \__,_|\__|_\___/_||_|   ##
+##    ___  __  __ ___      ___              _   _             ##
+##   / _ \|  \/  |   \    / __|  _ _ _ __ _| |_(_)___ _ _     ##
+##   |(_)|| |\/| | |) |   |(_| || | '_/ _` |  _| / _ \ ' \    ##
+##   \___/|_|  |_|___/    \___\_,_|_| \__,_|\__|_\___/_||_|   ##
 ##                 _____         _ _   _ _                    ##
 ##                |_   _|__  ___| | |_(_) |_                  ##
 ##                  | |/ _ \/ _ \ | / / |  _|                 ##
 ##                  |_|\___/\___/_|_\_\_|\__|                 ##
 ##                                                            ##
 ##   check_fastqs_ENA.py                                      ##
-##    * v1 - 29 Jun 2023 *                                    ##
+##    * v1 - 7 Jul 2023 *                                     ##
 ##                                                            ##
 ################################################################
 
@@ -842,7 +860,7 @@ Program Parameters:
 │ Argument            │ Value                                   │
 ├─────────────────────┼─────────────────────────────────────────┤
 │ metadata_table      │ filtered_PRJEB10949_merged_metadata.tsv │
-│ fastqs_directory    │ /home/sapies/Desktop/Example/downloads  │
+│ fastqs_directory    │ downloads                               │
 │ ena_download_column │ fastq_ftp                               │
 │ fastq_pattern       │ .fastq.gz                               │
 │ md5_check           │ True                                    │
@@ -889,6 +907,7 @@ This may take a while...
 
 All MD5s present in the Metadata Table match the MD5s calculated for their corresponding Fastq files!
 ```
+
 Let's explore the fastqs checking results:
 
 * **Main Information**. The following relevant statistics have been calculated: 1) There are a total of 21 run accessions; 2) There are a total of 21 sample accessions; 3) There are a total of 21 sample aliases; 4) All runs have a PAIRED fastq files layout; 5) The number of URLs expected to be downloaded was 42 files; 6) The number of fastq files in the provided fastqs directory is 42 files.
@@ -903,27 +922,27 @@ In this particular dataset, we had technical replicates for the different sample
 
 ### 3.1) Make Raw Treatment Template
 
-First, we will generate a raw treatment template using the [Make Treatment Template ENA](https://github.com/tbcgit/mtdctk/wiki/Make-Treatment-Template-ENA-Program) program. 
+First, we will generate a raw treatment template using the [Make Treatment Template ENA](https://github.com/tbcgit/omdctk/wiki/Make-Treatment-Template-ENA-Program) program. 
 
 **Command**:
 ```
-make_treatment_template_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d /home/sapies/Desktop/Example/downloads --extra_sample_columns sample_column -o /home/sapies/Desktop/Example/
+make_treatment_template_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d downloads --extra_sample_columns sample_column
 ```
 **Output**:
 ```
 ################################################################
 ##                                                            ##
-##    __  __ _____ ___     ___              _   _             ##
-##   |  \/  |_   _|   \   / __|  _ _ _ __ _| |_(_)___ _ _     ##
-##   | |\/| | | | | |) |  |(_| || | '_/ _` |  _| / _ \ ' \    ##
-##   |_|  |_| |_| |___/   \___\_,_|_| \__,_|\__|_\___/_||_|   ##
+##    ___  __  __ ___      ___              _   _             ##
+##   / _ \|  \/  |   \    / __|  _ _ _ __ _| |_(_)___ _ _     ##
+##   |(_)|| |\/| | |) |   |(_| || | '_/ _` |  _| / _ \ ' \    ##
+##   \___/|_|  |_|___/    \___\_,_|_| \__,_|\__|_\___/_||_|   ##
 ##                 _____         _ _   _ _                    ##
 ##                |_   _|__  ___| | |_(_) |_                  ##
 ##                  | |/ _ \/ _ \ | / / |  _|                 ##
 ##                  |_|\___/\___/_|_\_\_|\__|                 ##
 ##                                                            ##
 ##   make_treatment_template_ENA.py                           ##
-##    * v1 - 29 Jun 2023 *                                    ##
+##    * v1 - 7 Jul 2023 *                                     ##
 ##                                                            ##
 ################################################################
 
@@ -932,13 +951,13 @@ Program Parameters:
 │ Argument             │ Value                                   │
 ├──────────────────────┼─────────────────────────────────────────┤
 │ metadata_table       │ filtered_PRJEB10949_merged_metadata.tsv │
-│ fastqs_directory     │ /home/sapies/Desktop/Example/downloads  │
+│ fastqs_directory     │ downloads                               │
 │ ena_download_column  │ fastq_ftp                               │
 │ fastq_pattern        │ .fastq.gz                               │
 │ r1_pattern           │ _1.fastq.gz                             │
 │ r2_pattern           │ _2.fastq.gz                             │
 │ extra_sample_columns │ ['sample_column']                       │
-│ output_directory     │ /home/sapies/Desktop/Example/           │
+│ output_directory     │                                         │
 │ plain_text           │ False                                   │
 └──────────────────────┴─────────────────────────────────────────┘
 
@@ -968,33 +987,34 @@ Creating Raw Treatment Template:
 Saving results in file:
 /home/sapies/Desktop/Example/raw_treatment_template_filtered_PRJEB10949_merged_metadata.tsv
 ```
-The resulting `raw_treatment_template_filtered_PRJEB10949_merged_metadata.tsv` file will be further curated so that it can be used by the next programs of the workflow, [Treat Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Merge-Metadata-Program) and [Treat Fastqs](https://github.com/tbcgit/mtdctk/wiki/Treat-Fastqs-Program) programs. The three programs together can be used for the extra treatment of fastq files and associated metadata. 
 
-After examining the candidate columns provided by the program, we selected the column named "sample_column" as the sample_name column. With respect to the treatment values, we will apply the copy mode to the surviving Liver samples (Liver-1, Liver-2, Liver-3), the merge mode to the surviving MAT samples (MAT-1, MAT-2, MAT-3), and merge mode to the surviving Ileum samples (Ileum-1, Ileum-2, Ileum-3, Ileum-4, Ileum-5, Ileum-6). Thus generating the final `treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv` test file that will be used for the remaining treatment steps.    
+The resulting `raw_treatment_template_filtered_PRJEB10949_merged_metadata.tsv` file will be further curated so that it can be used by the next programs of the workflow, [Treat Metadata ENA](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-ENA-Program) and [Treat Fastqs](https://github.com/tbcgit/omdctk/wiki/Treat-Fastqs-Program) programs. The three programs together can be used for the extra treatment of fastq files and associated metadata. 
+
+After examining the candidate columns provided by the program, we selected the column named "sample_column" as the sample_name column. With respect to the treatment values, we will apply the copy mode to the surviving Liver samples (Liver-1, Liver-2, Liver-3), the merge mode to the surviving MAT samples (MAT-1, MAT-2, MAT-3), and merge mode to the surviving Ileum samples (Ileum-1, Ileum-2, Ileum-3, Ileum-4, Ileum-5, Ileum-6). Thus generating the final [`treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv`]() test file that will be used for the remaining treatment steps.    
 
 ### 3.2) Treat Metadata
 
-Now, we will use the [Treat Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Treat-Metadata-ENA-Program) program to combine and treat the metadata associated with the fastq files based on the treatment information provided by the final `treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv` test file. After examining the `filtered_PRJEB10949_merged_metadata.tsv` file the following metadata columns (Run, Sample, run_accessions, run_label) will be indicated as Extra No Warning Columns.
+Now, we will use the [Treat Metadata ENA](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-ENA-Program) program to combine and treat the metadata associated with the fastq files based on the treatment information provided by the final [`treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv`]() test file. After examining the `filtered_PRJEB10949_merged_metadata.tsv` file the following metadata columns (Run, Sample, run_accessions, run_label) will be indicated as Extra No Warning Columns.
 
 **Command**:
 ```
-treat_metadata_ENA -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -m filtered_PRJEB10949_merged_metadata.tsv -o /home/sapies/Desktop/Example/ --extra_no_warning_columns Run Sample run_accessions run_label
+treat_metadata_ENA -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -m filtered_PRJEB10949_merged_metadata.tsv --extra_no_warning_columns Run Sample run_accessions run_label
 ```
 **Output**:
 ```
 ################################################################
 ##                                                            ##
-##    __  __ _____ ___     ___              _   _             ##
-##   |  \/  |_   _|   \   / __|  _ _ _ __ _| |_(_)___ _ _     ##
-##   | |\/| | | | | |) |  |(_| || | '_/ _` |  _| / _ \ ' \    ##
-##   |_|  |_| |_| |___/   \___\_,_|_| \__,_|\__|_\___/_||_|   ##
+##    ___  __  __ ___      ___              _   _             ##
+##   / _ \|  \/  |   \    / __|  _ _ _ __ _| |_(_)___ _ _     ##
+##   |(_)|| |\/| | |) |   |(_| || | '_/ _` |  _| / _ \ ' \    ##
+##   \___/|_|  |_|___/    \___\_,_|_| \__,_|\__|_\___/_||_|   ##
 ##                 _____         _ _   _ _                    ##
 ##                |_   _|__  ___| | |_(_) |_                  ##
 ##                  | |/ _ \/ _ \ | / / |  _|                 ##
 ##                  |_|\___/\___/_|_\_\_|\__|                 ##
 ##                                                            ##
 ##   treat_metadata_ENA.py                                    ##
-##    * v1 - 29 Jun 2023 *                                    ##
+##    * v1 - 7 Jul 2023 *                                     ##
 ##                                                            ##
 ################################################################
 
@@ -1011,7 +1031,7 @@ Program Parameters:
 │ fastq_pattern              │ .fastq.gz                                                          │
 │ r1_pattern                 │ _1.fastq.gz                                                        │
 │ r2_pattern                 │ _2.fastq.gz                                                        │
-│ output_directory           │ /home/sapies/Desktop/Example/                                      │
+│ output_directory           │                                                                    │
 │ plain_text                 │ False                                                              │
 └────────────────────────────┴────────────────────────────────────────────────────────────────────┘
 
@@ -1039,31 +1059,36 @@ Post-treatment Information:
 Saving results in file:
 /home/sapies/Desktop/Example/treated_filtered_PRJEB10949_merged_metadata.tsv
 ```
-Initially, the `filtered_PRJEB10949_merged_metadata.tsv` file presented 21 run accessions. After treatment, the resulting `treated_filtered_PRJEB10949_merged_metadata.tsv` file presents information about 12 samples. When combining information for a final sample name, if multiple different values are found, these will be separated by a semicolon (;), and the program will generate a warning report that should be used to check for possible metadata inconsistencies. In this particular case, no warnings were raised. The resulting `treated_filtered_PRJEB10949_merged_metadata.tsv` contains the final Metadata Table for this example. For further details about the structure of this file, see the [Treat Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Treat-Metadata-ENA-Program) program documentation.     
+
+Initially, the `filtered_PRJEB10949_merged_metadata.tsv` file presented 21 run accessions. After treatment, the resulting `treated_filtered_PRJEB10949_merged_metadata.tsv` file presents information about 12 samples. When combining information for a final sample name, if multiple different values are found, these will be separated by a semicolon (;), and the program will generate a warning report that should be used to check for possible metadata inconsistencies. In this particular case, no warnings were raised. The resulting `treated_filtered_PRJEB10949_merged_metadata.tsv` contains the final Metadata Table for this tutorial. For further details about the structure of this file, see the [Treat Metadata ENA](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-ENA-Program) program documentation.     
 
 ### 3.3) Treat Fastqs
 
-Finally, we will use the [Treat Fastqs](https://github.com/tbcgit/mtdctk/wiki/Treat-Fastqs-Program) program to perform the different treatment operations on the downloaded fastq files based on the treatment information in the final `treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv` test file.
+Finally, we will use the [Treat Fastqs](https://github.com/tbcgit/omdctk/wiki/Treat-Fastqs-Program) program to perform the different treatment operations on the downloaded fastq files based on the treatment information in the final [`treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv`]() test file. We will previously generate a directory called treated_files that will be used as Output Directory.
 
-**Command**:
+**Commands**:
 ```
-treat_fastqs -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -i /home/sapies/Desktop/Example/downloads -o /home/sapies/Desktop/Example/treated_files
+##Create treated_files directory
+mkdir treated_files
+
+##Treat fastq files
+treat_fastqs -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -i downloads -o treated_files
 ```
 **Output**:
 ```
 ################################################################
 ##                                                            ##
-##    __  __ _____ ___     ___              _   _             ##
-##   |  \/  |_   _|   \   / __|  _ _ _ __ _| |_(_)___ _ _     ##
-##   | |\/| | | | | |) |  |(_| || | '_/ _` |  _| / _ \ ' \    ##
-##   |_|  |_| |_| |___/   \___\_,_|_| \__,_|\__|_\___/_||_|   ##
+##    ___  __  __ ___      ___              _   _             ##
+##   / _ \|  \/  |   \    / __|  _ _ _ __ _| |_(_)___ _ _     ##
+##   |(_)|| |\/| | |) |   |(_| || | '_/ _` |  _| / _ \ ' \    ##
+##   \___/|_|  |_|___/    \___\_,_|_| \__,_|\__|_\___/_||_|   ##
 ##                 _____         _ _   _ _                    ##
 ##                |_   _|__  ___| | |_(_) |_                  ##
 ##                  | |/ _ \/ _ \ | / / |  _|                 ##
 ##                  |_|\___/\___/_|_\_\_|\__|                 ##
 ##                                                            ##
 ##   treat_fastqs.py                                          ##
-##    * v1 - 29 Jun 2023 *                                    ##
+##    * v1 - 7 Jul 2023 *                                     ##
 ##                                                            ##
 ################################################################
 
@@ -1072,8 +1097,8 @@ Program Parameters:
 │ Argument           │ Value                                                              │
 ├────────────────────┼────────────────────────────────────────────────────────────────────┤
 │ treatment_template │ treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv │
-│ input_directory    │ /home/sapies/Desktop/Example/downloads                             │
-│ output_directory   │ /home/sapies/Desktop/Example/treated_files                         │
+│ input_directory    │ downloads                                                          │
+│ output_directory   │ treated_files                                                      │
 │ fastq_pattern      │ .fastq.gz                                                          │
 │ r1_pattern         │ _1.fastq.gz                                                        │
 │ r2_pattern         │ _2.fastq.gz                                                        │
@@ -1193,6 +1218,7 @@ Post-treatment Information:
   o Number of Fastq files in Output Directory: 24
 
 Resulting files saved in:
-/home/sapies/Desktop/Example/treated_files
+treated_files
 ```
-As we can see, the program has treated the corresponding fast files. A total of 42 fastq files (21 PAIRED fastq files) have been treated, generating a final set of 24 fastq files (12 PAIRED fastq files). The resulting fastq files saved in the "treated_files" output directory correspond to the final fastq files for this example.
+
+As we can see, the program has treated the corresponding fast files. A total of 42 fastq files (21 PAIRED fastq files) have been treated, generating a final set of 24 fastq files (12 PAIRED fastq files). The resulting fastq files saved in the treated_files Output Directory correspond to the final fastq files for this tutorial.
