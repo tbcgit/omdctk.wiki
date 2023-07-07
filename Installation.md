@@ -6,33 +6,33 @@ This package requires Python3 (**>=3.10**)
 
 ### Installation with Pip
 
-This is the easiest way to install MTD Curation Toolkit. pip is the package manager for the Python Package Manager(PyPI).
+This is the easiest way to install OMD Curation Toolkit. pip is the package manager for the Python Package Manager(PyPI).
 
 ```
 ## Check that python3 version (>=3.10)
 python3 --version
 
 ## Install package
-pip install mtdctk==1.0
+pip install omdctk==1.0
 ```
 
 ### Installation with Conda env
 
 ```
 ## Create Conda env with python 3.10
-conda create --name mtdctk python=3.10
+conda create --name omdctk python=3.10
 
-## Install MTD Curation Toolkit with pip
-pip install mtdctk==1.0
+## Install package with pip
+pip install omdctk==1.0
 ```
 
 ### Installation from source
 ```
 ## Clone GitHub repository
-git clone https://github.com/tbcgit/mtdctk.git
+git clone https://github.com/tbcgit/omdctk.git
 
 ##Enter directory were the pyproject.toml file is located
-cd mtdctk/src/mtdctk
+cd omdctk/src/omdctk
 
 ## Check that python3 version (>=3.10)
 python3 --version
@@ -43,7 +43,7 @@ pip install .
 
 ## Test installation
 
-To check that the installation was successful, we will use the [Test mtdctk](https://github.com/tbcgit/mtdctk/wiki/Test-mtdctk-Program) program. This program will test all the programs in the package using the **PRJEB10949** project. Take into account that you need to provide an already existing directory with the Output Directory parameter (-o parameter). This would be the location in which all the resulting files and sub-directories will be generated. Furthermore, the test may take a few minutes depending on your computer and internet connection. 
+To check that the installation was successful, we will use the [Test omdctk](https://github.com/tbcgit/omdctk/wiki/Test-omdctk-Program) program. This program will test all the programs in the package using the **PRJEB10949** project. Take into account that you need to provide an already existing directory with the Output Directory parameter (-o parameter). This would be the location in which all the resulting files and sub-directories will be generated. Furthermore, the test may take a few minutes depending on your computer and internet connection. 
 
 **Commands**:
 ```
@@ -51,24 +51,24 @@ To check that the installation was successful, we will use the [Test mtdctk](htt
 mkdir Example
 
 ## Run test
-test_mtdctk -o Example
+test_omdctk -o Example
 ```
 
 **Output**:
 ```
 ################################################################
 ##                                                            ##
-##    __  __ _____ ___     ___              _   _             ##
-##   |  \/  |_   _|   \   / __|  _ _ _ __ _| |_(_)___ _ _     ##
-##   | |\/| | | | | |) |  |(_| || | '_/ _` |  _| / _ \ ' \    ##
-##   |_|  |_| |_| |___/   \___\_,_|_| \__,_|\__|_\___/_||_|   ##
+##    ___  __  __ ___      ___              _   _             ##
+##   / _ \|  \/  |   \    / __|  _ _ _ __ _| |_(_)___ _ _     ##
+##   |(_)|| |\/| | |) |   |(_| || | '_/ _` |  _| / _ \ ' \    ##
+##   \___/|_|  |_|___/    \___\_,_|_| \__,_|\__|_\___/_||_|   ##
 ##                 _____         _ _   _ _                    ##
 ##                |_   _|__  ___| | |_(_) |_                  ##
 ##                  | |/ _ \/ _ \ | / / |  _|                 ##
 ##                  |_|\___/\___/_|_\_\_|\__|                 ##
 ##                                                            ##
-##   test.py                                                  ##
-##    * v1 - 29 Jun 2023 *                                    ##
+##   test_omdctk.py                                           ##
+##    * v1 - 7 Jul 2023 *                                     ##
 ##                                                            ##
 ################################################################
 
@@ -80,12 +80,12 @@ Program Parameters:
 │ plain_text       │ False   │
 └──────────────────┴─────────┘
 
+This may take a while...
+
 1) Testing download_metadata_ENA.py:
 
 Command:
 download_metadata_ENA -p PRJEB10949 -o Example --plain_text
-
-This may take a while...
 
 Result: 
 Success! All expected files have been generated!
@@ -173,3 +173,5 @@ treat_metadata_ENA -t treatment_template_filtered_PRJEB10949_merged_metadata_exa
 Result: 
 Success! All expected files have been generated!
 ```
+
+To see a full and detailed example of dataset curation, see the [Tutorial Full Example](https://github.com/tbcgit/omdctk/wiki/Tutorial-Full-Example) page.
