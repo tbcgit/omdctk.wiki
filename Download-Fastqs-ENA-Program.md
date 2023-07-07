@@ -19,7 +19,8 @@ There are two execution modes available:
 | `run_accession.fastq.gz` | `Files` | Various Fastq files from the ENA study project of interest  |
 | `errors_report.tsv` | `File` | Errors Report. Only produced if download errors occurred.  |
 
-The resulting fastq files are the ones that will be used in the next workflow steps. To get an idea of what the next step is, check the [workflow's diagram](https://github.com/tbcgit/mtdctk/wiki).
+The resulting fastq files are the ones that will be used in the next workflow step, namely the [Check Fastqs ENA](https://github.com/tbcgit/omdctk/wiki/Check-Fastqs-ENA-Program) program. Depending on whether or not your fastq files are ready to use, you will have finished your curation process or need to further treat the downloaded fastq files and associated metadata (using the [Make Treatment Template ENA](https://github.com/tbcgit/omdctk/wiki/Make-Treatment-Template-ENA-Program), [Treat Metadata ENA](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-ENA-Program), and [Treat Fastqs](https://github.com/tbcgit/omdctk/wiki/Treat-Fastqs-Program) programs), respectively. To get an idea of what the next step would be in your particular case, check the [workflow's diagram](https://github.com/tbcgit/omdctk/wiki).
+
 
 ## Arguments
 
