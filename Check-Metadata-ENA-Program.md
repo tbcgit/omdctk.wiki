@@ -77,3 +77,5 @@ check_metadata_ENA -t PRJEB10949_ENA_metadata.tsv -e tissue "common name"
 ```
 check_metadata_ENA -t PRJEB10949_ENA_metadata.tsv -c submitted_ftp
 ```
+
+To see a full and detailed example, see the [Tutorial Full Example](https://github.com/tbcgit/omdctk/wiki/Tutorial-Full-Example) page.
