@@ -27,7 +27,7 @@ For instance, see the [`PRJEB10949_filterfile_example.tsv`]() test file, which c
 **Input Elements:**
 | Input | Type | Description |
 | --- | --- | --- |
-| `PROJECT_metadata.tsv` | `File` | Metadata Table. One of the Metadata Tables generated in the different steps of the workflow by download_metadata_ENA program (`PROJECT_ENA_metadata.tsv`), or merge_metadata program (`PROJECT_merged_metadata.tsv`). |
+| `PROJECT_metadata.tsv`  | `File` | Metadata Table. One of the Metadata Tables generated in the different steps of the workflow by **Download Metadata ENA** program (`PROJECT_ENA_metadata.tsv`), **Merge Metadata** program (`PROJECT_merged_metadata.tsv`) or **Filter Metadata** program (`PROJECT_filtered_metadata.tsv`)|
 | `PROJECT_filter_file.tsv` | `File` | Filter Table |
 
 **Output Elements:**
