@@ -1,6 +1,6 @@
 ## Description
 
-The **check_metadata_ENA program** enables the carry out of the main analysis and checks related to the metadata tables generated at different points of the workflow. This program corresponds to the **Control Check Programs group**, <u>which means that it will not generate output files, but rather only information through the command terminal (stdout)<u>.
+The **Check Metadata ENA** program enables the carry out of the main analysis and checks related to the metadata tables generated at different points of the workflow. This program corresponds to the **Control Check Programs group**, <u>which means that it will not generate output files, but rather only information through the command terminal (stdout)<u>.
 
 The analyses are divided into four main parts:
 
@@ -78,4 +78,4 @@ check_metadata_ENA -t PRJEB10949_ENA_metadata.tsv -e tissue "common name"
 check_metadata_ENA -t PRJEB10949_ENA_metadata.tsv -c submitted_ftp
 ```
 
-To see a full and detailed example, see the [Tutorial Full Example](https://github.com/tbcgit/omdctk/wiki/Tutorial-Full-Example) page.
+To see a full and detailed example of dataset curation, see the [Tutorial Full Example](https://github.com/tbcgit/omdctk/wiki/Tutorial-Full-Example) page.
