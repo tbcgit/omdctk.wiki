@@ -1,6 +1,6 @@
 ## Description
 
-The **check_metadata_ENA program** enables the carry out of the main analysis and checks related to the metadata tables generated at different points of the workflow. This program corresponds to the **Control Check Programs group**.
+The **check_metadata_ENA program** enables the carry out of the main analysis and checks related to the metadata tables generated at different points of the workflow. This program corresponds to the **Control Check Programs group**, <u>which means that it will not generate output files, but rather only information through the command terminal (stdout)<u>.
 
 The analyses are divided into four main parts:
 
@@ -59,21 +59,21 @@ check_metadata_ENA [-h] -t METADATA_TABLE
 
 * Check metadata with colored text stdout: 
 ```
-check_metadata_ENA -t PRJEB10949_merged_metadata.tsv
+check_metadata_ENA -t PRJEB10949_ENA_metadata.tsv
 ```
 * Check metadata with plain text stdout: 
 ```
-check_metadata_ENA -t PRJEB10949_merged_metadata.tsv --plain_text
+check_metadata_ENA -t PRJEB10949_ENA_metadata.tsv --plain_text
 ```
-* Check metadata using "sample_column" instead of "sample_alias"(-s parameter): 
+* Check metadata using "sample_title" instead of "sample_alias"(-s parameter): 
 ```
-check_metadata_ENA -t PRJEB10949_merged_metadata.tsv -s sample_column 
+check_metadata_ENA -t PRJEB10949_ENA_metadata.tsv -s sample_title 
 ```
 * Check metadata and get extra stats for "tissue" and "common name" columns: 
 ```
-check_metadata_ENA -t PRJEB10949_merged_metadata.tsv -e tissue "common name"
+check_metadata_ENA -t PRJEB10949_ENA_metadata.tsv -e tissue "common name"
 ```
 * Check metadata using "submitted_ftp" instead of the default "fastq_ftp" as ENA Download Column:
 ```
-check_metadata_ENA -t PRJEB10949_merged_metadata.tsv -c submitted_ftp
+check_metadata_ENA -t PRJEB10949_ENA_metadata.tsv -c submitted_ftp
 ```
