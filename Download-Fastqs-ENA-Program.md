@@ -6,7 +6,7 @@ There are two execution modes available:
 
 * **ENA Metadata Mode**. This mode will process the information from the previously generated Metadata Table file for the indicated ENA Download Column (-c parameter) and download the corresponding fastq files. If download errors are detected, a report with the conflicting URLs and error codes will be generated. 
 
-* **LINKS Mode**. This mode will download the provided URLs in the Links TXT file (in which each line corresponds to a unique URL). This mode is especially useful, in order to re-launch URLs from error reports that could not be downloaded in previous attempts. 
+* **LINKS Mode**. This mode will download the provided URLs in the Links TXT file (in which each line corresponds to a unique URL). This mode is especially useful, in order to re-launch URLs from error reports that could not be downloaded in previous attempts. See the [`PRJEB10949_error_urls_example.txt`](https://github.com/tbcgit/omdctk/blob/main/misc/PRJEB10949_error_urls_example.txt) example file. 
 
 **Input Elements:**
 | Input | Type | Description |
@@ -49,30 +49,30 @@ download_fastqs_ENA [-h] -i INPUT_FILE [-m {ENA,LINKS}]
 
 * Download fastqs from Metadata Table with colored text stdout: 
 ```
-download_fastqs_ENA -i filtered_PRJEB10949_merged_metadata.tsv
+download_fastqs_ENA -i PRJEB10949_ENA_metadata.tsv
 ```
 * Download fastqs from Metadata Table with plain text stdout: 
 ```
-download_fastqs_ENA -i filtered_PRJEB10949_merged_metadata.tsv --plain_text
+download_fastqs_ENA -i PRJEB10949_ENA_metadata.tsv --plain_text
 ```
 * Download fastqs from URLs TXT file: 
 ```
-download_fastqs_ENA -i PRJEB10949_error_report_urls.txt -m LINKS
+download_fastqs_ENA -i PRJEB10949_error_urls_example.txt -m LINKS
 ```
 * Download fastqs from Metadata Table using "submitted_ftp" instead of the default "fastq_ftp" as ENA Download Column: 
 ```
-download_fastqs_ENA -i filtered_PRJEB10949_merged_metadata.tsv -c submitted_ftp
+download_fastqs_ENA -i PRJEB10949_ENA_metadata.tsv -c submitted_ftp
 ```
 * Download 10 fastqs simultaneously instead of 5 from Metadata Table : 
 ```
-download_fastqs_ENA -i filtered_PRJEB10949_merged_metadata.tsv -n 10
+download_fastqs_ENA -i PRJEB10949_ENA_metadata.tsv -n 10
 ```
 * Download fastqs from Metadata Table activating Parfive verbose: 
 ```
-download_fastqs_ENA -i filtered_PRJEB10949_merged_metadata.tsv --parfive_verbose
+download_fastqs_ENA -i PRJEB10949_ENA_metadata.tsv --parfive_verbose
 ```
-* Download fastqs from Metadata Table in the specified directory: 
+* Download fastqs from Metadata Table in the specified directory (downloads): 
 ```
-download_fastqs_ENA -i filtered_PRJEB10949_merged_metadata.tsv -o downloads
+download_fastqs_ENA -i PRJEB10949_ENA_metadata.tsv -o downloads
 ```
 To see a full and detailed example of dataset curation, see the [Tutorial Full Example](https://github.com/tbcgit/omdctk/wiki/Tutorial-Full-Example) page.
