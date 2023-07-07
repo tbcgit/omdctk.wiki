@@ -11,7 +11,7 @@ There are two execution modes available:
 **Input Elements:**
 | Input | Type | Description |
 | --- | --- | --- |
-| `PROJECT_metadata.tsv` or `links.txt` | `File` | Input File. For ENA Metadata Mode, it will be one of the Metadata Tables generated in the different steps of the workflow by download_metadata_ENA program (`PROJECT_ENA_metadata.tsv`), merge_metadata program (`PROJECT_merged_metadata.tsv`) or filter_metadata program (`PROJECT_filtered_metadata.tsv`). Whereas for LINKS Mode, it will be a TXT file with URLs to download.   |
+| `PROJECT_metadata.tsv` or `links.txt` | `File` | Input File. For ENA Metadata Mode, it will be one of the Metadata Tables generated in the different steps of the workflow by **Download Metadata ENA** program (`PROJECT_ENA_metadata.tsv`), **Merge Metadata** program (`PROJECT_merged_metadata.tsv`) or **Filter Metadata** program (`PROJECT_filtered_metadata.tsv`). Whereas for LINKS Mode, it will be a TXT file with URLs to download.   |
 
 **Output Elements:**
 | Output | Type | Description |
