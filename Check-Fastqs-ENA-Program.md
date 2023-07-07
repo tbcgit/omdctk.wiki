@@ -1,6 +1,6 @@
 ## Description
 
-The **check_fastqs_ENA program** enables to carry out some checks of interest on the downloaded fastq files. This program corresponds to the **Control Check Programs group**.
+The **Check Fastqs ENA** program enables to carry out some checks of interest on the downloaded fastq files. This program corresponds to the **Control Check Programs group**, <u>which means that it will not generate output files, but rather only information through the command terminal (stdout)<u>.
 
 The analyses are divided into two main parts:
 
@@ -49,21 +49,23 @@ check_fastqs_ENA [-h] -t METADATA_TABLE -d FASTQS_DIRECTORY
 
 * Check fastqs with colored text stdout: 
 ```
-check_fastqs_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d downloads
+check_fastqs_ENA -t PRJEB10949_ENA_metadata.tsv -d downloads
 ```
 * Check fastqs with plain text stdout: 
 ```
-check_fastqs_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d downloads --plain_text
+check_fastqs_ENA -t PRJEB10949_ENA_metadata.tsv -d downloads --plain_text
 ```
 * Check fastqs using  "submitted_ftp" instead of the default "fastq_ftp" as ENA Download Column: 
 ```
-check_fastqs_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d downloads -c submitted_ftp
+check_fastqs_ENA -t PRJEB10949_ENA_metadata.tsv -d downloads -c submitted_ftp
+```
+* Check fastqs using additional MD5 Check mode: 
+```
+check_fastqs_ENA -t PRJEB10949_ENA_metadata.tsv -d downloads --md5_check 
 ```
 * Check fastqs using  "fq.gz" instead of the default "fastq.gz" Fastq Pattern: 
 ```
 check_fastqs_ENA -t PROJECT_metadata_files_other_fastq_extension.tsv -d downloads -p ".fq.gz"
 ```
-* Check fastqs using additional MD5 Check mode: 
-```
-check_fastqs_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d downloads --md5_check 
-```
+
+To see a full and detailed example of dataset curation, see the [Tutorial Full Example](https://github.com/tbcgit/omdctk/wiki/Tutorial-Full-Example) page.
