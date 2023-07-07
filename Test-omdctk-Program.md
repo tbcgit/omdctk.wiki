@@ -1,6 +1,6 @@
 ## Description
 
-The **test_omdctk** program allows to test all the programs of the package using the **PRJEB10949** project. This program is especially useful to check that the installation of the package has been successful and to get an example of the files generated during a complete dataset curation process. 
+The **Test omdctk** program allows to test all the programs of the package using the **PRJEB10949** project. This program is especially useful to check that the installation of the package has been successful and to get an example of the files generated during a complete dataset curation process. 
 
 ## Arguments
 
@@ -23,9 +23,10 @@ test_omdctk [-h] -o OUTPUT_DIRECTORY [-x] [-v]
 
 * Test package programs with colored text stdout: 
 ```
-test_omdctk -o /home/user/Desktop/Example
+test_omdctk -o Example
 ```
 * Test package programs with plain text stdout: 
 ```
-test_omdctk -o /home/user/Desktop/Example --plain_text
+test_omdctk -o Example --plain_text
 ```
+To see a full and detailed example of dataset curation, see the [Tutorial Full Example](https://github.com/tbcgit/omdctk/wiki/Tutorial-Full-Example) page.
