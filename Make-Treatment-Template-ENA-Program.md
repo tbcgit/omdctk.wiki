@@ -25,7 +25,7 @@ For further details, of a curated template see the [`treatment_template_filtered
 | --- | --- | --- |
 | `PROJECT_raw_treatment_template.tsv` | `File` | Raw Treatment Template File  |
 
-The resulting `PROJECT_raw_treatment_template.tsv` file needs to be further curated to obtain the `PROJECT_treatment_template.tsv`. The latter will be used in the next workflow steps, using the [Treat Metadata ENA](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-ENA-Program) and [Treat Fastqs](https://github.com/tbcgit/omdctk/wiki/Treat-Fastqs-Program) programs.
+The resulting `PROJECT_raw_treatment_template.tsv` file needs to be further curated to obtain the `PROJECT_treatment_template.tsv`. The latter will be used in the next workflow steps, using the [Treat Metadata ENA](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-ENA-Program) and [Treat Fastqs](https://github.com/tbcgit/omdctk/wiki/Treat-Fastqs-Program) programs. To get a general idea of the optional treatment steps of the workflow, check the [workflow's diagram](https://github.com/tbcgit/omdctk/wiki).
 
 ## Arguments
 
