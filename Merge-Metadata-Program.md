@@ -15,8 +15,7 @@ The **merge_metadata program** combines the ENA metadata previously obtained fro
 | `PROJECT_merged_metadata.tsv` | `File` | Merged Metadata Table  |
 | `Merge Columns Intersection Checks` | `stdout` | Results of the Merge Columns Intersection Analysis  |
 
-
-The resulting `PROJECT_merged_metadata.tsv` file is the one that will be used in the next workflow steps. To get an idea of what the next step is, check the [workflow's diagram](https://github.com/tbcgit/mtdctk/wiki).
+The resulting `PROJECT_merged_metadata.tsv` file is the one that will be used in the next workflow step, namely the [Check Metadata ENA](https://github.com/tbcgit/omdctk/wiki/Check-Metadata-ENA-Program) program. Nevertheless, depending on your particular case it could also be used in other workflow steps, including the [Filter Metadata](https://github.com/tbcgit/omdctk/wiki/Filter-Metadata-Program), [Download Fastqs ENA](https://github.com/tbcgit/omdctk/wiki/Download-Fastqs-ENA-Program), [Check Fastqs ENA](https://github.com/tbcgit/omdctk/wiki/Check-Fastqs-ENA-Program) and [Make Treatment Template ENA](https://github.com/tbcgit/omdctk/wiki/Make-Treatment-Template-ENA-Program) programs. To get an idea of what the next step would be in your particular case, check the [workflow's diagram](https://github.com/tbcgit/omdctk/wiki).
 
 ## Arguments
 
@@ -52,6 +51,9 @@ merge_metadata -e PRJEB10949_ENA_metadata.tsv -ec run_accession -p PRJEB10949_pu
 ```
 * Merge metadata and save results in the specified directory: 
 ```
-merge_metadata -e PRJEB10949_ENA_metadata.tsv -ec run_accession -p PRJEB10949_publication_example.tsv -pc run_accessions -o /home/user/Desktop/PRJEB10949
+merge_metadata -e PRJEB10949_ENA_metadata.tsv -ec run_accession -p PRJEB10949_publication_example.tsv -pc run_accessions -o Example
 ```
+
+To see a full complete and detailed example, see the [Tutorial Full Example](https://github.com/tbcgit/omdctk/wiki/Tutorial-Full-Example) page.
+
 
