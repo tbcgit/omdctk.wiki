@@ -47,10 +47,6 @@ download_metadata_ENA -p PRJEB10949 --plain_text
 ```
 * Download metadata in the specified directory: 
 ```
-## Create output directory
-mkdir PRJEB10949
-
-## Download metadata in directory 
 download_metadata_ENA -p PRJEB10949 -o PRJEB10949
 ```
 
