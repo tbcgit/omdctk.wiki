@@ -1,12 +1,12 @@
 ## Description
 
-The **download_fastqs_ENA** program allows downloading the associated fastq files from an ENA study project based on the information of the provided Metadata Table using the parfive package (https://pypi.org/project/parfive/). This program corresponds to the **Main Programs group**. 
+The **Download Fastqs ENA** program allows downloading the associated fastq files from an ENA study project based on the information of the provided Metadata Table using the parfive package (https://pypi.org/project/parfive/). This program corresponds to the **Main Programs group**. 
 
 There are two execution modes available:
 
 * **ENA Metadata Mode**. This mode will process the information from the previously generated Metadata Table file for the indicated ENA Download Column (-c parameter) and download the corresponding fastq files. If download errors are detected, a report with the conflicting URLs and error codes will be generated. 
 
-* **LINKS Mode**. This mode will download the provided URLs in the Links TXT file (in which each line corresponds to a URL). This mode is especially useful, in order to re-launch URLs from error reports that could not be downloaded in previous attempts. 
+* **LINKS Mode**. This mode will download the provided URLs in the Links TXT file (in which each line corresponds to a unique URL). This mode is especially useful, in order to re-launch URLs from error reports that could not be downloaded in previous attempts. 
 
 **Input Elements:**
 | Input | Type | Description |
@@ -75,4 +75,4 @@ download_fastqs_ENA -i filtered_PRJEB10949_merged_metadata.tsv --parfive_verbose
 ```
 download_fastqs_ENA -i filtered_PRJEB10949_merged_metadata.tsv -o downloads
 ```
-
+To see a full and detailed example of dataset curation, see the [Tutorial Full Example](https://github.com/tbcgit/omdctk/wiki/Tutorial-Full-Example) page.
