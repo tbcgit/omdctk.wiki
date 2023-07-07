@@ -1,6 +1,6 @@
 ## Description
 
-The **filter_metadata** program allows different filtering operations to be performed sequentially on the previously generated Metadata Table based on the filtering information provided by the Filter Table. This program corresponds to the **Optional Programs group**, <u>which means that this step could be skipped if there is no need to filter your metadata file<u>.
+The **Filter Metadata** program allows different filtering operations to be performed sequentially on the previously generated Metadata Table based on the filtering information provided by the Filter Table. This program corresponds to the **Optional Programs group**, <u>which means that this step could be skipped if there is no need to filter your metadata file<u>.
 
 The Filter Table file must contain five columns of interest:
 
@@ -70,4 +70,4 @@ filter_metadata -t PRJEB10949_merged_metadata.tsv -f PRJEB10949_filterfile_examp
 ```
 filter_metadata -t PRJEB10949_merged_metadata.tsv -f PRJEB10949_filterfile_example.tsv -o Example
 ```
-To see a full and detailed example, see the [Tutorial Full Example](https://github.com/tbcgit/omdctk/wiki/Tutorial-Full-Example) page.
+To see a full and detailed example of dataset curation, see the [Tutorial Full Example](https://github.com/tbcgit/omdctk/wiki/Tutorial-Full-Example) page.
