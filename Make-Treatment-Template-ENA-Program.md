@@ -1,18 +1,18 @@
 ## Description
 
-The **make_treatment_template_ENA** program allows generating a raw treatment file template using the information available in the previously generated metadata table and the downloaded fastq files. The resulting template file must be further curated so that it can be used by the next programs of the workflow [Treat Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Merge-Metadata-Program) and [Treat Fastqs](https://github.com/tbcgit/mtdctk/wiki/Treat-Fastqs-Program) programs. The three programs together can be used for the extra treatment of fastq files and associated metadata. This program corresponds to the **Optional Programs group**. 
+The **Make Treatment Template ENA** program allows generating a raw treatment template using the information available in the previously generated metadata table and the downloaded fastq files. The resulting template file must be further curated so that it can be used by the next programs of the workflow [Treat Metadata ENA](https://github.com/tbcgit/omdctk/wiki/Merge-Metadata-Program) and [Treat Fastqs](https://github.com/tbcgit/omdctk/wiki/Treat-Fastqs-Program) programs. The three programs together can be used for the extra treatment of fastq files and associated metadata. This program corresponds to the **Optional Programs group**, <u>which means that this steps could be skipped if there is no need for further treatment of your metadata and fastq files<u>.
 
 By default, the raw template will have the following structure:
 
-* **Sample Names Column and Candidates**. The first element will be an empty column named "sample_name" followed by various candidate sample columns (run_accession,	sample_title, sample_alias, secondary_sample_accession, library_name, sample_accession, run_alias). More candidate columns can be provided using the Extra Sample Columns option (-e parameter). The user will have to manually select a candidate column and copy its content in the "sample_name" column (the other candidate sample columns can be left as they are or be removed, since they will be ignored by the treat_fastqs and treat_metadata_ENA programs). This final column must be indicated as "sample_name" in the final curated treatment template header. This will be used to define the final name of the files, except in the cases where “copy” treatment mode is used. 
+* **Sample Names Column and Candidates**. The first element will be an empty column named "sample_name" followed by various candidate sample columns (run_accession,	sample_title, sample_alias, secondary_sample_accession, library_name, sample_accession, run_alias). More candidate columns can be provided using the Extra Sample Columns option (-e parameter). The user will have to manually select a candidate column and copy its content in the "sample_name" column (the other candidate sample columns can be left as they are or be removed, since they will be ignored by the Treat Fastqs and Treat Metadata ENA programs). This final column must be indicated as "sample_name" in the final curated treatment template header. This will be used to define the final name of the files, except in the cases where “copy” treatment mode is used. 
 
-* **Fastq File Name**. The second element will be a ready to use column named "fastq_file_name" which contains a list of the fastq file names of interest (using the provided Metadata Table as reference) in the provided Fastqs Directory. This column must be indicated as "fastq_file_name" in the final curated treatment template header.
+* **Fastq File Name**. The second element will be a ready to use column named "fastq_file_name", which contains a list of the fastq file names of interest (using the provided Metadata Table as reference) in the provided Fastqs Directory. This column must be indicated as "fastq_file_name" in the final curated treatment template header.
 
-* **Fastq Type**. The third element will be a ready to use column named "fastq_type" which contains a list of the fastq types. Valid options are "pair1", "pair2" or "single". This column must be indicated as "fastq_type" in the final curated treatment template header.
+* **Fastq Type**. The third element will be a ready to use column named "fastq_type", which contains a list of the fastq types. Valid options are "pair1" (forward,R1 reads), "pair2" (reverse, R2 reads) or "single". This column must be indicated as "fastq_type" in the final curated treatment template header.
 
 * **Treatment**. The fourth element will be an empty column named "treatment" in which the user will have to indicate the treatment for each file. Valid options are "merge", "rename" or "copy". This column must be indicated as "treatment" in the final curated treatment template header.    
 
-For further details, check the `treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv` test file.
+For further details, of a curated template see the [`treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv`]() test file.
 
 **Input Elements:**
 | Input | Type | Description |
@@ -25,7 +25,7 @@ For further details, check the `treatment_template_filtered_PRJEB10949_merged_me
 | --- | --- | --- |
 | `PROJECT_raw_treatment_template.tsv` | `File` | Raw Treatment Template File  |
 
-The resulting `PROJECT_raw_treatment_template.tsv` file needs to be further curated to obtain the `PROJECT_treatment_template.tsv`. The latter will be used in the next workflow steps. To get an idea of what the next steps are, check the [workflow's diagram](https://github.com/tbcgit/mtdctk/wiki).
+The resulting `PROJECT_raw_treatment_template.tsv` file needs to be further curated to obtain the `PROJECT_treatment_template.tsv`. The latter will be used in the next workflow steps, using the [Treat Metadata ENA](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-ENA-Program) and [Treat Fastqs](https://github.com/tbcgit/omdctk/wiki/Treat-Fastqs-Program) programs.
 
 ## Arguments
 
@@ -79,8 +79,8 @@ make_treatment_template_ENA -t PROJECT_metadata_files_other_fastq_extension.tsv 
 ```
 make_treatment_template_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d downloads --extra_sample_columns sample_column
 ```
-* Make Treatment Template and save results in the specified directory: 
+* Make Treatment Template and save results in the specified directory (Example): 
 ```
-make_treatment_template_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d downloads -o /home/user/Desktop/PRJEB10949
+make_treatment_template_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d downloads -o /home/user/Desktop/Example
 ```
-</p>
+To see a full and detailed example of dataset curation, see the [Tutorial Full Example](https://github.com/tbcgit/omdctk/wiki/Tutorial-Full-Example) page. Particularly recommended in this case. 
