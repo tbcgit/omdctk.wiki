@@ -1,12 +1,12 @@
 ## Description
 
-The **test_mtdctk** program allows to test all the programs of the package using the **PRJEB10949** project. This program is especially useful to check that the installation of the package has been successful and to get an example of the files generated during a complete dataset curation process. 
+The **test_omdctk** program allows to test all the programs of the package using the **PRJEB10949** project. This program is especially useful to check that the installation of the package has been successful and to get an example of the files generated during a complete dataset curation process. 
 
 ## Arguments
 
 **Usage:**
 ```
-test_mtdctk [-h] -o OUTPUT_DIRECTORY [-x] [-v]
+test_omdctk [-h] -o OUTPUT_DIRECTORY [-x] [-v]
 ```
 **Options:**
 
@@ -23,9 +23,9 @@ test_mtdctk [-h] -o OUTPUT_DIRECTORY [-x] [-v]
 
 * Test package programs with colored text stdout: 
 ```
-test_mtdctk -o /home/user/Desktop/Example
+test_omdctk -o /home/user/Desktop/Example
 ```
 * Test package programs with plain text stdout: 
 ```
-test_mtdctk -o /home/user/Desktop/Example --plain_text
+test_omdctk -o /home/user/Desktop/Example --plain_text
 ```
