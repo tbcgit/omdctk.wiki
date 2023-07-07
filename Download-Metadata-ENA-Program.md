@@ -14,7 +14,7 @@ The **download_metadata_ENA** program allows downloading the metadata associated
 | `PROJECT_mg-toolkit.tsv` | `File` | ENA Samples Metadata (mg-toolkit)  |
 | `PROJECT_ENA_metadata.tsv` | `File` | ENA Metadata Table  |
 
-The resulting `PROJECT_ENA_metadata.tsv` file is the one that will be used in the next workflow steps. Depending on whether or not additional metadata is available, the next workflow step will be performed with the [Merge Metadata]() program or directly with the [Check Metadata ENA]() program. To get a general idea of the following steps, check the [workflow's diagram](https://github.com/tbcgit/mtdctk/wiki).
+The resulting `PROJECT_ENA_metadata.tsv` file is the one that will be used in the next workflow steps. Depending on whether or not additional metadata is available, the next workflow step will be performed with the [Merge Metadata](https://github.com/tbcgit/omdctk/wiki/Merge-Metadata-Program) program or directly with the [Check Metadata ENA](https://github.com/tbcgit/omdctk/wiki/Check-Metadata-ENA-Program) program, respectively. To get a general idea of the following steps, check the [workflow's diagram](https://github.com/tbcgit/omdctk/wiki).
 
 
 ## Arguments
@@ -47,6 +47,10 @@ download_metadata_ENA -p PRJEB10949 --plain_text
 ```
 * Download metadata in the specified directory: 
 ```
-download_metadata_ENA -p PRJEB10949 -o /home/user/Desktop/PRJEB10949
+## Create output directory
+mkdir PRJEB10949
+
+## Download metadata in directory 
+download_metadata_ENA -p PRJEB10949 -o PRJEB10949
 ```
 
