@@ -1,6 +1,6 @@
 ## Description
 
-The **treat_fastqs** program allows different treatment operations to be performed on the downloaded fastq files based on the treatment information provided by a Treatment Template file. This program corresponds to the **Optional Programs group**. 
+The **Treat Fastqs** program allows different treatment operations to be performed on the downloaded fastq files based on the treatment information provided by a Treatment Template file. This program corresponds to the **Optional Programs group**, <u>which means that this step could be skipped if there is no need for further treatment of your fastq files<u>.
 
 The provided fastq files can be treated in three different modes:
 
@@ -28,7 +28,7 @@ The provided fastq files can be treated in three different modes:
 | --- | --- | --- |
 | `sample.fastq.gz` | `Files` | Various Treated Fastq Files |
 
-The resulting fastq files are the ones that will be used in the next steps. To get an idea of what the next step is, check the [workflow's diagram](https://github.com/tbcgit/mtdctk/wiki).
+The resulting files are the final treated fastq files. To get a general idea of the optional treatment steps of the workflow, check the [workflow's diagram](https://github.com/tbcgit/omdctk/wiki). 
 
 ## Arguments
 
@@ -67,3 +67,5 @@ treat_fastqs -t treatment_template_filtered_PRJEB10949_merged_metadata_example.t
 ```
 treat_fastqs -t treatment_template_PROJECT_metadata_files_other_fastq_extension.tsv -i downloads -o treated_files -p ".fq.gz" -r1 "_1.fq.gz" -r2 "_2.fq.gz"
 ```
+
+To see a full and detailed example of dataset curation, see the [Tutorial Full Example](https://github.com/tbcgit/omdctk/wiki/Tutorial-Full-Example) page. Particularly recommended in this case.
