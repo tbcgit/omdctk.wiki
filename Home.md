@@ -12,7 +12,7 @@ OMD Curation Toolkit is an open source omics dataset curation package implemente
 
 ### A) Explore the Original Publication
 
-Most of the time when we work with a public study project, we will find that there is little or no metadata available. In these case scenario, we will need to survey the original publication. In particular, the most relevant sections will be "Materials and Methods" (where a description of the datasets is usually provided) and "Supplementary Information" (where we can usually find tables of associated metadata, tables of quality control of the files, etc.). Nevertheless, exploring the original publication is always useful  as it provides the necessary context for subsequent work. Furthermore, it is also worthwhile to be aware of the following [Considerations for Curating Metadata in Public Datasets](https://github.com/tbcgit/omdctk/wiki/Considerations-for-Curating-Metaomics-Datasets).
+Most of the time when we work with a public study project, we will find that there is little or no metadata available. In these case scenario, we will need to survey the original publication. In particular, the most relevant sections will be "Materials and Methods" (where a description of the datasets is usually provided) and "Supplementary Information" (where we can usually find tables of associated metadata, tables of quality control of the files, etc.). Nevertheless, exploring the original publication is always useful  as it provides the necessary context for subsequent work. Furthermore, it is also worthwhile to be aware of the following [Considerations for Curating Metadata in Public Datasets](https://github.com/tbcgit/omdctk/wiki/Considerations-for-Curating-Metadata-in-Public-Datasets).
 
 ### B) Main Programs
 
