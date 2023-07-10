@@ -14,7 +14,7 @@ The Filter Table file must contain five columns of interest:
 
 * **Values**. Indicates the values of the associated columns of the Metadata Table to be used during the filtering process. This column must be indicated as “values” in the table header. The values are expected to be formatted as a Python list. For numerical filters, only one numeric value is expected. Whereas for categorical filters, multiple values can be provided. 
 
-For instance, see the [`PRJEB10949_filterfile_example.tsv`]() test file, which contains the following information:
+For instance, see the [`PRJEB10949_filterfile_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/PRJEB10949_filterfile_example.tsv) test file, which contains the following information:
 
 | variable | filter_type | action | NA_treatment | values |
 | --- | --- | --- | --- | --- |
