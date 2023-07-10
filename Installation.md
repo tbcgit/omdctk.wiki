@@ -22,6 +22,9 @@ pip install omdctk==1.0
 ## Create Conda env with python 3.10
 conda create --name omdctk python=3.10
 
+##Activate env
+conda activate omdctk
+
 ## Install package with pip
 pip install omdctk==1.0
 ```
