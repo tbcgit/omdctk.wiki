@@ -1,6 +1,6 @@
 ## Description
 
-The **Merge Metadata** program combines the ENA metadata previously obtained from the download_metadata_ENA program with the publication's metadata. A left join will be carried out, taking the `PROJECT_ENA_metadata.tsv` file as reference. After merging, it will also analyze the values of the two provided merge columns by performing an intersection to check for the presence of non-common unique values. This program corresponds to the **Optional Programs group**, <u>which means that this step could be skipped if there is no extra metadata available<u>.
+The **Merge Metadata** program combines the ENA metadata previously obtained from the Download Metadata ENA program with the publication's metadata. A left join will be carried out, taking the `PROJECT_ENA_metadata.tsv` file as reference. After merging, it will also analyze the values of the two provided merge columns by performing an intersection to check for the presence of non-common unique values. This program corresponds to the **Optional Programs group**, <u>which means that this step could be skipped if there is no extra metadata available<u>.
 
 **Input Elements:**
 | Input | Type | Description |
