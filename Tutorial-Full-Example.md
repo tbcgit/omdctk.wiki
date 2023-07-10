@@ -79,7 +79,7 @@ As we can see, the program has collected the information available in the ENA Br
 
 ### 1.2) Metadata Merging
 
-In this case, we have no additional metadata in the publication (https://doi.org/10.1371/journal.pone.0142334). However, after examining the ENA metadata, we were able to generate some extra columns of interest (sample_column, replicate, run_label, miseq_kit) which have been included in the [`PRJEB10949_publication_example.tsv`]() test file. Therefore, we are going to take advantage of this file to illustrate how to merge metadata tables using the [Merge Metadata](https://github.com/tbcgit/omdctk/wiki/Merge-Metadata-Program) program. 
+In this case, we have no additional metadata in the publication (https://doi.org/10.1371/journal.pone.0142334). However, after examining the ENA metadata, we were able to generate some extra columns of interest (sample_column, replicate, run_label, miseq_kit) which have been included in the [`PRJEB10949_publication_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/PRJEB10949_publication_example.tsv) test file. Therefore, we are going to take advantage of this file to illustrate how to merge metadata tables using the [Merge Metadata](https://github.com/tbcgit/omdctk/wiki/Merge-Metadata-Program) program. 
 
 **Command**:
 ```
@@ -368,7 +368,7 @@ In this particular case, there were no warning elements to further curate after 
 
 ### 1.4) Metadata Filtering
 
-Next, we are going to apply some filters to the `PRJEB10949_merged_metadata.tsv` file using the [Filter Metadata](https://github.com/tbcgit/omdctk/wiki/Filter-Metadata-Program) program. For this purpose, we will use the [`PRJEB10949_filterfile_example.tsv`]() test file, which contains the following information:
+Next, we are going to apply some filters to the `PRJEB10949_merged_metadata.tsv` file using the [Filter Metadata](https://github.com/tbcgit/omdctk/wiki/Filter-Metadata-Program) program. For this purpose, we will use the [`PRJEB10949_filterfile_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/PRJEB10949_filterfile_example.tsv) test file, which contains the following information:
 
 | variable | filter_type | action | NA_treatment | values |
 | --- | --- | --- | --- | --- |
@@ -990,11 +990,11 @@ Saving results in file:
 
 The resulting `raw_treatment_template_filtered_PRJEB10949_merged_metadata.tsv` file will be further curated so that it can be used by the next programs of the workflow, [Treat Metadata ENA](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-ENA-Program) and [Treat Fastqs](https://github.com/tbcgit/omdctk/wiki/Treat-Fastqs-Program) programs. The three programs together can be used for the extra treatment of fastq files and associated metadata. 
 
-After examining the candidate columns provided by the program, we selected the column named "sample_column" as the sample_name column. With respect to the treatment values, we will apply the copy mode to the surviving Liver samples (Liver-1, Liver-2, Liver-3), the merge mode to the surviving MAT samples (MAT-1, MAT-2, MAT-3), and merge mode to the surviving Ileum samples (Ileum-1, Ileum-2, Ileum-3, Ileum-4, Ileum-5, Ileum-6). Thus generating the final [`treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv`]() test file that will be used for the remaining treatment steps.    
+After examining the candidate columns provided by the program, we selected the column named "sample_column" as the sample_name column. With respect to the treatment values, we will apply the copy mode to the surviving Liver samples (Liver-1, Liver-2, Liver-3), the merge mode to the surviving MAT samples (MAT-1, MAT-2, MAT-3), and merge mode to the surviving Ileum samples (Ileum-1, Ileum-2, Ileum-3, Ileum-4, Ileum-5, Ileum-6). Thus generating the final [`treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv) test file that will be used for the remaining treatment steps.    
 
 ### 3.2) Treat Metadata
 
-Now, we will use the [Treat Metadata ENA](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-ENA-Program) program to combine and treat the metadata associated with the fastq files based on the treatment information provided by the final [`treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv`]() test file. After examining the `filtered_PRJEB10949_merged_metadata.tsv` file the following metadata columns (Run, Sample, run_accessions, run_label) will be indicated as Extra No Warning Columns.
+Now, we will use the [Treat Metadata ENA](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-ENA-Program) program to combine and treat the metadata associated with the fastq files based on the treatment information provided by the final [`treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv) test file. After examining the `filtered_PRJEB10949_merged_metadata.tsv` file the following metadata columns (Run, Sample, run_accessions, run_label) will be indicated as Extra No Warning Columns.
 
 **Command**:
 ```
@@ -1064,7 +1064,7 @@ Initially, the `filtered_PRJEB10949_merged_metadata.tsv` file presented 21 run a
 
 ### 3.3) Treat Fastqs
 
-Finally, we will use the [Treat Fastqs](https://github.com/tbcgit/omdctk/wiki/Treat-Fastqs-Program) program to perform the different treatment operations on the downloaded fastq files based on the treatment information in the final [`treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv`]() test file. We will previously generate a directory called treated_files that will be used as Output Directory.
+Finally, we will use the [Treat Fastqs](https://github.com/tbcgit/omdctk/wiki/Treat-Fastqs-Program) program to perform the different treatment operations on the downloaded fastq files based on the treatment information in the final [`treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv) test file. We will previously generate a directory called treated_files that will be used as Output Directory.
 
 **Commands**:
 ```
