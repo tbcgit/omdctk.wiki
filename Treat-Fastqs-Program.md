@@ -24,8 +24,9 @@ For instance, if we had the following `PROJECT_treatment_template.tsv`:
 | Sample2 | ERR12235.fastq.gz | single | merge |
 | Sample2 | ERR12236.fastq.gz | single | merge |
 
-[[https://github.com/tbcgit/omdctk/blob/main/misc/treat_fastqs_diagram.png]]
+The program would perform the following treatment on the fastq files:
 
+[[https://github.com/tbcgit/omdctk/blob/main/misc/treat_fastqs_diagram.png]]
 
 **Input Elements:**
 | Input | Type | Description |
