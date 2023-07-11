@@ -16,6 +16,17 @@ The provided fastq files can be treated in three different modes:
 
 * **Copy Mode**.  This treatment will copy the specified fastq file to the Output Directory, ignoring the value in the sample name column. It must be indicated with “copy” in the treatment column.  
 
+For instance, if we had the following `PROJECT_treatment_template.tsv`:
+| sample_name | fastq_file_name | fastq_type | treatment |
+| --- | --- | --- | --- |
+| Sample0 | ERR12233.fastq.gz | single | copy |
+| Sample1 | ERR12234.fastq.gz | single | rename |
+| Sample2 | ERR12235.fastq.gz | single | merge |
+| Sample2 | ERR12236.fastq.gz | single | merge |
+
+[[https://github.com/tbcgit/omdctk/blob/main/misc/treat_fastqs_diagram.png]]
+
+
 **Input Elements:**
 | Input | Type | Description |
 | --- | --- | --- |
