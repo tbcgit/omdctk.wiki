@@ -1,6 +1,6 @@
 ## Overview
 
-Omics Dataset Curation Toolkit (**OMD Curation Toolkit**) is a suite of programs designed for the download and curation of metadata and fastq files of public omics datasets(metabarcoding, metagenomics, metatranscriptomics, RNA Seq data, etc.). Centered on the European Nucleotide Archive (ENA), this workflow provides a standardized framework intended to facilitate the arduous task of curating public omics projects.
+Omics Dataset Curation Toolkit (**OMD Curation Toolkit**) is a suite of programs designed for the download and curation of metadata and fastq files of public omics datasets(metataxonomics, metagenomics, metatranscriptomics, RNA Seq data, etc.). Centered on the European Nucleotide Archive (ENA), this workflow provides a standardized framework intended to facilitate the arduous task of curating public omics projects.
 
 ## Implementation
 
