@@ -6,7 +6,7 @@ There are two execution modes available:
 
 * **ENA Metadata Mode**. This mode will process the information from the previously generated Metadata Table file for the indicated ENA Download Column (-c parameter) and download the corresponding fastq files. If download errors are detected, a report with the conflicting URLs and error codes will be generated. 
 
-* **LINKS Mode**. This mode will download the provided URLs in the Links TXT file (in which each line corresponds to a unique URL). This mode is especially useful, in order to re-launch URLs from error reports that could not be downloaded in previous attempts or to download fastqs or other files from different sources. See the [`PRJEB10949_error_urls_example.txt`](https://github.com/tbcgit/omdctk/blob/main/misc/PRJEB10949_error_urls_example.txt) example file. 
+* **LINKS Mode**. This mode will download the provided URLs in the Links TXT file (in which each line corresponds to a unique URL). This mode is especially useful, in order to re-launch URLs from error reports that could not be downloaded in previous attempts or to download fastqs or other files from different sources. For more details see the [`PRJEB10949_error_urls_example.txt`](https://github.com/tbcgit/omdctk/blob/main/misc/PRJEB10949_error_urls_example.txt) example file. 
 
 **Input Elements:**
 | Input | Type | Description |
