@@ -12,7 +12,7 @@ The **Merge Metadata** program provides a set of different options to merge your
 **Output Elements:**
 | Output | Type | Description |
 | --- | --- | --- |
-| `merged_metadata.tsv` | `File` | Merged Metadata Table  |
+| `MERGED_metadata.tsv` | `File` | Merged Metadata Table  |
 | `Merge Columns Intersection Checks` | `stdout` | Results of the Merge Columns Intersection Analysis (except when using the cross merge mode)  |
 
 The resulting `merged_metadata.tsv` file is the one that will be used in the next workflow steps, namely the [Check Metadata ENA](https://github.com/tbcgit/omdctk/wiki/Check-Metadata-ENA-Program) program if you are using the typical ENA workflow. Nevertheless, depending on your particular case it could also be used in other workflow steps, including the [Filter Metadata](https://github.com/tbcgit/omdctk/wiki/Filter-Metadata-Program), [Download Fastqs](https://github.com/tbcgit/omdctk/wiki/Download-Fastqs-Program), [Check Fastqs](https://github.com/tbcgit/omdctk/wiki/Check-Fastqs-Program) and [Make Treatment Template](https://github.com/tbcgit/omdctk/wiki/Make-Treatment-Template-Program) programs. To get an idea of what the next step would be in your particular case, check the [workflow's diagram](https://github.com/tbcgit/omdctk/wiki).
@@ -30,7 +30,7 @@ merge_metadata [-h] -m MAIN_METADATA_TABLE -e EXTRA_METADATA_TABLE [-mc MAIN_MER
 | Parameter | Description |
 | --- | --- |
 | `-h, --help` | Show help message and exit. |
-| `-m, --main_metadata_table` | Main Metadata Table [Expected sep=TABS]. Indicate the path to the Main Metadata Table file. |
+| `-m,    --main_metadata_table` | Main Metadata Table [Expected sep=TABS]. Indicate the path to the Main Metadata Table file. |
 | `-e, --extra_metadata_table` | Extra Metadata Table [Expected sep=TABS]. Indicate the path to the Extra Metadata Table file. |
 | `-mc, --main_merge_column` | Main Metadata Merge Column. Main Metadata Table column to be used for merging. This parameter will be skipped if pandas_merge_mode = cross. |
 | `-ec, --extra_merge_column` | Extra Metadata Merge Column. Extra Metadata Table column to be used for merging. This parameter will be skipped if pandas_merge_mode = cross. |
