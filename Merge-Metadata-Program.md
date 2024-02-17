@@ -30,7 +30,7 @@ merge_metadata [-h] -m MAIN_METADATA_TABLE -e EXTRA_METADATA_TABLE [-mc MAIN_MER
 | Parameter | Description |
 | --- | --- |
 | `-h, --help` | Show help message and exit. |
-| `-m, --main_metadata_table` | Main Metadata Table [Expected sep=TABS]. Indicate the path to the Main Metadata Table file. |
+| `-m,                        --main_metadata_table` | Main Metadata Table [Expected sep=TABS]. Indicate the path to the Main Metadata Table file. |
 | `-e, --extra_metadata_table` | Extra Metadata Table [Expected sep=TABS]. Indicate the path to the Extra Metadata Table file. |
 | `-mc, --main_merge_column` | Main Metadata Merge Column. Main Metadata Table column to be used for merging. This parameter will be skipped if pandas_merge_mode = cross. |
 | `-ec, --extra_merge_column` | Extra Metadata Merge Column. Extra Metadata Table column to be used for merging. This parameter will be skipped if pandas_merge_mode = cross. |
