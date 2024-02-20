@@ -14,7 +14,7 @@ The Variables Dictionary file must contain at least two columns of interest for 
 
 * **Requiredness**. Indicates the character of the provided variables. This column must be indicated as “requiredness” in the table header. Valid options are “required” or “optional”. 
 
-For instance, see the [`?_variables_dictionary_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/?_variables_dictionary_example.tsv) test file, which contains the following information of interest:
+For instance, see the [`variables_dictionary_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/variables_dictionary_example.tsv) test file, which contains the following information of interest:
 
 | variable | requiredness | 
 | --- | --- | 
@@ -59,16 +59,25 @@ concat_datasets [-h] -i INPUT_DIRECTORY -d VARIABLES_DICTIONARY [-s {simple,proj
 
 **Commands:**
 
-* Filter metadata with colored text stdout: 
+* Concatenate final metadata files with colored text stdout: 
 ```
-filter_metadata -t PRJEB10949_merged_metadata.tsv -f PRJEB10949_filterfile_example.tsv
+concat_datasets -i datasets_directory -d variables_dictionary_example.tsv
 ```
-* Filter metadata with plain text stdout: 
+* Concatenate final metadata files with plain text stdout: 
 ```
-filter_metadata -t PRJEB10949_merged_metadata.tsv -f PRJEB10949_filterfile_example.tsv --plain_text
+concat_datasets -i datasets_directory -d variables_dictionary_example.tsv --plain_text
 ```
-* Filter metadata and save results in the specified directory (Example): 
+* Concatenate final metadata files using project search mode: 
 ```
-filter_metadata -t PRJEB10949_merged_metadata.tsv -f PRJEB10949_filterfile_example.tsv -o Example
+concat_datasets -i datasets_directory -d variables_dictionary_example.tsv -s project 
 ```
+* Concatenate final metadata files and save results in the specified directory (Example): 
+```
+concat_datasets -i datasets_directory -d variables_dictionary_example.tsv -o Example
+```
+* Concatenate final metadata files adding a prefix name (meta-example) to the output file: 
+```
+concat_datasets -i datasets_directory -d variables_dictionary_example.tsv -op meta-example 
+```
+
 To see a full and detailed example of dataset curation, see the [Tutorial Full Example](https://github.com/tbcgit/omdctk/wiki/Tutorial-Full-Example) page.
