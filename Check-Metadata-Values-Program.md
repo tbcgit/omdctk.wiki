@@ -28,7 +28,7 @@ The Variables Dictionary file must contain the following columns of interest for
 
 * **Variables for Check Uniqueness Between**. Indicates the set of variables of interest to be used to check the uniqueness between variables for the provided variables. This column must be indicated as "variables_for_uniqueness_between" in the table header. Valid options are the "none" string (indicating that a set of variables of interest is not provided) or a non-empty variables list formatted as a Python list (only variables present in the "variable" column different than the variable been evaluated are allowed).
 
-* **NAs Treatment**. Indicates the
+* **NAs Treatment**. Indicates how to take into account the not available (NA) values when performing the Allowed Values Check. This column must be indicated as "NAs_allowed" in the table header. Valid options are "yes" (indicating that NAs are allowed values) or "no" (indicating that NAs are not allowed values).
 
 * **Allowed Values Treatment**. Indicates the
 
