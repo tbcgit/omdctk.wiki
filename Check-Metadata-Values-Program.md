@@ -8,7 +8,7 @@ The analyses are divided into five parts (and will be carried out for each of th
 
 * **Class Type Check**. The program will check the dtype of the variable in the Curated Metadata Table based on its class type. Meaning that it will check the values of the variable and verify that these are strings or booleans if indicated as a character variable, or numerical values if indicated as a numeric variable. 
 
-* **Uniqueness Within Variable Check**. The program will check the variable in the Curated Metadata Table according to its uniqueness within variable nature depending on whether is indicated as a unique or a nonunique variable. Especially useful for finding duplicate values in variables that should have unique values.
+* **Uniqueness Within Variable Check**. The program will check the variable in the Curated Metadata Table according to its uniqueness within variable nature depending on whether is indicated as a unique or a nonunique variable. Especially useful for finding duplicate values in variables that should have unique values, such as sample names.
 
 * **Uniqueness Between Variables Check**. The program will check the presence of multiple matches when comparing the uniqueness between the variable and a set of variables of interest in the Curated Metadata Table. Especially useful for detecting inconsistencies related to duplicates. For example, the presence of identical individual identifiers between different datasets.
 
