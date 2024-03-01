@@ -4,13 +4,13 @@ The **Check Metadata Values** program performs a series of analyses and checks o
 
 The analyses are divided into five parts (and will be carried out for each of the provided variables):
 
-* **Requiredness Check**. The program will check the presence of the variable in the Curated Metadata Table according to its requiredness nature depending on whether is indicated as a required or an optional variable.
+* **Requiredness Check**. The program will check the presence of the variable in the Curated Metadata Table according to its requiredness nature depending on whether is indicated as a required or an optional variable. If the program does not find the variable in the metadata table, it will not perform the rest of the analysis.
 
 * **Class Type Check**. The program will check the dtype of the variable in the Curated Metadata Table based on its class type. Meaning that it will check the values of the variable and verify that these are strings or booleans if indicated as a character variable, or numerical values if indicated as a numeric variable. 
 
 * **Uniqueness Within Variable Check**. The program will check the variable in the Curated Metadata Table according to its uniqueness within variable nature depending on whether is indicated as a unique or a nonunique variable. Especially useful for finding duplicate values in variables that should have unique values.
 
-* **Uniqueness Between Variables Check**.
+* **Uniqueness Between Variables Check**. The program will check the presence of multiple matches when comparing the uniqueness between the variable and a set of variables of interest in the Curated Metadata Table. Especially useful for detecting inconsistencies related to duplicates. For example, the presence of identical individual identifiers between different datasets.
 
 * **Allowed Values Check**.
 
