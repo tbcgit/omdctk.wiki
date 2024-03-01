@@ -33,7 +33,7 @@ The Variables Dictionary file must contain the following columns of interest for
 * **Allowed Values Treatment**. Indicates the type of analysis to be carried out when performing the Allowed Values Check for the provided variables. This column must be indicated as "allowed_values_treatment" in the table header. Valid options are "any" (indicating that any value is allowed), "subset" (the program will check that the values of the variable in the metadata table are present in the provided allowed values  of the Variables Dictionary), "wholeset" (the program will check that all the provided allowed values are present in the variable of the metadata table and that there are no unexpected extra elements), or "range" (for numerical variables only, the program will check that the values are within the allowed [min,max] numerical range provided).
 
 
-* **Allowed Values**. Indicates the
+* **Allowed Values**. Indicates the set of allowed values for the provided variables. This column must be indicated as "allowed_values" in the table header. Valid options are the "any" string or a non-empty list formatted as a Python list. In case of using the range treatment the latter must be a numerical Python list [min,max] of length 2.
 
 For instance, see the [`variables_dictionary_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/variables_dictionary_example.tsv) test file, which contains the following information of interest:
 
