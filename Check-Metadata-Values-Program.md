@@ -20,7 +20,7 @@ The Variables Dictionary file must contain the following columns of interest for
 
 * **Requiredness**. Indicates the requiredness nature of the provided variables. This column must be indicated as "requiredness" in the table header. Valid options are "required" (a variable that must always be present and cannot contain NAs) or "optional" (a variable that could be not present). The program will verify that all required variables are present in the curated metadata tables before performing any analysis.
 
-* **Class Type**. Indicates the
+* **Class Type**. Indicates the type of the provided variables. This column must be indicated as "class_type" in the table header. Valid options are "character" (a variable that contains string or boolean values) or "numeric" (a variable that contains numerical values).
 
 * **Uniqueness Within Variable**. Indicates the
 
