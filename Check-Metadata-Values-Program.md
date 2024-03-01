@@ -30,7 +30,7 @@ The Variables Dictionary file must contain the following columns of interest for
 
 * **NAs Treatment**. Indicates how to take into account the not available (NA) values when performing the Allowed Values Check for the provided variables. This column must be indicated as "NAs_allowed" in the table header. Valid options are "yes" (indicating that NAs are allowed values) or "no" (indicating that NAs are not allowed values).
 
-* **Allowed Values Treatment**. Indicates the type of analysis to be carried out when performing the Allowed Values Check for the provided variables. This column must be indicated as "allowed_values_treatment" in the table header. Valid options are "any" (indicating that any value is allowed), "subset" (the program will check that the values of the variable in the metadata table are present in the allowed values provided in the Variables Dictionary), "wholeset" (), or "range" (for numerical variables only, the program will check that the values are within the [min,max] range provided).
+* **Allowed Values Treatment**. Indicates the type of analysis to be carried out when performing the Allowed Values Check for the provided variables. This column must be indicated as "allowed_values_treatment" in the table header. Valid options are "any" (indicating that any value is allowed), "subset" (the program will check that the values of the variable in the metadata table are present in the allowed values provided in the Variables Dictionary), "wholeset" (the program will check that all the provided allowed values are present in the variable of the metadata table and that there are no unexpected extra elements), or "range" (for numerical variables only, the program will check that the values are within the [min,max] range provided).
 
 .
 
