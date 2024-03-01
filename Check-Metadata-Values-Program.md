@@ -22,7 +22,7 @@ The Variables Dictionary file must contain the following columns of interest for
 
 * **Class Type**. Indicates the type of the provided variables. This column must be indicated as "class_type" in the table header. Valid options are "character" (a variable that contains string or boolean values) or "numeric" (a variable that contains numerical values).
 
-* **Uniqueness Within Variable**. Indicates the
+* **Uniqueness Within Variable**. Indicates the uniqueness within variable nature of the provided variables. This column must be indicated as "uniqueness_within_variable" in the table header. Valid options are "unique" (a variable that must contain only unique values without duplicates) or "nonunique" (a variable that could have duplicate values, although it doesn't have to).
 
 * **Check Uniqueness Between Variables**. Indicates the
 
