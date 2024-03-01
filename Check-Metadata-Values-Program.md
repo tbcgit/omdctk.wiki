@@ -1,12 +1,24 @@
 ## Description
 
-The **Check Metadata Values** program allows to combine the curated final metadata tables of the different datasets of interest. The information of the provided Variables Dictionary file will be used to concatenate the rows of the different metadata tables found. Especially useful if we are interested in conducting a meta-study with multiple datasets. This program corresponds to the **Optional Programs group**, <u>which means that this step could be skipped if there is no need to concatenate multiple final metadata table files<u>.
+The **Check Metadata Values** program allows to combine the curated final metadata tables of the different datasets of interest. The information of the provided Variables Dictionary file will be used to concatenate the rows of the different metadata tables found. Especially useful if we are interested in conducting a meta-study with multiple datasets. This program corresponds to the **Check Programs group**, <u>which means that it will not generate output files, but rather only information through the command terminal (stdout)<u>.
+
+The analyses are divided into five parts:
+
+* **Variable**.
+
+* **Variable**.
+
+* **Variable**.
+
+* **Variable**.
+
+* **Variable**.
 
 The Variables Dictionary file must contain the following columns of interest for this particular program:
 
-* **Variable**. Indicates the names of the final columns of the curated metadata table that will be used as our reference universe of possible variables. This column must be indicated as “variable” in the table header.
+* **Variable**. Indicates the names of the final columns of the curated metadata table that will be used as our reference universe of possible variables. This column must be indicated as "variable" in the table header.
 
-* **Requiredness**. Indicates the character of the provided variables. This column must be indicated as “requiredness” in the table header. Valid options are “required” or “optional”. 
+* **Requiredness**. Indicates the character of the provided variables. This column must be indicated as "requiredness" in the table header. Valid options are “required” or “optional”. 
 
 * **Class Type**. Indicates the
 
@@ -19,6 +31,9 @@ The Variables Dictionary file must contain the following columns of interest for
 * **NAs Treatment**. Indicates the
 
 * **Allowed Values Treatment**. Indicates the
+
+for numerical variables only, the program will check that the values are within the range [min,max] provided.
+
 
 * **Allowed Values**. Indicates the
 
