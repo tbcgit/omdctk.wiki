@@ -6,9 +6,9 @@ The analyses are divided into five parts (and will be carried out for each of th
 
 * **Requiredness Check**. The program will check the presence of the variable in the Curated Metadata Table according to its requiredness nature depending on whether is indicated as a required or an optional variable.
 
-* **Class Type Check**. The program will check the nature of the variable in the Curated Metadata Table based on its class type. Meaning that it will check the values of the variable and verify that these are strings or booleans if indicated as a "character" variable, or numerical values if indicated as a "numeric" variable. 
+* **Class Type Check**. The program will check the dtype of the variable in the Curated Metadata Table based on its class type. Meaning that it will check the values of the variable and verify that these are strings or booleans if indicated as a "character" variable, or numerical values if indicated as a "numeric" variable. 
 
-* **Uniqueness Within Variable Check**.
+* **Uniqueness Within Variable Check**. 
 
 * **Uniqueness Between Variables Check**.
 
@@ -83,6 +83,5 @@ check_metadata_values -t curated_metadata_table.tsv -d variables_dictionary_exam
 ```
 check_metadata_values -t curated_metadata_table.tsv -d variables_dictionary_example.tsv --plain_text
 ```
-
 
 To see a full and detailed example of dataset curation, see the [Tutorial Full Example](https://github.com/tbcgit/omdctk/wiki/Tutorial-Full-Example) page.
