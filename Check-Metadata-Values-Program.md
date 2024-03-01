@@ -1,18 +1,18 @@
 ## Description
 
-The **Check Metadata Values** program allows to combine the curated final metadata tables of the different datasets of interest. The information of the provided Variables Dictionary file will be used to concatenate the rows of the different metadata tables found. Especially useful if we are interested in conducting a meta-study with multiple datasets. This program corresponds to the **Check Programs group**, <u>which means that it will not generate output files, but rather only information through the command terminal (stdout)<u>.
+The **Check Metadata Values** program performs a series of analyses and check on the values of the curated final metadata table based on the information of the provided Variables Dictionary file. This program corresponds to the **Check Programs group**, <u>which means that it will not generate output files, but rather only information through the command terminal (stdout)<u>.
 
 The analyses are divided into five parts:
 
-* **Variable**.
+* **Requiredness Check**.
 
-* **Variable**.
+* **Class Type Check**.
 
-* **Variable**.
+* **Uniqueness Within Variable Check**.
 
-* **Variable**.
+* **Uniqueness Between Variables Check**.
 
-* **Variable**.
+* **Allowed Values Check**.
 
 The Variables Dictionary file must contain the following columns of interest for this particular program:
 
