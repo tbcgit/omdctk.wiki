@@ -1,12 +1,12 @@
 ## Description
 
-The **Check Metadata Values** program performs a series of analyses and checks on the values of the curated final metadata table based on the information of the provided Variables Dictionary file. This program corresponds to the **Check Programs group**, <u>which means that it will not generate output files, but rather only information through the command terminal (stdout)<u>.
+The **Check Metadata Values** program performs a series of analyses and checks on the values of the curated metadata table based on the information of the provided Variables Dictionary file. This program corresponds to the **Check Programs group**, <u>which means that it will not generate output files, but rather only information through the command terminal (stdout)<u>.
 
 The analyses are divided into five parts (and will be carried out for each of the provided variables):
 
-* **Requiredness Check**. The program will check the presence
+* **Requiredness Check**. The program will check the presence of the variable in the Curated Metadata Table according to its requiredness nature depending on whether is indicated as a required or an optional variable.
 
-* **Class Type Check**.
+* **Class Type Check**. 
 
 * **Uniqueness Within Variable Check**.
 
