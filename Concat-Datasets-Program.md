@@ -10,9 +10,9 @@ The program will search by default all the files with '_metadata_final.tsv' exte
 
 The Variables Dictionary file must contain at least two columns of interest for this particular program:
 
-* **Variable**. Indicates the names of the final columns of the metadata tables that will be used as our reference universe of possible variables. This column must be indicated as “variable” in the table header.
+* **Variable**. Indicates the names of the final columns of the curated metadata table that will be used as our reference universe of possible variables. This column must be indicated as "variable" in the table header. The program will verify that all variables (column names) in the curated metadata tables are present in the Variables Dictionary.
 
-* **Requiredness**. Indicates the character of the provided variables. This column must be indicated as “requiredness” in the table header. Valid options are “required” or “optional”. 
+* **Requiredness**.  Indicates the requiredness nature of the provided variables. This column must be indicated as "requiredness" in the table header. Valid options are "required" (a variable that must always be present and cannot contain NAs) or "optional" (a variable that could be not present). The program will verify that all required variables are present in the curated metadata tables before performing any concatenation.
 
 For instance, see the [`variables_dictionary_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/variables_dictionary_example.tsv) test file, which contains the following information of interest:
 
