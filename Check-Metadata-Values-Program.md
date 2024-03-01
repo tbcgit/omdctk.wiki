@@ -12,7 +12,7 @@ The analyses are divided into five parts (and will be carried out for each of th
 
 * **Uniqueness Between Variables Check**. The program will check the presence of multiple matches when comparing the uniqueness between the variable and a set of variables of interest in the Curated Metadata Table. Especially useful for detecting inconsistencies related to duplicates. For example, the presence of identical individual identifiers between different datasets.
 
-* **Allowed Values Check**.
+* **Allowed Values Check**. The program will check that the values of the variable in the Curated Metadata Table are within the allowed parameters provided in the Variables Dictionary.
 
 The Variables Dictionary file must contain the following columns of interest for this particular program:
 
