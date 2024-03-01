@@ -24,9 +24,9 @@ The Variables Dictionary file must contain the following columns of interest for
 
 * **Uniqueness Within Variable**. Indicates the uniqueness within variable nature of the provided variables. This column must be indicated as "uniqueness_within_variable" in the table header. Valid options are "unique" (a variable that must contain only unique values without duplicates) or "nonunique" (a variable that could have duplicate values, but it doesn't have to).
 
-* **Check Uniqueness Between Variables**. Indicates the
+* **Check Uniqueness Between Variables**. Indicates whether it is desired to check the uniqueness between variables for the provided variables. This column must be indicated as "check_uniqueness_between_variables" in the table header. Valid options are "yes" or "no".
 
-* **Variables for Check Uniqueness Between**. Indicates the
+* **Variables for Check Uniqueness Between**. Indicates the set of variables of interest to be used to check the uniqueness between variables for the provided variables. This column must be indicated as "variables_for_uniqueness_between" in the table header. Valid options are the "none" string (indicating that a set of variables of interest is not provided) or a non-empty variables list formatted as a Python list (only variables present in the "variable" column different than the variable been evaluated are allowed).
 
 * **NAs Treatment**. Indicates the
 
