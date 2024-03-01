@@ -18,7 +18,7 @@ The Variables Dictionary file must contain the following columns of interest for
 
 * **Variable**. Indicates the names of the final columns of the curated metadata table that will be used as our reference universe of possible variables. This column must be indicated as "variable" in the table header.
 
-* **Requiredness**. Indicates the character of the provided variables. This column must be indicated as "requiredness" in the table header. Valid options are “required” or “optional”. 
+* **Requiredness**. Indicates the character of the provided variables. This column must be indicated as "requiredness" in the table header. Valid options are "required" (a variable that must always be present and cannot contain NAs) or "optional" (a variable that could be not present). 
 
 * **Class Type**. Indicates the
 
