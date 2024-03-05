@@ -35,7 +35,7 @@ If warnings are detected during the various checks, advice messages will be disp
 **Input Elements:**
 | Input | Type | Description |
 | --- | --- | --- |
-| `PROJECT_metadata.tsv`  | `File` | Metadata Table. One of the Metadata Tables generated in the different steps of the ENA workflow by **Download Metadata ENA** program (`PROJECT_ENA_metadata.tsv`), **Merge Metadata** program (`PROJECT_merged_metadata.tsv`) or **Filter Metadata** program (`PROJECT_filtered_metadata.tsv`). Also a Generic Metadata Table.|
+| `PROJECT_metadata.tsv`  | `File` | Metadata Table. One of the Metadata Tables generated in the different steps of the ENA workflow by **Download Metadata ENA** program (`PROJECT_ENA_metadata.tsv`), **Merge Metadata** program (`PROJECT_merged_metadata.tsv`) or **Filter Metadata** program (`PROJECT_filtered_metadata.tsv`). Also a Generic Metadata Table (`GENERIC_metadata_file.tsv`).|
 | `manifest.tsv`  | `File` | Manifest Table. Only needed when working in Generic mode.|
 | `/directory/path/`  | `Directory` | Downloaded Fastqs Directory|
 
