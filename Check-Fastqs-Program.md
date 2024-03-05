@@ -62,7 +62,7 @@ check_fastqs [-h] -t METADATA_TABLE -d FASTQS_DIRECTORY [-a MANIFEST_TABLE] [-s 
 | `-t, --metadata_table` | Metadata Table [Expected sep=TABS]. Indicate the path to the Metadata Table file. |
 | `-d, --fastqs_directory` | Fastqs Directory. Indicate the path to the Fastqs Directory. |
 | `-a, --manifest_table` | Manifest Table [Expected sep=TABS]. Indicate the path to the Manifest Table file. This parameter will be skipped if ENA mode is used. |
-| `-s, --mode` | Execution Mode (Optional) [Default:ENA]. Options: 1) ENA Metadata Table File [Expected sep=TABS] or 2) Generic Metadata and Manifest Table Files [Expected sep=TABS]. |
+| `-s, --mode` | Execution Mode (Optional) [Default:ENA]. Options: 1) ENA Metadata Table File [Expected sep=TABS] or 2) Generic Metadata and Manifest Table Files [Expected sep=TABS]. Permitted options are {ENA, Generic}.|
 | `-c, --ena_download_column` | ENA Download Column (Optional) [Default:fastq_ftp]. Indicate the ENA Metadata Table column that was used to download Fastq files. Permitted options are {fastq_ftp, fastq_aspera, fastq_galaxy, submitted_ftp, submitted_aspera, submitted_galaxy}.  This parameter will be skipped if Generic mode is used.|
 | `-g, --generic_merge_column` | Generic Merge Column (Optional) [Default:sample_id]. Indicate the name of the Merge Column in Metadata Table to compare Metadata and Manifest Table Files. This parameter will be skipped if ENA mode is used. |
 | `-p, --fastq_pattern` | Fastq File Pattern (Optional) [Default:".fastq.gz"]. Indicate the pattern to identify Fastq files. |
