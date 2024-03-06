@@ -1,6 +1,6 @@
 ## Description
 
-The **Check Fastqs ENA** program enables to carry out some checks of interest on the downloaded fastq files. This program corresponds to the **Control Check Programs group**, <u>which means that it will not generate output files, but rather only information through the command terminal (stdout)<u>.
+The **Check Fastqs** program enables to carry out some checks of interest on the downloaded fastq files. This program corresponds to the **Control Check Programs group**, <u>which means that it will not generate output files, but rather only information through the command terminal (stdout)<u>.
 
 There are two execution modes available:
 
