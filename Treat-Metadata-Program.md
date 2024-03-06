@@ -1,6 +1,6 @@
 ## Description
 
-The **Treat Metadata ENA** program allows combining and treating the metadata associated to the fastq files based on the treatment information provided by a Treatment Template file. This program corresponds to the **Optional Programs group**, <u>which means that this step could be skipped if there is no need for further treatment of your metadata<u>.
+The **Treat Metadata** program allows combining and treating the metadata associated to the fastq files based on the treatment information provided by a Treatment Template file. This program corresponds to the **Optional Programs group**, <u>which means that this step could be skipped if there is no need for further treatment of your metadata<u>.
 
 The provided metadata can be treated in three different modes:
 
