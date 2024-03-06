@@ -10,7 +10,7 @@ There are two execution modes available:
 
     - **File Name**. Indicates the names of the expected Fastq files. This column must be indicated as "file_name" in the table header.
 
-    - **Sample Name**. Indicates the sample names associated to the Fastq files. This column must be indicated as "sample_name" in the table header. The Generic Metadata Table must contain a column with sample identifiers (--generic_merge_column) that will be used to compare with this column in the Manifest Table.
+    - **Sample Name**. Indicates the sample names associated to the Fastq files. This column must be indicated as "sample_name" in the table header. The Generic Metadata Table must contain a column with sample identifiers (--generic_common_column_mt) that will be used to compare with this column in the Manifest Table.
 
     - **File MD5 Sum**. Indicates the associated MD5 sum values of the Fastq files. This column must be indicated as "file_md5" in the table header.
 
@@ -22,13 +22,13 @@ The analyses are divided into two main parts:
 
     - **ENA Metadata Mode**. (1) Number of run accessions, (2) Number of unique sample accessions, (3) Number of unique sample aliases, (4) Appearances per library layout, (5) Number of URLs expected to be downloaded, (6) Number of fastq files in the provided directory.
 
-    - **Generic Metadata Mode**. (1) Number of rows in metadata, (2) Number of unique samples for the provided generic_merge_column in metadata, (3) Number of Fastq files in manifest, (4) Number of unique samples for "sample_name" column in manifest, (5) Number of fastq files in the provided directory.
+    - **Generic Metadata Mode**. (1) Number of rows in metadata, (2) Number of unique samples for the provided generic_common_column_mt in metadata, (3) Number of Fastq files in manifest, (4) Number of unique samples for "sample_name" column in manifest, (5) Number of fastq files in the provided directory.
 
 * **Fastq Checks**. Some relevant checks will be carried out for the fastq files depending on the execution mode:
 
     - **ENA Metadata Mode**. (1) Check that the expected files from the Metadata Table exist in the provided directory, (2) Check if there are fastq files in the provided directory absent in the Metadata Table, (3) Check if there are fastq files of the provided directory with multiple matches in the Metadata Table. Furthermore, it has an optional mode (parameter -m) for checking that the MD5 sum checks of the downloaded files match with the corresponding MD5s in the Metadata Table.
 
-    - **Generic Metadata Mode**. (1) Check that the expected files from the Manifest Table exist in the provided directory, (2) Check if there are fastq files in the provided directory absent in the Manifest Table, (3) Check if there are fastq files of the provided directory with multiple matches in the Manifest Table, (4) Compare the values between the "sample_name" column from Manifest Table and the provided generic_merge_column from the Generic Metadata Table. Furthermore, it has an optional mode (parameter -m) for checking that the MD5 sum checks of the downloaded files match with the corresponding MD5s in the Metadata Table.
+    - **Generic Metadata Mode**. (1) Check that the expected files from the Manifest Table exist in the provided directory, (2) Check if there are fastq files in the provided directory absent in the Manifest Table, (3) Check if there are fastq files of the provided directory with multiple matches in the Manifest Table, (4) Compare the values between the "sample_name" column from Manifest Table and the provided generic_common_column_mt from the Generic Metadata Table. Furthermore, it has an optional mode (parameter -m) for checking that the MD5 sum checks of the downloaded files match with the corresponding MD5s in the Metadata Table.
 
 If warnings are detected during the various checks, advice messages will be displayed indicating what could be the reasons for concern and what should be done. 
 
@@ -50,7 +50,7 @@ If warnings are detected during the various checks, advice messages will be disp
 ```
 check_fastqs [-h] -t METADATA_TABLE -d FASTQS_DIRECTORY [-a MANIFEST_TABLE] [-s {ENA,Generic}]
              [-c {fastq_ftp,fastq_aspera,fastq_galaxy,submitted_ftp,submitted_aspera,submitted_galaxy}]
-             [-g GENERIC_MERGE_COLUMN] [-p FASTQ_PATTERN] [-m] [-x] [-v]
+             [-g GENERIC_COMMON_COLUMN_MT] [-p FASTQ_PATTERN] [-m] [-x] [-v]
 
 ```
 
@@ -64,7 +64,7 @@ check_fastqs [-h] -t METADATA_TABLE -d FASTQS_DIRECTORY [-a MANIFEST_TABLE] [-s 
 | `-a, --manifest_table` | Manifest Table [Expected sep=TABS]. Indicate the path to the Manifest Table file. This parameter will be skipped if ENA mode is used. |
 | `-s, --mode` | Execution Mode (Optional) [Default:ENA]. Options: 1) ENA Metadata Table File [Expected sep=TABS] or 2) Generic Metadata and Manifest Table Files [Expected sep=TABS]. Permitted options are {ENA, Generic}.|
 | `-c, --ena_download_column` | ENA Download Column (Optional) [Default:fastq_ftp]. Indicate the ENA Metadata Table column that was used to download Fastq files. Permitted options are {fastq_ftp, fastq_aspera, fastq_galaxy, submitted_ftp, submitted_aspera, submitted_galaxy}.  This parameter will be skipped if Generic mode is used.|
-| `-g, --generic_merge_column` | Generic Merge Column (Optional) [Default:sample_id]. Indicate the name of the Merge Column in Metadata Table to compare Metadata and Manifest Table Files. This parameter will be skipped if ENA mode is used. |
+| `-g, --generic_common_column_mt` | Generic Common Metadata Column (Optional) [Default:sample_id]. Indicate the name of the Common Column in Metadata Table to compare Metadata and Manifest Table Files. This parameter will be skipped if ENA mode is used. |
 | `-p, --fastq_pattern` | Fastq File Pattern (Optional) [Default:".fastq.gz"]. Indicate the pattern to identify Fastq files. |
 | `-m, --md5_check` | MD5 Check (Optional). If indicated, it will enable MD5 Check mode. |
 | `-x, --plain_text` | Plain Text Mode (Optional). If indicated, it will enable Plain Text mode, and text will appear without colors. |
@@ -98,7 +98,7 @@ check_fastqs -t PROJECT_metadata_files_other_fastq_extension.tsv -d downloads -p
 ```
 check_fastqs -s Generic -t GENERIC_metadata_file.tsv -a GENERIC_manifest_file.tsv -d downloads
 ```
-* Check fastqs in Generic mode using a different generic_merge_column: 
+* Check fastqs in Generic mode using a different generic_common_column_mt: 
 ```
 check_fastqs -s Generic -g SampleID -t GENERIC_metadata_file.tsv -a GENERIC_manifest_file.tsv -d downloads
 ```
