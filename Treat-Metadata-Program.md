@@ -4,9 +4,9 @@ The **Treat Metadata** program allows combining and treating the metadata associ
 
 There are two execution modes available:
 
-* **ENA Mode**. This mode treats the ENA Metadata Table based on the treatment information provided by a Treatment Template file. In this case, the program will use the fastq file names indicated in the Treatment Template and compare them to the provided ENA Download column(--ena_download_column parameter) by checking the presence of the fastq file names.
+* **ENA Mode**. This mode treats the ENA Metadata Table based on the treatment information provided by a Treatment Template file. In this case, the program will use the fastq file names indicated in the Treatment Template and compare them to the provided ENA Download column (--ena_download_column parameter) by checking the presence of the fastq file names.
 
-* **Generic Mode**. This mode treats the Generic Metadata Table based on the treatment information provided by a Treatment Template file. In this case, the program will compare the provided common columns from the Metadata Table(--generic_common_column_mt parameter) and the Treatment Template(--generic_common_column_tt parameter). If the provided generic_common_column_tt is the "fastq_file_name" column, the program will use the fastq file names of the Treatmente Template and compare them to the provided generic_common_column_mt in a similar fashion to the ENA mode. However, if the provided generic_common_column_tt is the "sample_name" column, a direct match will be carried out between the two common columns. 
+* **Generic Mode**. This mode treats the Generic Metadata Table based on the treatment information provided by a Treatment Template file. In this case, the program will compare the provided common columns from the Metadata Table (--generic_common_column_mt parameter) and the Treatment Template (--generic_common_column_tt parameter). If the provided generic_common_column_tt is the "fastq_file_name" column, the program will use the fastq file names of the Treatmente Template and compare them to the provided generic_common_column_mt in a similar fashion to the ENA mode. However, if the provided generic_common_column_tt is the "sample_name" column, a direct match will be carried out between the two common columns. 
 
 The provided metadata can be treated in three different modes:
 
@@ -66,8 +66,9 @@ The resulting `PROJECT_treated_metadata.tsv` file would be the final treated met
 
 **Usage:**
 ```
-treat_metadata_ENA [-h] -m METADATA_TABLE -t TREATMENT_TEMPLATE 
+treat_metadata [-h] -m METADATA_TABLE -t TREATMENT_TEMPLATE [-s {ENA,Generic}] 
                    [-c {fastq_ftp,fastq_aspera,fastq_galaxy,submitted_ftp,submitted_aspera,submitted_galaxy}]
+                   [-g_mt GENERIC_COMMON_COLUMN_MT] [-g_tt {sample_name,fastq_file_name}]
                    [-e EXTRA_NO_WARNING_COLUMNS [EXTRA_NO_WARNING_COLUMNS ...]] 
                    [-sep SAMPLE_NAME_SEP] [-n_sep SAMPLE_NAME_SEP_APPEREANCE] 
                    [-p FASTQ_PATTERN] [-r1 R1_PATTERN] [-r2 R2_PATTERN]
@@ -80,7 +81,10 @@ treat_metadata_ENA [-h] -m METADATA_TABLE -t TREATMENT_TEMPLATE
 | `-h, --help` | Show help message and exit. |
 | `-m, --metadata_table` | Metadata Table [Expected sep=TABS]. Indicate the path to the Metadata Table file. |
 | `-t, --treatment_template` | Treatment Template [Expected sep=TABS]. Indicate the path to the Treatment Template file. |
-| `-c, --ena_download_column` | ENA Download Column (Optional) [Default:fastq_ftp]. Indicate the ENA Metadata Table column that was used to download Fastq files. Permitted options are {fastq_ftp, fastq_aspera, fastq_galaxy, submitted_ftp, submitted_aspera, submitted_galaxy}.|
+| `-s, --mode` | Execution Mode (Optional) [Default:ENA]. Options: 1) ENA Metadata Table File [Expected sep=TABS] or 2) Generic Manifest Table File [Expected sep=TABS]. Permitted options are {ENA, Generic}.|
+| `-c, --ena_download_column` | ENA Download Column (Optional) [Default:fastq_ftp]. Indicate the ENA Metadata Table column that was used to download Fastq files. Permitted options are {fastq_ftp, fastq_aspera, fastq_galaxy, submitted_ftp, submitted_aspera, submitted_galaxy}. This parameter will be skipped if Generic mode is used.|
+| `-g_mt, --generic_common_column_mt` | Generic Common Metadata Column (Optional) [Default:sample_id]. Indicate the name of the Common Column in Metadata Table to compare Metadata Table and Treatment Template Files. This parameter will be skipped if ENA mode is used. |
+| `-g_tt, --generic_common_column_tt` | Generic Common Treatment Template Column (Optional) [Default:sample_name]. Indicate the name of the Common Column in Treatment Template to compare Metadata Table and Treatment Template Files. Permitted options are {sample_name,fastq_file_name}. This parameter will be skipped if ENA mode is used. |
 | `-e, --extra_no_warning_columns` | Extra No Warning Columns (Optional). Indicate the column names of the Metadata Table that can be safely merged without warning. Provide column names separated by spaces (If a column name has spaces, quote it). |
 | `-sep, --sample_name_sep` | Sample Name separator (Optional). Indicate sample name separator for "fastq_file_name" column in Treatment Template [Default="_"]. |
 | `-n_sep, --sample_name_sep_appearance` | Sample Name separator appearance (Optional). Indicate by which appearance of the separator the file name can be divided in sample_name + rest [Default=1 appearance].|
@@ -97,31 +101,39 @@ treat_metadata_ENA [-h] -m METADATA_TABLE -t TREATMENT_TEMPLATE
 
 * Treat Metadata with colored text stdout: 
 ```
-treat_metadata_ENA -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -m filtered_PRJEB10949_merged_metadata.tsv 
+treat_metadata -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -m filtered_merged_PRJEB10949_ENA_metadata.tsv 
 ```
 * Treat Metadata with plain text stdout: 
 ```
-treat_metadata_ENA -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -m filtered_PRJEB10949_merged_metadata.tsv --plain_text
+treat_metadata -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -m filtered_merged_PRJEB10949_ENA_metadata.tsv --plain_text
 ```
 * Treat Metadata indicating extra no warning columns: 
 ```
-treat_metadata_ENA -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -m filtered_PRJEB10949_merged_metadata.tsv --extra_no_warning_columns Run Sample run_accessions run_label 
+treat_metadata -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -m filtered_merged_PRJEB10949_ENA_metadata.tsv --extra_no_warning_columns Run Sample run_accessions run_label 
 ```
 * Treat Metadata using "fq.gz" instead of the default "fastq.gz" Fastq Pattern: 
 ```
-treat_metadata_ENA -t treatment_template_PROJECT_metadata_files_other_fastq_extension.tsv -m PROJECT_metadata_files_other_fastq_extension.tsv -p ".fq.gz" -r1 "_1.fq.gz" -r2 "_2.fq.gz"
+treat_metadata -t treatment_template_PROJECT_metadata_files_other_fastq_extension.tsv -m PROJECT_metadata_files_other_fastq_extension.tsv -p ".fq.gz" -r1 "_1.fq.gz" -r2 "_2.fq.gz"
 ```
 * Treat Metadata using "submitted_ftp" instead of the default "fastq_ftp" as ENA Download Column:
 ```
-treat_metadata_ENA -t treatment_template_PROJECT_metadata_submitted_ftp.tsv -m PROJECT_metadata_submitted_ftp.tsv -c submitted_ftp
+treat_metadata -t treatment_template_PROJECT_metadata_submitted_ftp.tsv -m PROJECT_metadata_submitted_ftp.tsv -c submitted_ftp
 ```
 * Treat Metadata using sep="." and n_sep=2 instead of the defaults:
 ```
-treat_metadata_ENA -t treatment_template_PROJECT_metadata_sep_point_nsep_2.tsv -m PROJECT_metadata_sep_point_nsep_2.tsv -sep "." -n_sep 2
+treat_metadata -t treatment_template_PROJECT_metadata_sep_point_nsep_2.tsv -m PROJECT_metadata_sep_point_nsep_2.tsv -sep "." -n_sep 2
 ```
 * Treat Metadata and save results in the specified directory (Example):
 ```
-treat_metadata_ENA -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -m filtered_PRJEB10949_merged_metadata.tsv -o /home/user/Desktop/Example
+treat_metadata -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -m filtered_merged_PRJEB10949_ENA_metadata.tsv -o /home/user/Desktop/Example
+```
+* Treat Metadata in Generic mode (default: g_mt=sample_id and g_tt=sample_name):
+```
+treat_metadata -t treatment_template_filtered_manifest_CRA001372_example.tsv -m filtered_merged_merged_merged_CRA001372_run_clean.tsv -p ".fq.gz" -r1 "_1.fq.gz" -r2 "_2.fq.gz"
+```
+* Treat Metadata in Generic mode (g_tt=fastq_file_name):
+```
+treat_metadata -t treatment_template_filtered_manifest_CRA001372_example.tsv -m filtered_merged_merged_merged_CRA001372_run_clean.tsv -p ".fq.gz" -r1 "_1.fq.gz" -r2 "_2.fq.gz" -g_tt fastq_file_name -g_mt 'Read filename 1 mod'
 ```
 
 To see a full and detailed example of dataset curation, see the [Tutorial Full Example](https://github.com/tbcgit/omdctk/wiki/Tutorial-Full-Example) page. Particularly recommended in this case. 
