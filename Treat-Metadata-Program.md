@@ -2,6 +2,12 @@
 
 The **Treat Metadata** program allows combining and treating the metadata associated to the fastq files based on the treatment information provided by a Treatment Template file. This program corresponds to the **Optional Programs group**, <u>which means that this step could be skipped if there is no need for further treatment of your metadata<u>.
 
+There are two execution modes available:
+
+* **ENA Mode**. This mode treats the ENA Metadata Table based on the treatment information provided by a Treatment Template file. In this case, the program will use the fastq file names indicated in the Treatment Template and compare them to the provided ENA Download column(--ena_download_column parameter) by checking the presence of the fastq file names.
+
+* **Generic Mode**. This mode treats the Generic Metadata Table based on the treatment information provided by a Treatment Template file. In this case, the program will compare the provided common columns from the Metadata Table(--generic_common_column_mt parameter) and the Treatment Template(--generic_common_column_tt parameter). If the provided generic_common_column_tt is the "fastq_file_name" column, the program will use the fastq file names of the Treatmente Template and compare them to the provided generic_common_column_mt in a similar fashion to the ENA mode. However, if the provided generic_common_column_tt is the "sample_name" column, a direct match will be carried out between the two common columns. 
+
 The provided metadata can be treated in three different modes:
 
 * **Merge Mode**. This treatment will merge the metadata with the same sample name (as indicated in the "sample_name" column of the Treatment Template) generating a unique entry in the resulting Metadata Table. As in the case of the Treat Fastqs program, this will be done if the combination of fastq types is a permitted configuration. For further details about the permitted configurations, see [Treat Fastqs Program Documentation](https://github.com/tbcgit/omdctk/wiki/Treat-Fastqs-Program). 
@@ -21,9 +27,9 @@ The resulting `PROJECT_treated_metadata.tsv` file will have the following struct
 
     * `Treatment Fastq Type`. The "treatment_fastq_type" column indicates the different fastq types (pair1, pair2 or single) associated to the final sample names as represented in the Treatment Template.  
  
-* **Metadata Table derived columns**. This will include the merged metadata for the different columns of the Metadata Table. Except for some unnecessary metadata columns that are not included in the final `PROJECT_treated_metadata.tsv` file (nominal_length, read_count, base_count,  fastq_bytes, fastq_md5, fastq_ftp, fastq_aspera, fastq_galaxy, submitted_bytes, submitted_md5, submitted_ftp, submitted_aspera, submitted_galaxy, submitted_format, sra_bytes, sra_md5, sra_ftp, sra_aspera, sra_galaxy, cram_index_ftp, cram_index_aspera, cram_index_galaxy, nominal_sdev, Read depth).
+* **Metadata Table derived columns**. This will include the merged metadata for the different columns of the Metadata Table. Except in the case of ENA mode, in which some unnecessary metadata columns are not included in the final `PROJECT_treated_metadata.tsv` file (nominal_length, read_count, base_count,  fastq_bytes, fastq_md5, fastq_ftp, fastq_aspera, fastq_galaxy, submitted_bytes, submitted_md5, submitted_ftp, submitted_aspera, submitted_galaxy, submitted_format, sra_bytes, sra_md5, sra_ftp, sra_aspera, sra_galaxy, cram_index_ftp, cram_index_aspera, cram_index_galaxy, nominal_sdev, Read depth).
 
-When combining information for a final sample name, if multiple different values are found, these will be separated by a semicolon (;) and the program will generate a warning report that should be used to check possible metadata inconsistencies. In some cases, the program will ignore this circumstance as they are interpreted as a non-problematic expected situation (sample_accession, secondary_sample_accession, experiment_accession, run_accession, library_name, experiment_title, experiment_alias, run_alias, sample_alias, broker_name, sample_title, first_public, last_updated, ENA-FIRST-PUBLIC, ENA-LAST-UPDATE, first_created). More non-problematic columns can be provided using the Extra No Warning Columns option (-e parameter). 
+When combining information for a final sample name, if multiple different values are found, these will be separated by a semicolon (;) and the program will generate a warning report that should be used to check possible metadata inconsistencies. In some cases, when working in ENA mode the program will ignore this circumstance as they are interpreted as a non-problematic expected situation (sample_accession, secondary_sample_accession, experiment_accession, run_accession, library_name, experiment_title, experiment_alias, run_alias, sample_alias, broker_name, sample_title, first_public, last_updated, ENA-FIRST-PUBLIC, ENA-LAST-UPDATE, first_created). More non-problematic columns can be provided using the Extra No Warning Columns option (-e parameter). 
 
 For instance, if we had the following `PROJECT_treatment_template.tsv`:
 | sample_name | fastq_file_name | fastq_type | treatment |
@@ -40,12 +46,12 @@ The program would perform the following treatment on the metadata table:
 | Sample1 | ERR12234 | Sample1 | single | Sample1 metadata combined values |
 | Sample2 | ERR12235;ERR12236 | Sample2 | single | Sample2 metadata combined values |
 
-For further details, check the [`treated_filtered_PRJEB10949_merged_metadata.tsv`](https://github.com/tbcgit/omdctk/blob/main/misc/treated_filtered_PRJEB10949_merged_metadata.tsv) file generated by the [Test omdctk](https://github.com/tbcgit/omdctk/wiki/Test-omdctk-Program) program.
+For further details, check the [`treated_filtered_merged_PRJEB10949_ENA_metadata.tsv`](https://github.com/tbcgit/omdctk/blob/main/misc/treated_filtered_merged_PRJEB10949_ENA_metadata.tsv) file generated by the [Test omdctk](https://github.com/tbcgit/omdctk/wiki/Test-omdctk-Program) program.
 
 **Input Elements:**
 | Input | Type | Description |
 | --- | --- | --- |
-| `PROJECT_metadata.tsv`  | `File` | Metadata Table. One of the Metadata Tables generated in the different steps of the workflow by **Download Metadata ENA** program (`PROJECT_ENA_metadata.tsv`), **Merge Metadata** program (`PROJECT_merged_metadata.tsv`) or **Filter Metadata** program (`PROJECT_filtered_metadata.tsv`)|
+| `PROJECT_metadata.tsv`  | `File` | Metadata Table. One of the Metadata Tables generated in the different steps of the workflow by **Download Metadata ENA** program (`PROJECT_ENA_metadata.tsv`), **Merge Metadata** program (`PROJECT_merged_metadata.tsv`) or **Filter Metadata** program (`PROJECT_filtered_metadata.tsv`). Also a Generic Metadata Table (`GENERIC_metadata_file.tsv`)|
 | `PROJECT_treatment_template.tsv` | `File` | Final Curated Treatment Template |
 
 **Output Elements:**
