@@ -796,7 +796,7 @@ Now, we download the associated available fastq files from ENA using the [Downlo
 mkdir downloads
 
 ##Download fastqs
-download_fastqs_ENA -i filtered_PRJEB10949_merged_metadata.tsv -o downloads
+download_fastqs -i filtered_merged_PRJEB10949_ENA_metadata.tsv -o downloads
 ```
 **Output**:
 ```
@@ -811,28 +811,28 @@ download_fastqs_ENA -i filtered_PRJEB10949_merged_metadata.tsv -o downloads
 ##                  | |/ _ \/ _ \ | / / |  _|                 ##
 ##                  |_|\___/\___/_|_\_\_|\__|                 ##
 ##                                                            ##
-##   download_fastqs_ENA.py                                   ##
-##    * v1 - 7 Jul 2023 *                                     ##
+##   download_fastqs.py                                       ##
+##    * v1.1.0 - 12 Mar 2024 *                                ##
 ##                                                            ##
 ################################################################
 
 Program Parameters:
-┌─────────────────────┬─────────────────────────────────────────┐
-│ Argument            │ Value                                   │
-├─────────────────────┼─────────────────────────────────────────┤
-│ input_file          │ filtered_PRJEB10949_merged_metadata.tsv │
-│ mode                │ ENA                                     │
-│ ena_download_column │ fastq_ftp                               │
-│ max_conn            │ 5                                       │
-│ parfive_verbose     │ False                                   │
-│ output_directory    │ downloads                               │
-│ plain_text          │ False                                   │
-└─────────────────────┴─────────────────────────────────────────┘
+┌─────────────────────┬─────────────────────────────────────────────┐
+│ Argument            │ Value                                       │
+├─────────────────────┼─────────────────────────────────────────────┤
+│ input_file          │ filtered_merged_PRJEB10949_ENA_metadata.tsv │
+│ mode                │ ENA                                         │
+│ ena_download_column │ fastq_ftp                                   │
+│ max_conn            │ 5                                           │
+│ parfive_verbose     │ False                                       │
+│ output_directory    │ downloads                                   │
+│ plain_text          │ False                                       │
+└─────────────────────┴─────────────────────────────────────────────┘
 
 Loading Input File:
 
 Metadata Table file:
-filtered_PRJEB10949_merged_metadata.tsv
+filtered_merged_PRJEB10949_ENA_metadata.tsv
 
 Main Information:
 
@@ -857,15 +857,15 @@ parfive
 Resulting files saved in:
 downloads
 ```
-As we can see, the program has downloaded the available fastq files of interest from ENA using the parfive package (https://pypi.org/project/parfive/). A total of 42 fastq files (21 PAIRED fastq files) have been downloaded using the `filtered_PRJEB10949_merged_metadata.tsv` file as reference. The resulting fastq files have been saved in the downloads Output Directory.
+As we can see, the program has downloaded the available fastq files of interest from ENA using the parfive package (https://pypi.org/project/parfive/). A total of 42 fastq files (21 PAIRED fastq files) have been downloaded using the `filtered_merged_PRJEB10949_ENA_metadata.tsv` file as reference. The resulting fastq files have been saved in the downloads Output Directory.
 
-### 2.2) Checking of Downloaded Fastq Files 
+#### 1.2.2) Checking of Downloaded Fastq Files 
 
-Now, we are going to check the integrity of the downloaded fastq files using the [Check Fastqs ENA](https://github.com/tbcgit/omdctk/wiki/Check-Fastqs-ENA-Program) program.
+Now, we are going to check the integrity of the downloaded fastq files using the [Check Fastqs](https://github.com/tbcgit/omdctk/wiki/Check-Fastqs-ENA-Program) program in ENA mode.
 
 **Command**:
 ```
-check_fastqs_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d downloads --md5_check
+check_fastqs_ENA -t filtered_merged_PRJEB10949_ENA_metadata.tsv -d downloads --md5_check
 ```
 **Output**:
 ```
@@ -880,27 +880,30 @@ check_fastqs_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d downloads --md5_c
 ##                  | |/ _ \/ _ \ | / / |  _|                 ##
 ##                  |_|\___/\___/_|_\_\_|\__|                 ##
 ##                                                            ##
-##   check_fastqs_ENA.py                                      ##
-##    * v1 - 7 Jul 2023 *                                     ##
+##   check_fastqs.py                                          ##
+##    * v1.1.0 - 12 Mar 2024 *                                ##
 ##                                                            ##
 ################################################################
 
 Program Parameters:
-┌─────────────────────┬─────────────────────────────────────────┐
-│ Argument            │ Value                                   │
-├─────────────────────┼─────────────────────────────────────────┤
-│ metadata_table      │ filtered_PRJEB10949_merged_metadata.tsv │
-│ fastqs_directory    │ downloads                               │
-│ ena_download_column │ fastq_ftp                               │
-│ fastq_pattern       │ .fastq.gz                               │
-│ md5_check           │ True                                    │
-│ plain_text          │ False                                   │
-└─────────────────────┴─────────────────────────────────────────┘
+┌──────────────────────────┬─────────────────────────────────────────────┐
+│ Argument                 │ Value                                       │
+├──────────────────────────┼─────────────────────────────────────────────┤
+│ metadata_table           │ filtered_merged_PRJEB10949_ENA_metadata.tsv │
+│ fastqs_directory         │ downloads                                   │
+│ manifest_table           │                                             │
+│ mode                     │ ENA                                         │
+│ ena_download_column      │ fastq_ftp                                   │
+│ generic_common_column_mt │                                             │
+│ fastq_pattern            │ .fastq.gz                                   │
+│ md5_check                │ True                                        │
+│ plain_text               │ False                                       │
+└──────────────────────────┴─────────────────────────────────────────────┘
 
-Loading File:
+Loading Files:
 
 Metadata Table file:
-filtered_PRJEB10949_merged_metadata.tsv
+filtered_merged_PRJEB10949_ENA_metadata.tsv
 
 Main Information:
 
@@ -933,30 +936,30 @@ All Fastq files in the provided directory have a unique run_accession match with
 
 This may take a while...
   o Total number of Fastqs detected in Metadata Table: 42
-  o Total number of warnings for MD5s : 0
+  o Total number of warnings for MD5s: 0
 
 All MD5s present in the Metadata Table match the MD5s calculated for their corresponding Fastq files!
 ```
 
 Let's explore the fastqs checking results:
 
-* **Main Information**. The following relevant statistics have been calculated: 1) There are a total of 21 run accessions; 2) There are a total of 21 sample accessions; 3) There are a total of 21 sample aliases; 4) All runs have a PAIRED fastq files layout; 5) The number of URLs expected to be downloaded was 42 files; 6) The number of fastq files in the provided fastqs directory is 42 files.
+* **Main Information**. The following relevant statistics have been calculated: 1) There are a total of 21 run accessions; 2) There are a total of 21 unique sample accessions; 3) There are a total of 21 unique sample aliases; 4) All runs have a PAIRED fastq files layout; 5) The number of URLs expected to be downloaded was 42 files; 6) The number of fastq files in the provided fastqs directory is 42 files.
 
 * **Fastqs' Checks**. The following relevant checks for the downloaded fastq files have been performed: 1) All the expected fastq files from the Metadata Table are in the provided fastqs directory; 2) There are no extra fastq files in the provided directory; 3) All fastq files in the provided directory have a unique run accession match with the Metadata Table; 4) All MD5s present in the Metadata Table match the MD5s calculated for their corresponding fastq files (optional check). 
 
 In this particular case, there were no warning elements to further curate after the checking process. However, we have gained some useful knowledge about this dataset, and we can proceed with the next workflow steps.
 
-## 3) Further Treatment of Metadata and Fastq Files
+### 1.3) Further Treatment of Metadata and Fastq Files
 
 In this particular dataset, we had technical replicates for the different samples. We will take advantage of this condition to do a treatment of fastq files (copy, rename, and merge) and combine the associated metadata.
 
-### 3.1) Make Raw Treatment Template
+### 1.3.1) Make Raw Treatment Template
 
-First, we will generate a raw treatment template using the [Make Treatment Template ENA](https://github.com/tbcgit/omdctk/wiki/Make-Treatment-Template-ENA-Program) program. 
+First, we will generate a raw treatment template using the [Make Treatment Template](https://github.com/tbcgit/omdctk/wiki/Make-Treatment-Template-Program) program in ENA mode. 
 
 **Command**:
 ```
-make_treatment_template_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d downloads --extra_sample_columns sample_column
+make_treatment_template -i filtered_merged_PRJEB10949_ENA_metadata.tsv -d downloads --extra_sample_columns sample_column
 ```
 **Output**:
 ```
@@ -971,30 +974,31 @@ make_treatment_template_ENA -t filtered_PRJEB10949_merged_metadata.tsv -d downlo
 ##                  | |/ _ \/ _ \ | / / |  _|                 ##
 ##                  |_|\___/\___/_|_\_\_|\__|                 ##
 ##                                                            ##
-##   make_treatment_template_ENA.py                           ##
-##    * v1 - 7 Jul 2023 *                                     ##
+##   make_treatment_template.py                               ##
+##    * v1.1.0 - 12 Mar 2024 *                                ##
 ##                                                            ##
 ################################################################
 
 Program Parameters:
-┌──────────────────────┬─────────────────────────────────────────┐
-│ Argument             │ Value                                   │
-├──────────────────────┼─────────────────────────────────────────┤
-│ metadata_table       │ filtered_PRJEB10949_merged_metadata.tsv │
-│ fastqs_directory     │ downloads                               │
-│ ena_download_column  │ fastq_ftp                               │
-│ fastq_pattern        │ .fastq.gz                               │
-│ r1_pattern           │ _1.fastq.gz                             │
-│ r2_pattern           │ _2.fastq.gz                             │
-│ extra_sample_columns │ ['sample_column']                       │
-│ output_directory     │                                         │
-│ plain_text           │ False                                   │
-└──────────────────────┴─────────────────────────────────────────┘
+┌──────────────────────┬─────────────────────────────────────────────┐
+│ Argument             │ Value                                       │
+├──────────────────────┼─────────────────────────────────────────────┤
+│ input_file           │ filtered_merged_PRJEB10949_ENA_metadata.tsv │
+│ fastqs_directory     │ downloads                                   │
+│ mode                 │ ENA                                         │
+│ ena_download_column  │ fastq_ftp                                   │
+│ fastq_pattern        │ .fastq.gz                                   │
+│ r1_pattern           │ _1.fastq.gz                                 │
+│ r2_pattern           │ _2.fastq.gz                                 │
+│ extra_sample_columns │ ['sample_column']                           │
+│ output_directory     │                                             │
+│ plain_text           │ False                                       │
+└──────────────────────┴─────────────────────────────────────────────┘
 
 Loading File:
 
 Metadata Table file:
-filtered_PRJEB10949_merged_metadata.tsv
+filtered_merged_PRJEB10949_ENA_metadata.tsv
 
 Main Information:
 
@@ -1015,20 +1019,20 @@ unique_values  counts
 Creating Raw Treatment Template:
 
 Saving results in file:
-/home/sapies/Desktop/Example/raw_treatment_template_filtered_PRJEB10949_merged_metadata.tsv
+/home/sapies/Desktop/Prueba_concat/Example/PRJEB10949/raw_treatment_template_filtered_merged_PRJEB10949_ENA_metadata.tsv
 ```
 
-The resulting `raw_treatment_template_filtered_PRJEB10949_merged_metadata.tsv` file will be further curated so that it can be used by the next programs of the workflow, [Treat Metadata ENA](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-ENA-Program) and [Treat Fastqs](https://github.com/tbcgit/omdctk/wiki/Treat-Fastqs-Program) programs. The three programs together can be used for the extra treatment of fastq files and associated metadata. 
+The resulting `raw_treatment_template_filtered_merged_PRJEB10949_ENA_metadata.tsv` file will be further curated so that it can be used by the next programs of the workflow, [Treat Metadata](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-Program) and [Treat Fastqs](https://github.com/tbcgit/omdctk/wiki/Treat-Fastqs-Program) programs. The three programs together can be used for the extra treatment of fastq files and associated metadata. 
 
 After examining the candidate columns provided by the program, we selected the column named "sample_column" as the sample_name column. With respect to the treatment values, we will apply the copy mode to the surviving Liver samples (Liver-1, Liver-2, Liver-3), the merge mode to the surviving MAT samples (MAT-1, MAT-2, MAT-3), and merge mode to the surviving Ileum samples (Ileum-1, Ileum-2, Ileum-3, Ileum-4, Ileum-5, Ileum-6). Thus generating the final [`treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv) test file that will be used for the remaining treatment steps.    
 
-### 3.2) Treat Metadata
+#### 1.3.2) Treat Metadata
 
-Now, we will use the [Treat Metadata ENA](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-ENA-Program) program to combine and treat the metadata associated with the fastq files based on the treatment information provided by the final [`treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv) test file. After examining the `filtered_PRJEB10949_merged_metadata.tsv` file the following metadata columns (Run, Sample, run_accessions, run_label) will be indicated as Extra No Warning Columns.
+Now, we will use the [Treat Metadata](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-Program) program in ENA mode to combine and treat the metadata associated with the fastq files based on the treatment information provided by the final [`treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv) test file. After examining the `filtered_merged_PRJEB10949_ENA_metadata.tsv` file the following metadata columns (Run, Sample, run_accessions, run_label) will be indicated as Extra No Warning Columns.
 
 **Command**:
 ```
-treat_metadata_ENA -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -m filtered_PRJEB10949_merged_metadata.tsv --extra_no_warning_columns Run Sample run_accessions run_label
+treat_metadata -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -m filtered_PRJEB10949_merged_metadata.tsv --extra_no_warning_columns Run Sample run_accessions run_label
 ```
 **Output**:
 ```
