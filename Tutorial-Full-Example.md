@@ -788,7 +788,7 @@ Thus, all filters have been applied successfully, and we can continue to the nex
 
 #### 1.2.1) Download Fastqs from ENA
 
-Now, we download the associated available fastq files from ENA using the [Download Fastqs ENA](https://github.com/tbcgit/omdctk/wiki/Download-Fastqs-ENA-Program) program. We will previously generate a directory called downloads that will be used as Output Directory.
+Now, we download the associated available fastq files from ENA using the [Download Fastqs](https://github.com/tbcgit/omdctk/wiki/Download-Fastqs-Program) program. We will previously generate a directory called downloads that will be used as Output Directory.
 
 **Commands**:
 ```
