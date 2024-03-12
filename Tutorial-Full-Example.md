@@ -170,7 +170,7 @@ Unique values:
 All unique values are common between the merge columns provided!
 ```
 
-As we can see, the program has combined the `PRJEB10949_ENA_metadata.tsv` file (ENA Metadata Table) with the `PRJEB10949_publication_example.tsv` test file (Publication Metadata Table). A left join has been carried out, taking the `PRJEB10949_ENA_metadata.tsv` file as reference against the `PRJEB10949_publication_example.tsv` test file. Furthermore,  after merging, it also performed an intersection analysis of the two provided merge columns. In this particular case, all values are common between the two merge columns provided. This is an interesting feature to detect orphan merge values between metadata tables. The resulting `merged_PRJEB10949_ENA_metadata.tsv` file is the one that will be used in the next workflow steps. 
+As we can see, the program has combined the `PRJEB10949_ENA_metadata.tsv` file (ENA Metadata Table) with the [`PRJEB10949_publication_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/PRJEB10949_publication_example.tsv) test file (Publication Metadata Table). A left join has been carried out, taking the ENA Metadata Table as reference against the Publication Metadata Table. Furthermore,  after merging, it also performed an intersection analysis of the two provided merge columns. In this particular case, all values are common between the two merge columns provided. This is an interesting feature to detect orphan merge values between metadata tables. The resulting `merged_PRJEB10949_ENA_metadata.tsv` file is the one that will be used in the next workflow steps. 
 
 #### 1.1.3) Initial Metadata Check 
 
@@ -1268,7 +1268,7 @@ We will use the **GSA project PRJCA001214** as an example of how to use the pack
 
 #### 2.1.1) Initial Metadata Collection
 
-In this case, we will need to manually download the metadata from the GSA project (https://ngdc.cncb.ac.cn/bioproject/browse/PRJCA001214). Specifically, the 16S amplicon sequencing data (https://ngdc.cncb.ac.cn/gsa/browse/CRA001372). Within this subproject CRA001372, there is a Metadata `CRA001372.xlsx` file. This file contains 3 sheets (Sample, Experiment and Run). The first step will be to generate 3 tables corresponding to each sheet and make them ready to work with. Likewise, we can look for additional metadata in the original publication (https://doi.org/10.1038/s41587-019-0104-4). In this case, we will use the [`CRA001372_publication_metadata_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/CRA001372_publication_metadata_example.tsv) test file as the publication metadata.
+In this case, we will need to manually download the metadata from the GSA project PRJCA001214 (https://ngdc.cncb.ac.cn/bioproject/browse/PRJCA001214). Specifically, the 16S amplicon sequencing data (https://ngdc.cncb.ac.cn/gsa/browse/CRA001372). Within this subproject CRA001372, there is a Metadata `CRA001372.xlsx` file. This file contains 3 sheets (Sample, Experiment and Run). The first step will be to generate 3 tables corresponding to each sheet and make them ready to work with. Likewise, we can look for additional metadata in the original publication (https://doi.org/10.1038/s41587-019-0104-4). In this case, we will use the [`CRA001372_publication_metadata_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/CRA001372_publication_metadata_example.tsv) test file as the publication metadata.
 
 #### 2.1.2) Metadata Merging
 
@@ -1359,5 +1359,147 @@ Unique values:
 
 All unique values are common between the merge columns provided!
 ```
-As we can see, the program has combined the [`CRA001372_main_metadata_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/CRA001372_main_metadata_example.tsv) test file (Main Metadata Table) with the [`CRA001372_publication_metadata_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/CRA001372_publication_metadata_example.tsv) test file (Publication Metadata Table). A left join has been carried out, taking the Main Metadata Table as reference against the Publication Metadata Table. Furthermore, after merging, it also performed an intersection analysis of the two provided merge columns. In this particular case, all values are common between the two merge columns provided. This is an interesting feature to detect orphan merge values between metadata tables. The resulting merged_CRA001372_main_metadata_example.tsv file is the one that will be used in the next workflow steps.
+As we can see, the program has combined the [`CRA001372_main_metadata_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/CRA001372_main_metadata_example.tsv) test file (Main Metadata Table) with the [`CRA001372_publication_metadata_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/CRA001372_publication_metadata_example.tsv) test file (Publication Metadata Table). A left join has been carried out, taking the Main Metadata Table as reference against the Publication Metadata Table. Furthermore, after merging, it also performed an intersection analysis of the two provided merge columns. In this particular case, all values are common between the two merge columns provided. This is an interesting feature to detect orphan merge values between metadata tables. The resulting `merged_CRA001372_main_metadata_example.tsv` file is the one that will be used in the next workflow steps.
 
+#### 2.1.3) Metadata Filtering
+
+Next, we are going to apply some filters to the `merged_CRA001372_main_metadata_example.tsv` file using the [Filter Metadata](https://github.com/tbcgit/omdctk/wiki/Filter-Metadata-Program) program. For this purpose, we will use the [`CRA001372_filterfile_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/CRA001372_filterfile_example.tsv) test file, which contains the following information:
+
+| variable | filter_type | action | NA_treatment | values |
+| --- | --- | --- | --- | --- |
+| tissue | categorical | keep | no | ['Soil'] |
+
+For further details about the structure of this file and the expected values for the different columns, see the [Filter Metadata](https://github.com/tbcgit/omdctk/wiki/Filter-Metadata-Program) program documentation. 
+
+**Command**:
+```
+filter_metadata -t merged_CRA001372_main_metadata_example.tsv -f CRA001372_filterfile_example.tsv
+```
+**Output**:
+```
+################################################################
+##                                                            ##
+##    ___  __  __ ___      ___              _   _             ##
+##   / _ \|  \/  |   \    / __|  _ _ _ __ _| |_(_)___ _ _     ##
+##   |(_)|| |\/| | |) |   |(_| || | '_/ _` |  _| / _ \ ' \    ##
+##   \___/|_|  |_|___/    \___\_,_|_| \__,_|\__|_\___/_||_|   ##
+##                 _____         _ _   _ _                    ##
+##                |_   _|__  ___| | |_(_) |_                  ##
+##                  | |/ _ \/ _ \ | / / |  _|                 ##
+##                  |_|\___/\___/_|_\_\_|\__|                 ##
+##                                                            ##
+##   filter_metadata.py                                       ##
+##    * v1.1.0 - 12 Mar 2024 *                                ##
+##                                                            ##
+################################################################
+
+Program Parameters:
+┌──────────────────┬────────────────────────────────────────────┐
+│ Argument         │ Value                                      │
+├──────────────────┼────────────────────────────────────────────┤
+│ metadata_table   │ merged_CRA001372_main_metadata_example.tsv │
+│ filter_table     │ CRA001372_filterfile_example.tsv           │
+│ output_directory │                                            │
+│ plain_text       │ False                                      │
+└──────────────────┴────────────────────────────────────────────┘
+
+Loading Files:
+
+Metadata Table file:
+merged_CRA001372_main_metadata_example.tsv
+
+Filter Table file:
+CRA001372_filterfile_example.tsv
+
+Filtering Metadata Table:
+
+Number of rows in Provided Metadata Table: 828
+
+Filter Variable:  tissue
+Values:  ['Soil']
+Filter Type:  categorical
+Filter Action:  keep
+NA Treatment:  no
+
+Number of rows in Filtered Metadata Table: 24
+
+Saving results in file:
+/home/sapies/Desktop/Prueba_concat/Example/CRA001372/filtered_merged_CRA001372_main_metadata_example.tsv
+```
+As we can see, the program has sequentially applied different filters to the Metadata Table. The resulting `filtered_merged_CRA001372_main_metadata_example.tsv` file is the one that will be used in the next workflow steps.
+
+### 2.2) Collection and Checking of Fastq Files
+
+#### 2.2.1) Download Fastqs
+
+Now, we download the associated available fastq files from GSA using the [Download Fastqs](https://github.com/tbcgit/omdctk/wiki/Download-Fastqs-Program) program in LINKS mode. We will have to previously generate a TXT file with the URLs from the "DownLoad Read file1" column from the `filtered_merged_CRA001372_main_metadata_example.tsv` file. This is already done in the [`filtered_CRA001372_URLS_example.txt`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/filtered_CRA001372_URLS_example.txt) test file. We will also generate a directory called downloads that will be used as Output Directory.
+
+**Commands**:
+```
+##Create downloads directory
+mkdir downloads
+
+##Download fastqs
+download_fastqs -m LINKS -i filtered_CRA001372_URLS_example.txt -o downloads
+```
+**Output**:
+```
+################################################################
+##                                                            ##
+##    ___  __  __ ___      ___              _   _             ##
+##   / _ \|  \/  |   \    / __|  _ _ _ __ _| |_(_)___ _ _     ##
+##   |(_)|| |\/| | |) |   |(_| || | '_/ _` |  _| / _ \ ' \    ##
+##   \___/|_|  |_|___/    \___\_,_|_| \__,_|\__|_\___/_||_|   ##
+##                 _____         _ _   _ _                    ##
+##                |_   _|__  ___| | |_(_) |_                  ##
+##                  | |/ _ \/ _ \ | / / |  _|                 ##
+##                  |_|\___/\___/_|_\_\_|\__|                 ##
+##                                                            ##
+##   download_fastqs.py                                       ##
+##    * v1.1.0 - 12 Mar 2024 *                                ##
+##                                                            ##
+################################################################
+
+Program Parameters:
+┌─────────────────────┬─────────────────────────────────────┐
+│ Argument            │ Value                               │
+├─────────────────────┼─────────────────────────────────────┤
+│ input_file          │ filtered_CRA001372_URLS_example.txt │
+│ mode                │ LINKS                               │
+│ ena_download_column │                                     │
+│ max_conn            │ 5                                   │
+│ parfive_verbose     │ False                               │
+│ output_directory    │ downloads                           │
+│ plain_text          │ False                               │
+└─────────────────────┴─────────────────────────────────────┘
+
+Loading Input File:
+
+Links TXT file:
+filtered_CRA001372_URLS_example.txt
+
+Main Information:
+
+Number of URLs to download: 24
+
+Downloading Files (parfive):
+
+Downloader version:
+parfive
+2.0.2
+
+Resulting files saved in:
+downloads
+```
+As we can see, the program has downloaded the available fastq files of interest from GSA using the parfive package (https://pypi.org/project/parfive/). A total of 24 fastq files (21 SINGLE fastq files) have been downloaded using the [`filtered_CRA001372_URLS_example.txt`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/filtered_CRA001372_URLS_example.txt) test file as reference. The resulting fastq files have been saved in the downloads Output Directory.
+
+#### 2.2.2) Checking of Downloaded Fastq Files
+
+
+**Command**:
+```
+
+```
+**Output**:
+```
+```
