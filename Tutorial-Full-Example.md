@@ -29,7 +29,7 @@ We will use the **ENA project PRJEB10949** as an example of how to use the packa
 
 #### 1.1.1) Download Metadata from ENA
 
-First, we download the information available in ENA using the [Download Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Download-Metadata-ENA-Program) program. 
+First, we download the information available in ENA using the [Download Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Download-Metadata-ENA-Program) program. This program is exclusive to the ENA Dataset Workflow.
 
 **Commands**:
 ```
