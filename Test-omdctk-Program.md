@@ -1,6 +1,6 @@
 ## Description
 
-The **Test omdctk** program allows to test all the programs of the package using the **PRJEB10949** project. This program is especially useful to check that the installation of the package has been successful and to get an example of the files generated during a complete dataset curation process. 
+The **Test omdctk** program allows to test all the programs of the package using an **ENA Dataset** (ENA project PRJEB10949) and an **External Dataset** (GSA project PRJCA001214) as examples. This program is especially useful to check that the installation of the package has been successful and to get an example of the files generated during a complete dataset curation process. 
 
 ## Arguments
 
