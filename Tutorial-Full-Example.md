@@ -1,12 +1,10 @@
 ## Overview
 
-In this tutorial, we will work with the **PRJEB10949** project to perform a complete dataset curation using all available workflow programs as an example. This dataset is also used by the [Test omdctk](https://github.com/tbcgit/omdctk/wiki/Test-omdctk-Program) program to test that the installation was successful. 
+In this tutorial, we will work with the **ENA project PRJEB10949** and the **GSA project PRJCA001214** to perform a complete curation example using all available programs. This datasets are also used by the [Test omdctk](https://github.com/tbcgit/omdctk/wiki/Test-omdctk-Program) program to test that the installation was successful. 
 
-## 1) Collection and Initial Processing of Metadata
+## 0) Initial setup
 
-### 1.1) Download Metadata from ENA
-
-First, we download the information available in ENA using the [Download Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Download-Metadata-ENA-Program) program. To do this tutorial in a neat and tidy way, we will previously generate a directory called Example and execute the different programs.
+To do this tutorial in a neat and tidy way, we will previously generate a set of directories to execute the different programs.
 
 **Commands**:
 ```
@@ -16,9 +14,32 @@ mkdir Example
 ## Enter Example directory
 cd Example
 
-## Download metadata
+## Create PRJEB10949 directory
+mkdir PRJEB10949
+
+## Create PRJCA001214 directory
+mkdir PRJCA001214
+```
+
+## 1) ENA Dataset Curation Workflow 
+
+We will use the **ENA project PRJEB10949** as an example of how to use the package to curate an ENA Dataset.
+
+### 1.1) Collection and Initial Processing of Metadata
+
+#### 1.1.1) Download Metadata from ENA
+
+First, we download the information available in ENA using the [Download Metadata ENA](https://github.com/tbcgit/mtdctk/wiki/Download-Metadata-ENA-Program) program. 
+
+**Commands**:
+```
+## Enter PRJEB10949 directory
+cd PRJEB10949
+
+## Download PRJEB10949 ENA metadata
 download_metadata_ENA -p PRJEB10949
 ```
+
 **Output**:
 ```
 ################################################################
