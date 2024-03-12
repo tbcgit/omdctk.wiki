@@ -1260,3 +1260,13 @@ treated_files
 
 As we can see, the program has treated the corresponding fast files. A total of 42 fastq files (21 PAIRED fastq files) have been treated, generating a final set of 24 fastq files (12 PAIRED fastq files). The resulting fastq files saved in the treated_files Output Directory correspond to the final fastq files for this dataset.
 
+## 2) External Dataset Curation Workflow 
+
+We will use the **GSA project PRJCA001214** as an example of how to use the package to curate an External Dataset.
+
+### 2.1) Collection and Initial Processing of Metadata
+
+
+
+
+
