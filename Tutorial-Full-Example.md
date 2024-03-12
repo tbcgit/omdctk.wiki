@@ -2,7 +2,7 @@
 
 In this tutorial, we will work with the **ENA project PRJEB10949** and the **GSA project PRJCA001214** to perform a complete curation example using all available programs. This datasets are also used by the [Test omdctk](https://github.com/tbcgit/omdctk/wiki/Test-omdctk-Program) program to test that the installation was successful. 
 
-## 0) Initial setup
+## Initial setup
 
 To do this tutorial in a neat and tidy way, we will previously generate a set of directories to execute the different programs.
 
