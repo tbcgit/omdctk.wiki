@@ -1432,7 +1432,7 @@ As we can see, the program has sequentially applied different filters to the Met
 
 #### 2.2.1) Download Fastqs
 
-Now, we download the associated available fastq files from GSA using the [Download Fastqs](https://github.com/tbcgit/omdctk/wiki/Download-Fastqs-Program) program in LINKS mode. We will have to previously generate a TXT file with the URLs from the "DownLoad Read file1" column from the `filtered_merged_CRA001372_main_metadata_example.tsv` file. This is already done in the [`filtered_CRA001372_URLS_example.txt`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/filtered_CRA001372_URLS_example.txt) test file. We will also generate a directory called downloads that will be used as Output Directory.
+Now, we download the associated available fastq files from GSA using the [Download Fastqs](https://github.com/tbcgit/omdctk/wiki/Download-Fastqs-Program) program in LINKS mode. We will have to previously generate a TXT file with the URLs from the "DownLoad Read file1" column from the `filtered_merged_CRA001372_main_metadata_example.tsv` file. This has already be done in the [`filtered_CRA001372_URLS_example.txt`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/filtered_CRA001372_URLS_example.txt) test file. We will also generate a directory called downloads that will be used as Output Directory.
 
 **Commands**:
 ```
