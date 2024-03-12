@@ -17,8 +17,8 @@ cd Example
 ## Create PRJEB10949 directory
 mkdir PRJEB10949
 
-## Create PRJCA001214 directory
-mkdir PRJCA001214
+## Create CRA001372 directory
+mkdir CRA001372
 ```
 
 ## 1) ENA Dataset Curation Workflow 
@@ -1266,7 +1266,98 @@ We will use the **GSA project PRJCA001214** as an example of how to use the pack
 
 ### 2.1) Collection and Initial Processing of Metadata
 
+#### 2.1.1) Initial Metadata Collection
 
+In this case, we will need to manually download the metadata from the GSA project (https://ngdc.cncb.ac.cn/bioproject/browse/PRJCA001214). Specifically, the 16S amplicon sequencing data (https://ngdc.cncb.ac.cn/gsa/browse/CRA001372). Within this subproject CRA001372, there is a Metadata `CRA001372.xlsx` file. This file contains 3 sheets (Sample, Experiment and Run). The first step will be to generate 3 tables corresponding to each sheet and make them ready to work with. Likewise, we can look for additional metadata in the original publication (https://doi.org/10.1038/s41587-019-0104-4). In this case, we will use the [`CRA001372_publication_metadata_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/CRA001372_publication_metadata_example.tsv) test file as the publication metadata.
 
+#### 2.1.2) Metadata Merging
 
+First, we will merge the 3 table sheets. The resulting file should be equivalent to the [`CRA001372_main_metadata_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/CRA001372_main_metadata_example.tsv) test file.
+
+**Commands**:
+```
+#Get out of the PRJEB10949 Directory
+cd ..
+
+#Enter the CRA001372 Directory
+cd CRA001372
+
+##Merge Run and Experiment sheets (as main and extra metadata table, respectively)
+merge_metadata -m CRA001372_run_clean.tsv -mc 'Experiment accession' -e CRA001372_experiment_clean.tsv -ec Accession -ms _run -es _experiment
+
+##Merge Previous Merged Table and Sample sheet (as main and extra metadata table, respectively)
+merge_metadata -m merged_CRA001372_run_clean.tsv -mc 'BioSample accession' -e CRA001372_sample_clean.tsv -ec Accession -es _sample
+```
+
+Finally, we will merge this file with the [`CRA001372_publication_metadata_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/CRA001372_publication_metadata_example.tsv) test file:
+
+**Commands**:
+```
+##Merge Main and Publication Example Tables (as main and extra metadata table, respectively)
+merge_metadata -m CRA001372_main_metadata_example.tsv -mc Sample_name -e CRA001372_publication_metadata_example.tsv -ec sample_id -es _publication
+```
+**Output**:
+```
+################################################################
+##                                                            ##
+##    ___  __  __ ___      ___              _   _             ##
+##   / _ \|  \/  |   \    / __|  _ _ _ __ _| |_(_)___ _ _     ##
+##   |(_)|| |\/| | |) |   |(_| || | '_/ _` |  _| / _ \ ' \    ##
+##   \___/|_|  |_|___/    \___\_,_|_| \__,_|\__|_\___/_||_|   ##
+##                 _____         _ _   _ _                    ##
+##                |_   _|__  ___| | |_(_) |_                  ##
+##                  | |/ _ \/ _ \ | / / |  _|                 ##
+##                  |_|\___/\___/_|_\_\_|\__|                 ##
+##                                                            ##
+##   merge_metadata.py                                        ##
+##    * v1.1.0 - 12 Mar 2024 *                                ##
+##                                                            ##
+################################################################
+
+Program Parameters:
+┌──────────────────────┬────────────────────────────────────────────┐
+│ Argument             │ Value                                      │
+├──────────────────────┼────────────────────────────────────────────┤
+│ main_metadata_table  │ CRA001372_main_metadata_example.tsv        │
+│ extra_metadata_table │ CRA001372_publication_metadata_example.tsv │
+│ main_merge_column    │ Sample_name                                │
+│ extra_merge_column   │ sample_id                                  │
+│ pandas_merge_mode    │ left                                       │
+│ main_merge_suffix    │ _x                                         │
+│ extra_merge_suffix   │ _publication                               │
+│ output_directory     │                                            │
+│ plain_text           │ False                                      │
+└──────────────────────┴────────────────────────────────────────────┘
+
+Loading Files:
+
+Main Metadata Table file:
+CRA001372_main_metadata_example.tsv
+
+Extra Metadata Table file:
+CRA001372_publication_metadata_example.tsv
+
+Creating Merged Metadata Table:
+
+Combining tables:
+Pandas Merge Mode: left
+  o Left Table (x): Main Metadata Table
+  o Right Table (y): Extra Metadata Table
+
+Saving results in file:
+/home/sapies/Desktop/Prueba_concat/Example/CRA001372/merged_CRA001372_main_metadata_example.tsv
+
+Merge Columns Intersection Checks:
+
+Check merge columns' unique values:
+Main Metadata Merge Column selected: Sample_name
+Extra Metadata Merge Column selected: sample_id
+
+Unique values:
+  o Main Metadata Merge Column (total unique values): 828
+  o Extra Metadata Merge Column (total unique values): 828
+
+All unique values are common between the merge columns provided!
+```
+As we can see, the program has combined the [`CRA001372_main_metadata_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/CRA001372_main_metadata_example.tsv) test file (Main Metadata Table) with the [`CRA001372_publication_metadata_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/CRA001372_publication_metadata_example.tsv) test file (Publication Metadata Table). A left join has been carried out, taking the Main Metadata Table as reference against the Publication Metadata Table. Furthermore, after merging, it also performed an intersection analysis of the two provided merge columns. In this particular case, all values are common between the two merge columns provided. This is an interesting feature to detect orphan merge values between metadata tables. The resulting merged_CRA001372_main_metadata_example.tsv file is the one that will be used in the next workflow steps.
 
