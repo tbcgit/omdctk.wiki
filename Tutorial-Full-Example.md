@@ -54,7 +54,7 @@ download_metadata_ENA -p PRJEB10949
 ##                  |_|\___/\___/_|_\_\_|\__|                 ##
 ##                                                            ##
 ##   download_metadata_ENA.py                                 ##
-##    * v1 - 7 Jul 2023 *                                     ##
+##    * v1.1.0 - 12 Mar 2024 *                                ##
 ##                                                            ##
 ################################################################
 
@@ -73,19 +73,19 @@ Downloading:
 https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB10949&result=read_run&fields=study_accession,secondary_study_accession,sample_accession,secondary_sample_accession,experiment_accession,run_accession,submission_accession,tax_id,scientific_name,instrument_platform,instrument_model,library_name,nominal_length,library_layout,library_strategy,library_source,library_selection,read_count,base_count,center_name,first_public,last_updated,experiment_title,study_title,study_alias,experiment_alias,run_alias,fastq_bytes,fastq_md5,fastq_ftp,fastq_aspera,fastq_galaxy,submitted_bytes,submitted_md5,submitted_ftp,submitted_aspera,submitted_galaxy,submitted_format,sra_bytes,sra_md5,sra_ftp,sra_aspera,sra_galaxy,sample_alias,broker_name,sample_title,nominal_sdev,first_created&format=tsv&download=true&limit=0
 
 Saved file:
-/home/sapies/Desktop/Example/PRJEB10949_ENA_browser.tsv
+/home/sapies/Desktop/Prueba_concat/Example/PRJEB10949/PRJEB10949_ENA_browser.tsv
 
 Loading file:
-/home/sapies/Desktop/Example/PRJEB10949_ENA_browser.tsv
+/home/sapies/Desktop/Prueba_concat/Example/PRJEB10949/PRJEB10949_ENA_browser.tsv
 
 ENA Samples Metadata (mg-toolkit):
 
 Downloading with:
 mg-toolkit
-0.10.1
+0.10.4
 
 Saving in file:
-/home/sapies/Desktop/Example/PRJEB10949_mg-toolkit.tsv
+/home/sapies/Desktop/Prueba_concat/Example/PRJEB10949/PRJEB10949_mg-toolkit.tsv
 
 Creating ENA Metadata Table:
 
@@ -93,7 +93,7 @@ Combining results:
 Left Join by Run Accessions using ENA Technical Metadata Table as Reference
 
 Saving results in file:
-/home/sapies/Desktop/Example/PRJEB10949_ENA_metadata.tsv
+/home/sapies/Desktop/Prueba_concat/Example/PRJEB10949/PRJEB10949_ENA_metadata.tsv
 ```
 
 As we can see, the program has collected the information available in the ENA Browser and the data related to the project’s samples using the mg-tooolkit package (https://pypi.org/project/mg-toolkit/). A left join has also been carried out, taking the `PRJEB10949_ENA_browser.tsv` file as reference against the `PRJEB10949_mg-toolkit.tsv` file. The resulting `PRJEB10949_ENA_metadata.tsv` file is the one that will be used in the next workflow step. 
