@@ -1491,7 +1491,7 @@ parfive
 Resulting files saved in:
 downloads
 ```
-As we can see, the program has downloaded the available fastq files of interest from GSA using the parfive package (https://pypi.org/project/parfive/). A total of 24 fastq files (21 SINGLE fastq files) have been downloaded using the [`filtered_CRA001372_URLS_example.txt`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/filtered_CRA001372_URLS_example.txt) test file as reference. The resulting fastq files have been saved in the downloads Output Directory.
+As we can see, the program has downloaded the available fastq files of interest from GSA using the parfive package (https://pypi.org/project/parfive/). A total of 24 fastq files (24 SINGLE fastq files) have been downloaded using as reference the provided [`filtered_CRA001372_URLS_example.txt`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/filtered_CRA001372_URLS_example.txt) test file . The resulting fastq files have been saved in the downloads Output Directory.
 
 #### 2.2.2) Checking of Downloaded Fastq Files
 
