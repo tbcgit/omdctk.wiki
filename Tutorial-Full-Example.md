@@ -98,13 +98,13 @@ Saving results in file:
 
 As we can see, the program has collected the information available in the ENA Browser and the data related to the project’s samples using the mg-tooolkit package (https://pypi.org/project/mg-toolkit/). A left join has also been carried out, taking the `PRJEB10949_ENA_browser.tsv` file as reference against the `PRJEB10949_mg-toolkit.tsv` file. The resulting `PRJEB10949_ENA_metadata.tsv` file is the one that will be used in the next workflow step. 
 
-### 1.2) Metadata Merging
+#### 1.1.2) Metadata Merging
 
 In this case, we have no additional metadata in the publication (https://doi.org/10.1371/journal.pone.0142334). However, after examining the ENA metadata, we were able to generate some extra columns of interest (sample_column, replicate, run_label, miseq_kit) which have been included in the [`PRJEB10949_publication_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/PRJEB10949_publication_example.tsv) test file. Therefore, we are going to take advantage of this file to illustrate how to merge metadata tables using the [Merge Metadata](https://github.com/tbcgit/omdctk/wiki/Merge-Metadata-Program) program. 
 
 **Command**:
 ```
-merge_metadata -e PRJEB10949_ENA_metadata.tsv -ec run_accession -p PRJEB10949_publication_example.tsv -pc run_accessions
+merge_metadata -m PRJEB10949_ENA_metadata.tsv -mc run_accession -e PRJEB10949_publication_example.tsv -ec run_accessions
 ```
 **Output**:
 ```
@@ -120,60 +120,65 @@ merge_metadata -e PRJEB10949_ENA_metadata.tsv -ec run_accession -p PRJEB10949_pu
 ##                  |_|\___/\___/_|_\_\_|\__|                 ##
 ##                                                            ##
 ##   merge_metadata.py                                        ##
-##    * v1 - 7 Jul 2023 *                                     ##
+##    * v1.1.0 - 12 Mar 2024 *                                ##
 ##                                                            ##
 ################################################################
 
 Program Parameters:
-┌────────────────────────────┬────────────────────────────────────┐
-│ Argument                   │ Value                              │
-├────────────────────────────┼────────────────────────────────────┤
-│ ena_metadata_table         │ PRJEB10949_ENA_metadata.tsv        │
-│ publication_metadata_table │ PRJEB10949_publication_example.tsv │
-│ ena_merge_column           │ run_accession                      │
-│ publication_merge_column   │ run_accessions                     │
-│ output_directory           │                                    │
-│ plain_text                 │ False                              │
-└────────────────────────────┴────────────────────────────────────┘
+┌──────────────────────┬────────────────────────────────────┐
+│ Argument             │ Value                              │
+├──────────────────────┼────────────────────────────────────┤
+│ main_metadata_table  │ PRJEB10949_ENA_metadata.tsv        │
+│ extra_metadata_table │ PRJEB10949_publication_example.tsv │
+│ main_merge_column    │ run_accession                      │
+│ extra_merge_column   │ run_accessions                     │
+│ pandas_merge_mode    │ left                               │
+│ main_merge_suffix    │ _x                                 │
+│ extra_merge_suffix   │ _y                                 │
+│ output_directory     │                                    │
+│ plain_text           │ False                              │
+└──────────────────────┴────────────────────────────────────┘
 
 Loading Files:
 
-ENA Metadata Table file:
+Main Metadata Table file:
 PRJEB10949_ENA_metadata.tsv
 
-Publication Metadata Table file:
+Extra Metadata Table file:
 PRJEB10949_publication_example.tsv
 
 Creating Merged Metadata Table:
 
 Combining tables:
-Left Join using ENA Metadata Table as Reference
+Pandas Merge Mode: left
+  o Left Table (x): Main Metadata Table
+  o Right Table (y): Extra Metadata Table
 
 Saving results in file:
-/home/sapies/Desktop/Example/PRJEB10949_merged_metadata.tsv
+/home/sapies/Desktop/Prueba_concat/Example/PRJEB10949/merged_PRJEB10949_ENA_metadata.tsv
 
 Merge Columns Intersection Checks:
 
 Check merge columns' unique values:
-ENA Merge Column selected: run_accession
-Publication Merge Column selected: run_accessions
+Main Metadata Merge Column selected: run_accession
+Extra Metadata Merge Column selected: run_accessions
 
 Unique values:
-  o ENA Merge Column (total unique values): 181
-  o Publication Merge Column (total unique values): 181
+  o Main Metadata Merge Column (total unique values): 181
+  o Extra Metadata Merge Column (total unique values): 181
 
 All unique values are common between the merge columns provided!
 ```
 
-As we can see, the program has combined the `PRJEB10949_ENA_metadata.tsv` file (ENA Metadata Table) with the `PRJEB10949_publication_example.tsv` test file (Publication Metadata Table). A left join has been carried out, taking the `PRJEB10949_ENA_metadata.tsv` file as reference against the `PRJEB10949_publication_example.tsv` test file. Furthermore,  after merging, it also performed an intersection analysis of the two provided merge columns. In this particular case, all values are common between the two merge columns provided. This is an interesting feature to detect orphan merge values between metadata tables. The resulting `PRJEB10949_merged_metadata.tsv` file is the one that will be used in the next workflow steps. 
+As we can see, the program has combined the `PRJEB10949_ENA_metadata.tsv` file (ENA Metadata Table) with the `PRJEB10949_publication_example.tsv` test file (Publication Metadata Table). A left join has been carried out, taking the `PRJEB10949_ENA_metadata.tsv` file as reference against the `PRJEB10949_publication_example.tsv` test file. Furthermore,  after merging, it also performed an intersection analysis of the two provided merge columns. In this particular case, all values are common between the two merge columns provided. This is an interesting feature to detect orphan merge values between metadata tables. The resulting `merged_PRJEB10949_ENA_metadata.tsv` file is the one that will be used in the next workflow steps. 
 
-### 1.3) Initial Metadata Check 
+#### 1.1.3) Initial Metadata Check 
 
-Now, we are going to check the metadata of the `PRJEB10949_merged_metadata.tsv` file using the [Check Metadata ENA](https://github.com/tbcgit/omdctk/wiki/Check-Metadata-ENA-Program) program.
+Now, we are going to check the metadata of the `merged_PRJEB10949_ENA_metadata.tsv` file using the [Check Metadata ENA](https://github.com/tbcgit/omdctk/wiki/Check-Metadata-ENA-Program) program. This program is exclusive to the ENA Dataset Workflow.
 
 **Command**:
 ```
-check_metadata_ENA -t PRJEB10949_merged_metadata.tsv
+check_metadata_ENA -t merged_PRJEB10949_ENA_metadata.tsv
 ```
 **Output**:
 ```
@@ -189,26 +194,26 @@ check_metadata_ENA -t PRJEB10949_merged_metadata.tsv
 ##                  |_|\___/\___/_|_\_\_|\__|                 ##
 ##                                                            ##
 ##   check_metadata_ENA.py                                    ##
-##    * v1 - 7 Jul 2023 *                                     ##
+##    * v1.1.0 - 12 Mar 2024 *                                ##
 ##                                                            ##
 ################################################################
 
 Program Parameters:
-┌─────────────────────┬────────────────────────────────┐
-│ Argument            │ Value                          │
-├─────────────────────┼────────────────────────────────┤
-│ metadata_table      │ PRJEB10949_merged_metadata.tsv │
-│ ena_download_column │ fastq_ftp                      │
-│ fastq_pattern       │ .fastq.gz                      │
-│ sample_column       │ sample_alias                   │
-│ extra_columns_stats │                                │
-│ plain_text          │ False                          │
-└─────────────────────┴────────────────────────────────┘
+┌─────────────────────┬────────────────────────────────────┐
+│ Argument            │ Value                              │
+├─────────────────────┼────────────────────────────────────┤
+│ metadata_table      │ merged_PRJEB10949_ENA_metadata.tsv │
+│ ena_download_column │ fastq_ftp                          │
+│ fastq_pattern       │ .fastq.gz                          │
+│ sample_column       │ sample_alias                       │
+│ extra_columns_stats │                                    │
+│ plain_text          │ False                              │
+└─────────────────────┴────────────────────────────────────┘
 
 Loading File:
 
 Metadata Table file:
-PRJEB10949_merged_metadata.tsv
+merged_PRJEB10949_ENA_metadata.tsv
 
 Runs' Stats:
 
@@ -381,15 +386,15 @@ Let's explore the metadata checking results:
 
 * **Runs' Checks**. The following relevant checks for run accessions have been performed: 1) After checking library_layouts and the fastq_ftp download column, we see that all PAIRED run accessions have only 2 associated fastq files; 2) The original submitted fastqs columns are available; 3) the submitted_ftp download column was used to check for duplicated fast file names, but none were detected.
 
-* **Sample Stats**. After checking the relevant statistics that have been calculated for the sample_accession and sample_alias sample columns, we see that in this particular case these two sample columns are equivalent in terms of statistics: 1) There are a total of 181 sample accessions and sample aliases; 2) There are 112 Mus musculus(10090) samples and 69 synthetic metagenome(1235509) samples; 3) All samples used Illumina MiSeq sequencing; 4) All samples have a PAIRED fastq files layout; 5) All samples have AMPLICON+METAGENOMIC data; 6) All samples have a only one run accession associated. 
+* **Sample Stats**. After checking the relevant statistics that have been calculated for the "sample_accession" and "sample_alias" sample columns, we see that in this particular case these two sample columns are equivalent in terms of statistics: 1) There are a total of 181 sample accessions and sample aliases; 2) There are 112 Mus musculus(10090) samples and 69 synthetic metagenome(1235509) samples; 3) All samples used Illumina MiSeq sequencing; 4) All samples have a PAIRED fastq files layout; 5) All samples have AMPLICON+METAGENOMIC data; 6) All samples have a only one run accession associated. 
 
-* **Sample Checks**. The following relevant checks for samples have been performed: 1) Number of samples equals the number of run accessions; 2) Number of samples equal each other between sample_accession and sample_alias sample columns. Furthermore, all samples in sample_accession have only one match with samples in sample_alias and vice versa; 3) All samples have only one match per "library_strategy+library_source" combination, which means that each sample has only one type of data associated (AMPLICON+METAGENOMICS); 4) All samples have only one scientific_name(tax_id) combination per sample; 5) All samples have only one instrument_model(instrument_platform) combination; 6) All samples have only one type of library_layout (PAIRED).
+* **Sample Checks**. The following relevant checks for samples have been performed: 1) Number of samples equals the number of run accessions; 2) Number of samples equal each other between "sample_accession" and "sample_alias" sample columns. Furthermore, all samples in "sample_accession" have only one match with samples in "sample_alias" and vice versa; 3) All samples have only one match per "library_strategy+library_source" combination, which means that each sample has only one type of data associated (AMPLICON+METAGENOMICS); 4) All samples have only one scientific_name(tax_id) combination per sample; 5) All samples have only one instrument_model(instrument_platform) combination; 6) All samples have only one type of library_layout (PAIRED).
 
 In this particular case, there were no warning elements to further curate after the checking process. However, we have gained some useful knowledge about this dataset, and we can proceed with the next workflow steps.       
 
-### 1.4) Metadata Filtering
+#### 1.1.4) Metadata Filtering
 
-Next, we are going to apply some filters to the `PRJEB10949_merged_metadata.tsv` file using the [Filter Metadata](https://github.com/tbcgit/omdctk/wiki/Filter-Metadata-Program) program. For this purpose, we will use the [`PRJEB10949_filterfile_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/PRJEB10949_filterfile_example.tsv) test file, which contains the following information:
+Next, we are going to apply some filters to the `merged_PRJEB10949_ENA_metadata.tsv` file using the [Filter Metadata](https://github.com/tbcgit/omdctk/wiki/Filter-Metadata-Program) program. For this purpose, we will use the [`PRJEB10949_filterfile_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/PRJEB10949_filterfile_example.tsv) test file, which contains the following information:
 
 | variable | filter_type | action | NA_treatment | values |
 | --- | --- | --- | --- | --- |
@@ -403,7 +408,7 @@ For further details about the structure of this file and the expected values for
 
 **Command**:
 ```
-filter_metadata -t PRJEB10949_merged_metadata.tsv -f PRJEB10949_filterfile_example.tsv
+filter_metadata -t merged_PRJEB10949_ENA_metadata.tsv -f PRJEB10949_filterfile_example.tsv
 ```
 **Output**:
 ```
@@ -419,29 +424,31 @@ filter_metadata -t PRJEB10949_merged_metadata.tsv -f PRJEB10949_filterfile_examp
 ##                  |_|\___/\___/_|_\_\_|\__|                 ##
 ##                                                            ##
 ##   filter_metadata.py                                       ##
-##    * v1 - 7 Jul 2023 *                                     ##
+##    * v1.1.0 - 12 Mar 2024 *                                ##
 ##                                                            ##
 ################################################################
 
 Program Parameters:
-┌──────────────────┬───────────────────────────────────┐
-│ Argument         │ Value                             │
-├──────────────────┼───────────────────────────────────┤
-│ metadata_table   │ PRJEB10949_merged_metadata.tsv    │
-│ filter_table     │ PRJEB10949_filterfile_example.tsv │
-│ output_directory │                                   │
-│ plain_text       │ False                             │
-└──────────────────┴───────────────────────────────────┘
+┌──────────────────┬────────────────────────────────────┐
+│ Argument         │ Value                              │
+├──────────────────┼────────────────────────────────────┤
+│ metadata_table   │ merged_PRJEB10949_ENA_metadata.tsv │
+│ filter_table     │ PRJEB10949_filterfile_example.tsv  │
+│ output_directory │                                    │
+│ plain_text       │ False                              │
+└──────────────────┴────────────────────────────────────┘
 
 Loading Files:
 
 Metadata Table file:
-PRJEB10949_merged_metadata.tsv
+merged_PRJEB10949_ENA_metadata.tsv
 
 Filter Table file:
 PRJEB10949_filterfile_example.tsv
 
 Filtering Metadata Table:
+
+Number of rows in Provided Metadata Table: 181
 
 Filter Variable:  read_count
 Values:  [10000]
@@ -473,19 +480,21 @@ Filter Type:  categorical
 Filter Action:  drop
 NA Treatment:  keep
 
+Number of rows in Filtered Metadata Table: 21
+
 Saving results in file:
-/home/sapies/Desktop/Example/filtered_PRJEB10949_merged_metadata.tsv
+/home/sapies/Desktop/Prueba_concat/Example/PRJEB10949/filtered_merged_PRJEB10949_ENA_metadata.tsv
 ```
 
-As we can see, the program has sequentially applied different filters to the Metadata Table. The resulting `filtered_PRJEB10949_merged_metadata.tsv` file is the one that will be used in the next workflow steps. 
+As we can see, the program has sequentially applied different filters to the Metadata Table. The resulting `filtered_merged_PRJEB10949_ENA_metadata.tsv` file is the one that will be used in the next workflow steps. 
 
-### 1.5) Metadata Check After Filtering
+#### 1.1.5) Metadata Check After Filtering
 
-Now, let's check the metadata again after filtering. In this case, we will also include the extra stats parameter (-e parameter) indicating the filtering variables to get some extra appearance stats.
+Now, let's check the metadata again after filtering. In this case, we will also include the extra stats parameter (-e parameter) indicating some variables to get some extra stats.
 
 **Command**:
 ```
-check_metadata_ENA -t filtered_PRJEB10949_merged_metadata.tsv -e read_count scientific_name miseq_kit replicate tissue
+check_metadata_ENA -t filtered_merged_PRJEB10949_ENA_metadata.tsv -e read_count scientific_name miseq_kit replicate tissue
 ```
 **Output**:
 ```
@@ -501,7 +510,7 @@ check_metadata_ENA -t filtered_PRJEB10949_merged_metadata.tsv -e read_count scie
 ##                  |_|\___/\___/_|_\_\_|\__|                 ##
 ##                                                            ##
 ##   check_metadata_ENA.py                                    ##
-##    * v1 - 7 Jul 2023 *                                     ##
+##    * v1.1.0 - 12 Mar 2024 *                                ##
 ##                                                            ##
 ################################################################
 
@@ -509,7 +518,7 @@ Program Parameters:
 ┌─────────────────────┬───────────────────────────────────────────────────────────────────────┐
 │ Argument            │ Value                                                                 │
 ├─────────────────────┼───────────────────────────────────────────────────────────────────────┤
-│ metadata_table      │ filtered_PRJEB10949_merged_metadata.tsv                               │
+│ metadata_table      │ filtered_merged_PRJEB10949_ENA_metadata.tsv                           │
 │ ena_download_column │ fastq_ftp                                                             │
 │ fastq_pattern       │ .fastq.gz                                                             │
 │ sample_column       │ sample_alias                                                          │
@@ -520,7 +529,7 @@ Program Parameters:
 Loading File:
 
 Metadata Table file:
-filtered_PRJEB10949_merged_metadata.tsv
+filtered_merged_PRJEB10949_ENA_metadata.tsv
 
 Runs' Stats:
 
@@ -761,9 +770,9 @@ Adipose tissue       3
 
 After applying the previous filters, we see that: 1) There are a total of 21 surviving runs/samples; 2) There are 21 Mus musculus(10090) runs/samples. 
 
-We also used the extra stats parameter to get appearances statistics for the filtering variables:
+We also used the extra stats parameter to get appearances statistics for the selected variables:
 
-* **Variable read_count**. In this particular case, the program skips generating to generate appearances statistics since the ENA read_count column is treated as a numerical variable by the program. If we open the `filtered_PRJEB10949_merged_metadata.tsv` file we can see that all surviving run accessions have more than 10,000 counts. 
+* **Variable read_count**. In this particular case, the program skips generating to generate appearances statistics since the ENA read_count column is treated as a numerical variable by the program. If we open the `filtered_merged_PRJEB10949_ENA_metadata.tsv` file we can see that all surviving run accessions have more than 10,000 counts. 
 
 * **Variable scientific_name**. There are no surviving 'synthetic metagenome' in the scientific_name column.
 
@@ -773,11 +782,11 @@ We also used the extra stats parameter to get appearances statistics for the fil
 
 * **Variable tissue**. There are no run accessions related to 'Brain', 'Heart' or 'Muscle' in the tissue column. 
 
-Thus, all filters have been applied successfully, and we can continue to the next workflow steps. 
+Thus, all filters have been applied successfully, and we can continue to the next workflow steps. At this point, we could also use the [Check Metadata Values](https://github.com/tbcgit/omdctk/wiki/Check-Metadata-Values-Program) program to check that our metadata table is within our allowed parameters, as we will see at the end of the tutorial.
 
-## 2) Collection and Checking of Fastq Files
+### 1.2) Collection and Checking of Fastq Files
 
-### 2.1) Download Fastqs from ENA
+#### 1.2.1) Download Fastqs from ENA
 
 Now, we download the associated available fastq files from ENA using the [Download Fastqs ENA](https://github.com/tbcgit/omdctk/wiki/Download-Fastqs-ENA-Program) program. We will previously generate a directory called downloads that will be used as Output Directory.
 
