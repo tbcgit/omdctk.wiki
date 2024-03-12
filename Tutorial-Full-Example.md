@@ -1032,7 +1032,7 @@ Now, we will use the [Treat Metadata](https://github.com/tbcgit/omdctk/wiki/Trea
 
 **Command**:
 ```
-treat_metadata -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -m filtered_PRJEB10949_merged_metadata.tsv --extra_no_warning_columns Run Sample run_accessions run_label
+treat_metadata -t treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv -m filtered_merged_PRJEB10949_ENA_metadata.tsv --extra_no_warning_columns Run Sample run_accessions run_label
 ```
 **Output**:
 ```
@@ -1047,8 +1047,8 @@ treat_metadata -t treatment_template_filtered_PRJEB10949_merged_metadata_example
 ##                  | |/ _ \/ _ \ | / / |  _|                 ##
 ##                  |_|\___/\___/_|_\_\_|\__|                 ##
 ##                                                            ##
-##   treat_metadata_ENA.py                                    ##
-##    * v1 - 7 Jul 2023 *                                     ##
+##   treat_metadata.py                                        ##
+##    * v1.1.0 - 12 Mar 2024 *                                ##
 ##                                                            ##
 ################################################################
 
@@ -1056,9 +1056,12 @@ Program Parameters:
 ┌────────────────────────────┬────────────────────────────────────────────────────────────────────┐
 │ Argument                   │ Value                                                              │
 ├────────────────────────────┼────────────────────────────────────────────────────────────────────┤
-│ metadata_table             │ filtered_PRJEB10949_merged_metadata.tsv                            │
+│ metadata_table             │ filtered_merged_PRJEB10949_ENA_metadata.tsv                        │
 │ treatment_template         │ treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv │
+│ mode                       │ ENA                                                                │
 │ ena_download_column        │ fastq_ftp                                                          │
+│ generic_common_column_mt   │                                                                    │
+│ generic_common_column_tt   │                                                                    │
 │ extra_no_warning_columns   │ ['Run', 'Sample', 'run_accessions', 'run_label']                   │
 │ sample_name_sep            │ _                                                                  │
 │ sample_name_sep_appearance │ 1                                                                  │
@@ -1075,12 +1078,12 @@ Treatment Template file:
 treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv
 
 Metadata Table file:
-filtered_PRJEB10949_merged_metadata.tsv
+filtered_merged_PRJEB10949_ENA_metadata.tsv
 
 Pre-treatment Information:
 
   o Number of Samples in Treatment Template: 12
-  o Number of Lines in the Original Metadata Table: 21
+  o Number of Rows in the Original Metadata Table: 21
 
 Treat Metadata:
 
@@ -1088,15 +1091,15 @@ Treating metadata ...
 
 Post-treatment Information:
 
-  o Number of Lines in the Treated Metadata Table: 12
+  o Number of Rows in the Treated Metadata Table: 12
 
 Saving results in file:
-/home/sapies/Desktop/Example/treated_filtered_PRJEB10949_merged_metadata.tsv
+/home/sapies/Desktop/Prueba_concat/Example/PRJEB10949/treated_filtered_merged_PRJEB10949_ENA_metadata.tsv
 ```
 
-Initially, the `filtered_PRJEB10949_merged_metadata.tsv` file presented 21 run accessions. After treatment, the resulting `treated_filtered_PRJEB10949_merged_metadata.tsv` file presents information about 12 samples. When combining information for a final sample name, if multiple different values are found, these will be separated by a semicolon (;), and the program will generate a warning report that should be used to check for possible metadata inconsistencies. In this particular case, no warnings were raised. The resulting `treated_filtered_PRJEB10949_merged_metadata.tsv` contains the final Metadata Table for this tutorial. For further details about the structure of this file, see the [Treat Metadata ENA](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-ENA-Program) program documentation.     
+Initially, the `filtered_merged_PRJEB10949_ENA_metadata.tsv` file presented 21 run accessions. After treatment, the resulting `treated_filtered_merged_PRJEB10949_ENA_metadata.tsv` file presents information about 12 samples. When combining information for a final sample name, if multiple different values are found, these will be separated by a semicolon (;), and the program will generate a warning report that should be used to check for possible metadata inconsistencies. In this particular case, no warnings were raised. For further details about the structure of this file, see the [Treat Metadata](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-ENA-Program) program documentation.     
 
-### 3.3) Treat Fastqs
+#### 1.3.3) Treat Fastqs
 
 Finally, we will use the [Treat Fastqs](https://github.com/tbcgit/omdctk/wiki/Treat-Fastqs-Program) program to perform the different treatment operations on the downloaded fastq files based on the treatment information in the final [`treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv) test file. We will previously generate a directory called treated_files that will be used as Output Directory.
 
@@ -1122,7 +1125,7 @@ treat_fastqs -t treatment_template_filtered_PRJEB10949_merged_metadata_example.t
 ##                  |_|\___/\___/_|_\_\_|\__|                 ##
 ##                                                            ##
 ##   treat_fastqs.py                                          ##
-##    * v1 - 7 Jul 2023 *                                     ##
+##    * v1.1.0 - 12 Mar 2024 *                                ##
 ##                                                            ##
 ################################################################
 
@@ -1255,4 +1258,5 @@ Resulting files saved in:
 treated_files
 ```
 
-As we can see, the program has treated the corresponding fast files. A total of 42 fastq files (21 PAIRED fastq files) have been treated, generating a final set of 24 fastq files (12 PAIRED fastq files). The resulting fastq files saved in the treated_files Output Directory correspond to the final fastq files for this tutorial.
+As we can see, the program has treated the corresponding fast files. A total of 42 fastq files (21 PAIRED fastq files) have been treated, generating a final set of 24 fastq files (12 PAIRED fastq files). The resulting fastq files saved in the treated_files Output Directory correspond to the final fastq files for this dataset.
+
