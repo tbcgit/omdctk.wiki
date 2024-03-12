@@ -953,7 +953,7 @@ In this particular case, there were no warning elements to further curate after 
 
 In this particular dataset, we had technical replicates for the different samples. We will take advantage of this condition to do a treatment of fastq files (copy, rename, and merge) and combine the associated metadata.
 
-### 1.3.1) Make Raw Treatment Template
+#### 1.3.1) Make Raw Treatment Template
 
 First, we will generate a raw treatment template using the [Make Treatment Template](https://github.com/tbcgit/omdctk/wiki/Make-Treatment-Template-Program) program in ENA mode. 
 
