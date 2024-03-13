@@ -1028,7 +1028,7 @@ After examining the candidate columns provided by the program, we selected the c
 
 #### 1.3.2) Treat Metadata
 
-Now, we will use the [Treat Metadata](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-Program) program in ENA mode to combine and treat the metadata based on the treatment information provided by the final [`treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv) test file. After examining the `filtered_merged_PRJEB10949_ENA_metadata.tsv` file the following metadata columns (Run, Sample, run_accessions, run_label) will be indicated as Extra No Warning Columns.
+Now, we will use the [Treat Metadata](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-Program) program in ENA mode to combine and treat the metadata based on the treatment information provided by the final file [`treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv). After examining the `filtered_merged_PRJEB10949_ENA_metadata.tsv` file the following metadata columns (Run, Sample, run_accessions, run_label) will be indicated as Extra No Warning Columns.
 
 **Command**:
 ```
