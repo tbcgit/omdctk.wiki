@@ -35,7 +35,7 @@ For instance, see the [`PRJEB10949_filterfile_example.tsv`](https://github.com/t
 | --- | --- | --- |
 | `PROJECT_filtered_metadata.tsv` | `File` | Filtered Metadata Table  |
 
-The resulting `PROJECT_filtered_metadata.tsv` file is the one that will be used in the next workflow step, namely the [Check Metadata ENA](https://github.com/tbcgit/omdctk/wiki/Check-Metadata-ENA-Program) program. Nevertheless, depending on your particular case it could also be used in other workflow steps, including the [Download Fastqs ENA](https://github.com/tbcgit/omdctk/wiki/Download-Fastqs-ENA-Program), [Check Fastqs ENA](https://github.com/tbcgit/omdctk/wiki/Check-Fastqs-ENA-Program) and [Make Treatment Template ENA](https://github.com/tbcgit/omdctk/wiki/Make-Treatment-Template-ENA-Program) programs. To get an idea of what the next step would be in your particular case, check the [workflow's diagram](https://github.com/tbcgit/omdctk/wiki).
+The resulting `PROJECT_filtered_metadata.tsv` file is the one that will be used in the next workflow step, namely the [Check Metadata ENA](https://github.com/tbcgit/omdctk/wiki/Check-Metadata-ENA-Program) program. Nevertheless, depending on your particular case it could also be used in other workflow steps, including the [Download Fastqs](https://github.com/tbcgit/omdctk/wiki/Download-Fastqs-Program), [Check Fastqs](https://github.com/tbcgit/omdctk/wiki/Check-Fastqs-Program) and [Make Treatment Template](https://github.com/tbcgit/omdctk/wiki/Make-Treatment-Template-Program) programs. To get an idea of what the next step would be in your particular case, check the [workflow's diagram](https://github.com/tbcgit/omdctk/wiki).
 
 ## Arguments
 
