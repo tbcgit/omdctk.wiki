@@ -2046,6 +2046,8 @@ The generated `tutorial_concatenated_final_metadata.tsv` corresponds to the fina
 
 ### 3.2) Check Curated Metadata Values
 
+Finally, we will check that the values of the concatenated curated metadata are within our permitted values based on the information of the Variables Dictionary. In this case, we do this step for the final concatenated metadata table, but it could also have been done for the curated tables of each dataset independently.
+
 **Commands**:
 ```
 ##Check Curated Metadata Values
@@ -2383,5 +2385,4 @@ Okey! Indicated as check no! Skipping check uniqueness between variables for geo
 - Values Allowed: any
 Okey! Allowed values treatment "any" and NAs are allowed! Skipping check!
 ```
-
- 
+As we can see, the programme has carried out the relevant checks for each of the corresponding variables. In this particular case, no warnings were raised indicating that all metadata values are within our permitted values based on the information of the Variables Dictionary. For further details about the available checks see the [Check Metadata Values](https://github.com/tbcgit/omdctk/wiki/Check-Metadata-Values-Program) program documentation. 
