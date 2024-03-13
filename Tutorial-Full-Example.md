@@ -1736,4 +1736,251 @@ Saving results in file:
 /home/sapies/Desktop/Prueba_concat/Example/CRA001372/treated_filtered_merged_CRA001372_main_metadata_example.tsv
 ```
 
-Initially, the `filtered_merged_CRA001372_main_metadata_example.tsv` file presented 24 elements. After treatment, the resulting `treated_filtered_merged_CRA001372_main_metadata_example.tsv` file still presents information about 24 samples. When combining information for a final sample name, if multiple different values are found, these will be separated by a semicolon (;), and the program will generate a warning report that should be used to check for possible metadata inconsistencies. In this particular case, no warnings were raised. For further details about the structure of this file, see the [Treat Metadata](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-Program) program documentation.  
+Initially, the `filtered_merged_CRA001372_main_metadata_example.tsv` file presented 24 elements. After treatment, the resulting `treated_filtered_merged_CRA001372_main_metadata_example.tsv` file still presents information about 24 samples. When combining information for a final sample name, if multiple different values are found, these will be separated by a semicolon (;), and the program will generate a warning report that should be used to check for possible metadata inconsistencies. In this particular case, no warnings were raised. For further details about the structure of this file, see the [Treat Metadata](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-Program) program documentation.
+
+#### 2.3.3) Treat Fastqs
+
+Finally, we will use the [Treat Fastqs](https://github.com/tbcgit/omdctk/wiki/Treat-Fastqs-Program) program to perform the different treatment operations on the downloaded fastq files based on the treatment information in the final [`treatment_template_filtered_CRA001372_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/treatment_template_filtered_CRA001372_example.tsv) test file. We will previously generate a directory called treated_files that will be used as Output Directory.
+
+**Commands**:
+```
+##Create treated_files directory
+mkdir treated_files
+
+##Treat fastq files
+treat_fastqs -t treatment_template_filtered_CRA001372_example.tsv -i downloads -o treated_files -p '.fq.gz' -r1 '_1.fq.gz' -r2 '_2.fq.gz'
+```
+**Output**:
+```
+################################################################
+##                                                            ##
+##    ___  __  __ ___      ___              _   _             ##
+##   / _ \|  \/  |   \    / __|  _ _ _ __ _| |_(_)___ _ _     ##
+##   |(_)|| |\/| | |) |   |(_| || | '_/ _` |  _| / _ \ ' \    ##
+##   \___/|_|  |_|___/    \___\_,_|_| \__,_|\__|_\___/_||_|   ##
+##                 _____         _ _   _ _                    ##
+##                |_   _|__  ___| | |_(_) |_                  ##
+##                  | |/ _ \/ _ \ | / / |  _|                 ##
+##                  |_|\___/\___/_|_\_\_|\__|                 ##
+##                                                            ##
+##   treat_fastqs.py                                          ##
+##    * v1.1.0 - 12 Mar 2024 *                                ##
+##                                                            ##
+################################################################
+
+Program Parameters:
+┌────────────────────┬───────────────────────────────────────────────────┐
+│ Argument           │ Value                                             │
+├────────────────────┼───────────────────────────────────────────────────┤
+│ treatment_template │ treatment_template_filtered_CRA001372_example.tsv │
+│ input_directory    │ downloads                                         │
+│ output_directory   │ treated_files                                     │
+│ fastq_pattern      │ .fq.gz                                            │
+│ r1_pattern         │ _1.fq.gz                                          │
+│ r2_pattern         │ _2.fq.gz                                          │
+│ plain_text         │ False                                             │
+└────────────────────┴───────────────────────────────────────────────────┘
+
+Loading Files:
+
+Treatment Template file:
+treatment_template_filtered_CRA001372_example.tsv
+
+Pre-treatment Information:
+
+  o Number of Samples in Treatment Template: 24
+  o Number of Fastq files in Treatment Template: 24
+
+Treat Fastqs:
+
+Sample:  Soil1Ha
+Treatment: copy
+Number of Fastq files: 1
+Configuration: Number of pair1(s) = 0; Number of pair2(s) = 0; Number of single(s) = 1
+Copying file(s):
+['CRR044580.fq.gz']  >  CRR044580.fq.gz
+
+Sample:  Soil1Hb
+Treatment: copy
+Number of Fastq files: 1
+Configuration: Number of pair1(s) = 0; Number of pair2(s) = 0; Number of single(s) = 1
+Copying file(s):
+['CRR044581.fq.gz']  >  CRR044581.fq.gz
+
+Sample:  Soil1Hc
+Treatment: copy
+Number of Fastq files: 1
+Configuration: Number of pair1(s) = 0; Number of pair2(s) = 0; Number of single(s) = 1
+Copying file(s):
+['CRR044582.fq.gz']  >  CRR044582.fq.gz
+
+Sample:  Soil1Hd
+Treatment: copy
+Number of Fastq files: 1
+Configuration: Number of pair1(s) = 0; Number of pair2(s) = 0; Number of single(s) = 1
+Copying file(s):
+['CRR044583.fq.gz']  >  CRR044583.fq.gz
+
+Sample:  Soil1He
+Treatment: copy
+Number of Fastq files: 1
+Configuration: Number of pair1(s) = 0; Number of pair2(s) = 0; Number of single(s) = 1
+Copying file(s):
+['CRR044584.fq.gz']  >  CRR044584.fq.gz
+
+Sample:  Soil1Hf
+Treatment: copy
+Number of Fastq files: 1
+Configuration: Number of pair1(s) = 0; Number of pair2(s) = 0; Number of single(s) = 1
+Copying file(s):
+['CRR044585.fq.gz']  >  CRR044585.fq.gz
+
+Sample:  Soil1La
+Treatment: copy
+Number of Fastq files: 1
+Configuration: Number of pair1(s) = 0; Number of pair2(s) = 0; Number of single(s) = 1
+Copying file(s):
+['CRR044586.fq.gz']  >  CRR044586.fq.gz
+
+Sample:  Soil1Lb
+Treatment: copy
+Number of Fastq files: 1
+Configuration: Number of pair1(s) = 0; Number of pair2(s) = 0; Number of single(s) = 1
+Copying file(s):
+['CRR044587.fq.gz']  >  CRR044587.fq.gz
+
+Sample:  Soil1Lc
+Treatment: copy
+Number of Fastq files: 1
+Configuration: Number of pair1(s) = 0; Number of pair2(s) = 0; Number of single(s) = 1
+Copying file(s):
+['CRR044588.fq.gz']  >  CRR044588.fq.gz
+
+Sample:  Soil1Ld
+Treatment: copy
+Number of Fastq files: 1
+Configuration: Number of pair1(s) = 0; Number of pair2(s) = 0; Number of single(s) = 1
+Copying file(s):
+['CRR044589.fq.gz']  >  CRR044589.fq.gz
+
+Sample:  Soil1Le
+Treatment: copy
+Number of Fastq files: 1
+Configuration: Number of pair1(s) = 0; Number of pair2(s) = 0; Number of single(s) = 1
+Copying file(s):
+['CRR044590.fq.gz']  >  CRR044590.fq.gz
+
+Sample:  Soil1Lf
+Treatment: copy
+Number of Fastq files: 1
+Configuration: Number of pair1(s) = 0; Number of pair2(s) = 0; Number of single(s) = 1
+Copying file(s):
+['CRR044591.fq.gz']  >  CRR044591.fq.gz
+
+Sample:  Soil2Ha
+Treatment: rename
+Number of Fastq files: 1
+Configuration: Number of pair1(s) = 0; Number of pair2(s) = 0; Number of single(s) = 1
+Renaming file(s):
+['CRR044592.fq.gz']  >  Soil2Ha.fq.gz
+
+Sample:  Soil2Hb
+Treatment: rename
+Number of Fastq files: 1
+Configuration: Number of pair1(s) = 0; Number of pair2(s) = 0; Number of single(s) = 1
+Renaming file(s):
+['CRR044593.fq.gz']  >  Soil2Hb.fq.gz
+
+Sample:  Soil2Hc
+Treatment: rename
+Number of Fastq files: 1
+Configuration: Number of pair1(s) = 0; Number of pair2(s) = 0; Number of single(s) = 1
+Renaming file(s):
+['CRR044594.fq.gz']  >  Soil2Hc.fq.gz
+
+Sample:  Soil2Hd
+Treatment: rename
+Number of Fastq files: 1
+Configuration: Number of pair1(s) = 0; Number of pair2(s) = 0; Number of single(s) = 1
+Renaming file(s):
+['CRR044595.fq.gz']  >  Soil2Hd.fq.gz
+
+Sample:  Soil2He
+Treatment: rename
+Number of Fastq files: 1
+Configuration: Number of pair1(s) = 0; Number of pair2(s) = 0; Number of single(s) = 1
+Renaming file(s):
+['CRR044596.fq.gz']  >  Soil2He.fq.gz
+
+Sample:  Soil2Hf
+Treatment: rename
+Number of Fastq files: 1
+Configuration: Number of pair1(s) = 0; Number of pair2(s) = 0; Number of single(s) = 1
+Renaming file(s):
+['CRR044597.fq.gz']  >  Soil2Hf.fq.gz
+
+Sample:  Soil2La
+Treatment: rename
+Number of Fastq files: 1
+Configuration: Number of pair1(s) = 0; Number of pair2(s) = 0; Number of single(s) = 1
+Renaming file(s):
+['CRR044598.fq.gz']  >  Soil2La.fq.gz
+
+Sample:  Soil2Lb
+Treatment: rename
+Number of Fastq files: 1
+Configuration: Number of pair1(s) = 0; Number of pair2(s) = 0; Number of single(s) = 1
+Renaming file(s):
+['CRR044599.fq.gz']  >  Soil2Lb.fq.gz
+
+Sample:  Soil2Lc
+Treatment: rename
+Number of Fastq files: 1
+Configuration: Number of pair1(s) = 0; Number of pair2(s) = 0; Number of single(s) = 1
+Renaming file(s):
+['CRR044600.fq.gz']  >  Soil2Lc.fq.gz
+
+Sample:  Soil2Ld
+Treatment: rename
+Number of Fastq files: 1
+Configuration: Number of pair1(s) = 0; Number of pair2(s) = 0; Number of single(s) = 1
+Renaming file(s):
+['CRR044601.fq.gz']  >  Soil2Ld.fq.gz
+
+Sample:  Soil2Le
+Treatment: rename
+Number of Fastq files: 1
+Configuration: Number of pair1(s) = 0; Number of pair2(s) = 0; Number of single(s) = 1
+Renaming file(s):
+['CRR044602.fq.gz']  >  Soil2Le.fq.gz
+
+Sample:  Soil2Lf
+Treatment: rename
+Number of Fastq files: 1
+Configuration: Number of pair1(s) = 0; Number of pair2(s) = 0; Number of single(s) = 1
+Renaming file(s):
+['CRR044603.fq.gz']  >  Soil2Lf.fq.gz
+
+Post-treatment Information:
+
+  o Number of Fastq files in Output Directory: 24
+
+Resulting files saved in:
+treated_files
+```
+
+As we can see, the program has treated the corresponding fast files. A total of 24 fastq files (24 SINGLE fastq files) have been treated, generating a final set of 24 fastq files (24 SINGLE fastq files). The resulting fastq files saved in the treated_files Output Directory correspond to the final fastq files for this dataset.
+
+## 3) Multidatasets Programs
+
+At this point we have managed to curate two independent datasets and would like to combine them in a safe way. To do so, the first step would be to prepare a dictionary of variables of interest and manually curate the metadata of our datasets based on it. For this purpose, we will use the [`variables_dictionary_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/variables_dictionary_example.tsv) test file. For further details about the structure of this file and the expected values for the different columns, see the [Check Metadata Values](https://github.com/tbcgit/omdctk/wiki/Check-Metadata-Values-Program) program documentation.
+
+Many times our columns of interest will have different names that we will have to manually unify on the basis of this dictionary. Likewise, we will also be interested in eliminating columns that are not relevant to our work. This has already been done previusly, and so we will directly use the [`curated_CRA001372_external_example_metadata_final.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/curated_CRA001372_external_example_metadata_final.tsv) and [`curated_PRJEB10949_ENA_example_metadata_final.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/curated_PRJEB10949_ENA_example_metadata_final.tsv) test files as an example.
+
+### 3.1) Concatenate Datasets Curated Metadata
+
+
+
+ 
+
+ 
