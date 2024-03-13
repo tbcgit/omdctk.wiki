@@ -35,12 +35,7 @@ The Variables Dictionary file must contain the following columns of interest for
 
 * **Allowed Values**. Indicates the set of allowed values for the provided variables. This column must be indicated as "allowed_values" in the table header. Valid options are the "any" string or a non-empty list formatted as a Python list. In case of using the range treatment the latter must be a numerical Python list [min,max] of length 2.
 
-For instance, see the [`variables_dictionary_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/variables_dictionary_example.tsv) test file, which contains the following information of interest:
-
-| variable | requiredness | class_type | uniqueness_within_variable | check_uniqueness_between_variables | variables_for_uniqueness_between | NAs_allowed | allowed_values_treatment | allowed_values |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ? | ? | ? | ? | ? | ? | ? | ? | ? |
-
+For instance, see the [`variables_dictionary_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/variables_dictionary_example.tsv) test file.
 
 **Input Elements:**
 | Input | Type | Description |
