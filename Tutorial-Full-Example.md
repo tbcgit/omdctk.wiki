@@ -1426,13 +1426,13 @@ Number of rows in Filtered Metadata Table: 24
 Saving results in file:
 /home/sapies/Desktop/Prueba_concat/Example/CRA001372/filtered_merged_CRA001372_main_metadata_example.tsv
 ```
-As we can see, the program has sequentially applied different filters to the Metadata Table. The resulting `filtered_merged_CRA001372_main_metadata_example.tsv` file is the one that will be used in the next workflow steps.
+As we can see, the program has sequentially applied different filters to the Metadata Table. After applying the previous filters, we see that there are 24 surviving soil samples. The resulting `filtered_merged_CRA001372_main_metadata_example.tsv` file is the one that will be used in the next workflow steps. 
 
 ### 2.2) Collection and Checking of Fastq Files
 
 #### 2.2.1) Download Fastqs
 
-Now, we download the associated available fastq files from GSA using the [Download Fastqs](https://github.com/tbcgit/omdctk/wiki/Download-Fastqs-Program) program in LINKS mode. We will have to previously generate a TXT file with the URLs from the "DownLoad Read file1" column from the `filtered_merged_CRA001372_main_metadata_example.tsv` file. This has already been done in the [`filtered_CRA001372_URLS_example.txt`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/filtered_CRA001372_URLS_example.txt) test file. We will also generate a directory called downloads that will be used as Output Directory.
+Now, we download the associated available fastq files from GSA using the [Download Fastqs](https://github.com/tbcgit/omdctk/wiki/Download-Fastqs-Program) program in LINKS mode. We will have to previously generate a TXT file with the URLs from the "DownLoad Read file1" column from the resulting file `filtered_merged_CRA001372_main_metadata_example.tsv`. This has already been done in the [`filtered_CRA001372_URLS_example.txt`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/filtered_CRA001372_URLS_example.txt) test file. We will also generate a directory called downloads that will be used as Output Directory.
 
 **Commands**:
 ```
