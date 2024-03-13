@@ -1097,7 +1097,7 @@ Saving results in file:
 /home/sapies/Desktop/Prueba_concat/Example/PRJEB10949/treated_filtered_merged_PRJEB10949_ENA_metadata.tsv
 ```
 
-Initially, the `filtered_merged_PRJEB10949_ENA_metadata.tsv` file presented 21 run accessions. After treatment, the resulting `treated_filtered_merged_PRJEB10949_ENA_metadata.tsv` file presents information about 12 samples. When combining information for a final sample name, if multiple different values are found, these will be separated by a semicolon (;), and the program will generate a warning report that should be used to check for possible metadata inconsistencies. In this particular case, no warnings were raised. For further details about the structure of this file, see the [Treat Metadata](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-ENA-Program) program documentation.     
+Initially, the `filtered_merged_PRJEB10949_ENA_metadata.tsv` file presented 21 run accessions. After treatment, the resulting `treated_filtered_merged_PRJEB10949_ENA_metadata.tsv` file presents information about 12 samples. When combining information for a final sample name, if multiple different values are found, these will be separated by a semicolon (;), and the program will generate a warning report that should be used to check for possible metadata inconsistencies. In this particular case, no warnings were raised. For further details about the structure of this file, see the [Treat Metadata](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-Program) program documentation.     
 
 #### 1.3.3) Treat Fastqs
 
@@ -1655,7 +1655,85 @@ Saving results in file:
 /home/sapies/Desktop/Prueba_concat/Example/CRA001372/raw_treatment_template_filtered_manifest_CRA001372_example.tsv
 ```
 
-
 The resulting `raw_treatment_template_filtered_manifest_CRA001372_example.tsv` file will be further curated so that it can be used by the next programs of the workflow, [Treat Metadata](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-Program) and [Treat Fastqs](https://github.com/tbcgit/omdctk/wiki/Treat-Fastqs-Program) programs. The three programs together can be used for the extra treatment of fastq files and associated metadata. 
 
 With respect to the treatment values, we will apply the copy mode to the Soil1 samples and rename mode to the Soil2 samples. Thus generating the final [`treatment_template_filtered_CRA001372_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/treatment_template_filtered_CRA001372_example.tsv) test file that will be used for the remaining treatment steps. 
+
+#### 2.3.2) Treat Metadata
+
+Now, we will use the [Treat Metadata](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-Program) program in Generic mode to combine and treat the metadata associated with the fastq files based on the treatment information provided by the final [`treatment_template_filtered_CRA001372_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/treatment_template_filtered_CRA001372_example.tsv) test file.
+
+**Command**:
+```
+treat_metadata -s Generic -t treatment_template_filtered_CRA001372_example.tsv -m filtered_merged_CRA001372_main_metadata_example.tsv -p '.fq.gz' -r1 '_1.fq.gz' -r2 '_2.fq.gz'
+```
+**Output**:
+```
+################################################################
+##                                                            ##
+##    ___  __  __ ___      ___              _   _             ##
+##   / _ \|  \/  |   \    / __|  _ _ _ __ _| |_(_)___ _ _     ##
+##   |(_)|| |\/| | |) |   |(_| || | '_/ _` |  _| / _ \ ' \    ##
+##   \___/|_|  |_|___/    \___\_,_|_| \__,_|\__|_\___/_||_|   ##
+##                 _____         _ _   _ _                    ##
+##                |_   _|__  ___| | |_(_) |_                  ##
+##                  | |/ _ \/ _ \ | / / |  _|                 ##
+##                  |_|\___/\___/_|_\_\_|\__|                 ##
+##                                                            ##
+##   treat_metadata.py                                        ##
+##    * v1.1.0 - 12 Mar 2024 *                                ##
+##                                                            ##
+################################################################
+
+Program Parameters:
+┌────────────────────────────┬─────────────────────────────────────────────────────┐
+│ Argument                   │ Value                                               │
+├────────────────────────────┼─────────────────────────────────────────────────────┤
+│ metadata_table             │ filtered_merged_CRA001372_main_metadata_example.tsv │
+│ treatment_template         │ treatment_template_filtered_CRA001372_example.tsv   │
+│ mode                       │ Generic                                             │
+│ ena_download_column        │                                                     │
+│ generic_common_column_mt   │ sample_id                                           │
+│ generic_common_column_tt   │ sample_name                                         │
+│ extra_no_warning_columns   │                                                     │
+│ sample_name_sep            │ _                                                   │
+│ sample_name_sep_appearance │ 1                                                   │
+│ fastq_pattern              │ .fq.gz                                              │
+│ r1_pattern                 │ _1.fq.gz                                            │
+│ r2_pattern                 │ _2.fq.gz                                            │
+│ output_directory           │                                                     │
+│ plain_text                 │ False                                               │
+└────────────────────────────┴─────────────────────────────────────────────────────┘
+
+Loading Files:
+
+Treatment Template file:
+treatment_template_filtered_CRA001372_example.tsv
+
+Metadata Table file:
+filtered_merged_CRA001372_main_metadata_example.tsv
+
+Unique values:
+  o Treatment Template Column [sample_name] (total unique values): 24
+  o Metadata Column [sample_id] (total unique values): 24
+
+All unique values are common between the columns provided!
+
+Pre-treatment Information:
+
+  o Number of Samples in Treatment Template: 24
+  o Number of Rows in the Original Metadata Table: 24
+
+Treat Metadata:
+
+Treating metadata ...
+
+Post-treatment Information:
+
+  o Number of Rows in the Treated Metadata Table: 24
+
+Saving results in file:
+/home/sapies/Desktop/Prueba_concat/Example/CRA001372/treated_filtered_merged_CRA001372_main_metadata_example.tsv
+```
+
+Initially, the `filtered_merged_CRA001372_main_metadata_example.tsv` file presented 24 elements. After treatment, the resulting `treated_filtered_merged_CRA001372_main_metadata_example.tsv` file still presents information about 24 samples. When combining information for a final sample name, if multiple different values are found, these will be separated by a semicolon (;), and the program will generate a warning report that should be used to check for possible metadata inconsistencies. In this particular case, no warnings were raised. For further details about the structure of this file, see the [Treat Metadata](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-Program) program documentation.  
