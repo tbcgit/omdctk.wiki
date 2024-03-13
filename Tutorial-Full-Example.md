@@ -1661,7 +1661,7 @@ With respect to the treatment values, we will apply the copy mode to the Soil1 s
 
 #### 2.3.2) Treat Metadata
 
-Now, we will use the [Treat Metadata](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-Program) program in Generic mode to combine and treat the metadata associated with the fastq files based on the treatment information provided by the final [`treatment_template_filtered_CRA001372_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/treatment_template_filtered_CRA001372_example.tsv) test file.
+Now, we will use the [Treat Metadata](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-Program) program in Generic mode to combine and treat the metadata based on the treatment information provided by the final [`treatment_template_filtered_CRA001372_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/treatment_template_filtered_CRA001372_example.tsv) test file.
 
 **Command**:
 ```
@@ -1736,7 +1736,7 @@ Saving results in file:
 /home/sapies/Desktop/Prueba_concat/Example/CRA001372/treated_filtered_merged_CRA001372_main_metadata_example.tsv
 ```
 
-Initially, the `filtered_merged_CRA001372_main_metadata_example.tsv` file presented 24 elements. After treatment, the resulting `treated_filtered_merged_CRA001372_main_metadata_example.tsv` file still presents information about 24 samples. When combining information for a final sample name, if multiple different values are found, these will be separated by a semicolon (;), and the program will generate a warning report that should be used to check for possible metadata inconsistencies. In this particular case, no warnings were raised. For further details about the structure of this file, see the [Treat Metadata](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-Program) program documentation.
+Initially, the `filtered_merged_CRA001372_main_metadata_example.tsv` file presented 24 elements. After treatment, the resulting `treated_filtered_merged_CRA001372_main_metadata_example.tsv` file still presents information about 24 samples since we only changed the names of some files. When combining information for a final sample name, if multiple different values are found, these will be separated by a semicolon (;), and the program will generate a warning report that should be used to check for possible metadata inconsistencies. In this particular case, no warnings were raised. For further details about the structure of this file, see the [Treat Metadata](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-Program) program documentation.
 
 #### 2.3.3) Treat Fastqs
 
@@ -1973,9 +1973,9 @@ As we can see, the program has treated the corresponding fast files. A total of 
 
 ## 3) Multidatasets Programs
 
-At this point we have managed to curate two independent datasets and would like to combine them in a safe way. To do so, the first step would be to prepare a dictionary of variables of interest and manually curate the metadata of our datasets based on it. For this purpose, we will use the [`variables_dictionary_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/variables_dictionary_example.tsv) test file. For further details about the structure of this file and the expected values for the different columns, see the [Check Metadata Values](https://github.com/tbcgit/omdctk/wiki/Check-Metadata-Values-Program) program documentation.
+At this point we have managed to curate two independent datasets and we would like to combine them in a safe way. To do so, the first step would be to prepare a dictionary of variables of interest and manually curate the metadata of our datasets based on it. For this purpose, we will use the [`variables_dictionary_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/variables_dictionary_example.tsv) test file. For further details about the structure of this file and the expected values for the different columns, see the [Check Metadata Values](https://github.com/tbcgit/omdctk/wiki/Check-Metadata-Values-Program) program documentation.
 
-Many times our columns of interest will have different names that we will have to manually unify on the basis of this dictionary. Likewise, we will also be interested in eliminating columns that are not relevant to our work. This has already been done previusly, and so we will directly use the [`curated_CRA001372_external_example_metadata_final.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/curated_CRA001372_external_example_metadata_final.tsv) and [`curated_PRJEB10949_ENA_example_metadata_final.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/curated_PRJEB10949_ENA_example_metadata_final.tsv) test files as an example.
+Many times our columns of interest will have different names that we will have to manually unify on the basis of this dictionary. Likewise, we will also be interested in eliminating columns that are not relevant to our work (absent in our variables dictionary). This has already been done previusly, and so we will directly use the [`curated_CRA001372_external_example_metadata_final.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/curated_CRA001372_external_example_metadata_final.tsv) and [`curated_PRJEB10949_ENA_example_metadata_final.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/curated_PRJEB10949_ENA_example_metadata_final.tsv) test files as an example.
 
 ### 3.1) Concatenate Curated Metadata Datasets
 
@@ -2385,4 +2385,4 @@ Okey! Indicated as check no! Skipping check uniqueness between variables for geo
 - Values Allowed: any
 Okey! Allowed values treatment "any" and NAs are allowed! Skipping check!
 ```
-As we can see, the programme has carried out the relevant checks for each of the corresponding variables. In this particular case, no warnings were raised indicating that all metadata values are within our permitted values based on the information of the Variables Dictionary. For further details about the available checks see the [Check Metadata Values](https://github.com/tbcgit/omdctk/wiki/Check-Metadata-Values-Program) program documentation. 
+As we can see, the program has carried out the relevant checks for each of the corresponding variables. In this particular case, no warnings were raised indicating that all metadata values are within our permitted values based on the information of the Variables Dictionary. Thus, we have gained some useful knowledge about this dataset, and we can proceed knowing that our metadata is ready to use and within the expected values. For further details about the available checks see the [Check Metadata Values](https://github.com/tbcgit/omdctk/wiki/Check-Metadata-Values-Program) program documentation. 
