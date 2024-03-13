@@ -1024,7 +1024,7 @@ Saving results in file:
 
 The resulting `raw_treatment_template_filtered_merged_PRJEB10949_ENA_metadata.tsv` file will be further curated so that it can be used by the next programs of the workflow, [Treat Metadata](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-Program) and [Treat Fastqs](https://github.com/tbcgit/omdctk/wiki/Treat-Fastqs-Program) programs. The three programs together can be used for the extra treatment of fastq files and associated metadata. 
 
-After examining the candidate columns provided by the program, we selected the column named "sample_column" as the sample_name column. With respect to the treatment values, we will apply the copy mode to the surviving Liver samples (Liver-1, Liver-2, Liver-3), the merge mode to the surviving MAT samples (MAT-1, MAT-2, MAT-3), and merge mode to the surviving Ileum samples (Ileum-1, Ileum-2, Ileum-3, Ileum-4, Ileum-5, Ileum-6). Thus generating the final [`treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv) test file that will be used for the remaining treatment steps.    
+After examining the candidate columns provided by the program, we selected the column named "sample_column" as the sample_name column. With respect to the treatment values, we will apply the copy mode to the surviving Liver samples (Liver-1, Liver-2, Liver-3), the rename mode to the surviving MAT samples (MAT-1, MAT-2, MAT-3), and merge mode to the surviving Ileum samples (Ileum-1, Ileum-2, Ileum-3, Ileum-4, Ileum-5, Ileum-6). Thus generating the final [`treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/treatment_template_filtered_PRJEB10949_merged_metadata_example.tsv) test file that will be used for the remaining treatment steps.    
 
 #### 1.3.2) Treat Metadata
 
@@ -1589,3 +1589,73 @@ Let's explore the fastqs checking results:
 * **Fastqs' Checks**. The following relevant checks for the downloaded fastq files have been performed: 1) All the expected fastq files from the Manifest Table are in the provided fastqs directory; 2) There are no extra fastq files in the provided directory; 3) All fastq files in the provided directory have a unique sample_name match with the Manifest Table; 4) All unique values between the common columns provided for the Metadata and Manifest Tables are common; 5) All MD5s present in the Manifest Table match the MD5s calculated for their corresponding fastq files (optional check). 
 
 In this particular case, there were no warning elements to further curate after the checking process. However, we have gained some useful knowledge about this dataset, and we can proceed with the next workflow steps.
+
+### 2.3) Further Treatment of Metadata and Fastq Files
+
+In this particular dataset, we will use a simple treatment of fastq files (copy, rename) and combine the associated metadata.
+
+#### 2.3.1) Make Raw Treatment Template
+
+First, we will generate a raw treatment template using the [Make Treatment Template](https://github.com/tbcgit/omdctk/wiki/Make-Treatment-Template-Program) program in Generic mode. 
+
+**Command**:
+```
+make_treatment_template -s Generic -i filtered_manifest_CRA001372_example.tsv -d downloads -p '.fq.gz' -r1 '_1.fq.gz' -r2 '_2.fq.gz'
+```
+**Output**:
+```
+################################################################
+##                                                            ##
+##    ___  __  __ ___      ___              _   _             ##
+##   / _ \|  \/  |   \    / __|  _ _ _ __ _| |_(_)___ _ _     ##
+##   |(_)|| |\/| | |) |   |(_| || | '_/ _` |  _| / _ \ ' \    ##
+##   \___/|_|  |_|___/    \___\_,_|_| \__,_|\__|_\___/_||_|   ##
+##                 _____         _ _   _ _                    ##
+##                |_   _|__  ___| | |_(_) |_                  ##
+##                  | |/ _ \/ _ \ | / / |  _|                 ##
+##                  |_|\___/\___/_|_\_\_|\__|                 ##
+##                                                            ##
+##   make_treatment_template.py                               ##
+##    * v1.1.0 - 12 Mar 2024 *                                ##
+##                                                            ##
+################################################################
+
+Program Parameters:
+┌──────────────────────┬─────────────────────────────────────────┐
+│ Argument             │ Value                                   │
+├──────────────────────┼─────────────────────────────────────────┤
+│ input_file           │ filtered_manifest_CRA001372_example.tsv │
+│ fastqs_directory     │ downloads                               │
+│ mode                 │ Generic                                 │
+│ ena_download_column  │                                         │
+│ fastq_pattern        │ .fq.gz                                  │
+│ r1_pattern           │ _1.fq.gz                                │
+│ r2_pattern           │ _2.fq.gz                                │
+│ extra_sample_columns │                                         │
+│ output_directory     │                                         │
+│ plain_text           │ False                                   │
+└──────────────────────┴─────────────────────────────────────────┘
+
+Loading File:
+
+Manifest Table file:
+filtered_manifest_CRA001372_example.tsv
+
+Main Information:
+
+1) Number of Fastq files in the provided Manifest Table: 24
+
+2) Number of unique samples for "sample_name" column in Manifest Table: 24
+
+3) Number of Fastq files in the provided Fastqs Directory: 24
+
+Creating Raw Treatment Template:
+
+Saving results in file:
+/home/sapies/Desktop/Prueba_concat/Example/CRA001372/raw_treatment_template_filtered_manifest_CRA001372_example.tsv
+```
+
+
+The resulting `raw_treatment_template_filtered_manifest_CRA001372_example.tsv` file will be further curated so that it can be used by the next programs of the workflow, [Treat Metadata](https://github.com/tbcgit/omdctk/wiki/Treat-Metadata-Program) and [Treat Fastqs](https://github.com/tbcgit/omdctk/wiki/Treat-Fastqs-Program) programs. The three programs together can be used for the extra treatment of fastq files and associated metadata. 
+
+With respect to the treatment values, we will apply the copy mode to the Soil1 samples and rename mode to the Soil2 samples. Thus generating the final [`treatment_template_filtered_CRA001372_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/treatment_template_filtered_CRA001372_example.tsv) test file that will be used for the remaining treatment steps. 
