@@ -14,12 +14,7 @@ The Variables Dictionary file must contain at least two columns of interest for 
 
 * **Requiredness**.  Indicates the requiredness nature of the provided variables. This column must be indicated as "requiredness" in the table header. Valid options are "required" (a variable that must always be present and cannot contain NAs) or "optional" (a variable that could be not present). The program will verify that all required variables are present in the curated metadata tables before performing any concatenation.
 
-For instance, see the [`variables_dictionary_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/variables_dictionary_example.tsv) test file, which contains the following information of interest:
-
-| variable | requiredness | 
-| --- | --- | 
-| ? | ? | 
-
+For instance, see the [`variables_dictionary_example.tsv`](https://github.com/tbcgit/omdctk/blob/main/src/omdctk/test_info/variables_dictionary_example.tsv) test file.
 
 **Input Elements:**
 | Input | Type | Description |
