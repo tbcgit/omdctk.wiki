@@ -1,6 +1,6 @@
 ## Description
 
-The **Download Fastqs** program allows downloading the associated fastq files from an ENA study project based on the information of the provided Metadata Table using the parfive package (https://pypi.org/project/parfive/). This program corresponds to the **Main Programs group**. 
+The **Download Fastqs** program allows downloading the associated fastq files from an ENA study project based on the information of the provided Metadata Table using the parfive package (https://pypi.org/project/parfive/). This program corresponds to the **Collection Programs group**. 
 
 There are two execution modes available:
 
