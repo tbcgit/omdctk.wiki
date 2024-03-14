@@ -1,6 +1,6 @@
 ## Description
 
-The **Check Metadata ENA** program enables the carry out of the main analysis and checks related to the metadata tables generated at different points of the workflow. This program corresponds to the **Control Check Programs group**, <u>which means that it will not generate output files, but rather only information through the command terminal (stdout)<u>.
+The **Check Metadata ENA** program enables the carry out of the main analysis and checks related to the metadata tables generated at different points of the workflow. Exclusive for ENA Dataset Workflow. This program corresponds to the **Control Check Programs group**, <u>which means that it will not generate output files, but rather only information through the command terminal (stdout)<u>.
 
 The analyses are divided into four main parts:
 
