@@ -14,9 +14,9 @@ OMD Curation Toolkit is an open source omics dataset curation package implemente
 
 Most of the time when we work with a public study project, we will find that there is little or no metadata available. In these case scenario, we will need to survey the original publication. In particular, the most relevant sections will be "Materials and Methods" (where a description of the datasets is usually provided) and "Supplementary Information" (where we can usually find tables of associated metadata, tables of quality control of the files, etc.). Nevertheless, exploring the original publication is always useful  as it provides the necessary context for subsequent work. Furthermore, it is also worthwhile to be aware of the following [Considerations for Curating Metadata in Public Datasets](https://github.com/tbcgit/omdctk/wiki/Considerations-for-Curating-Metadata-in-Public-Datasets).
 
-### B) Main Programs
+### B) Collection Programs
 
-These programs correspond to the basic workflow steps that allow us to obtain the metadata and fastq files associated to our dataset of interest. The following programs correspond to the Main Programs group:
+These programs correspond to the basic workflow steps that allow us to obtain the metadata and fastq files associated to our dataset of interest. The following programs correspond to the Collection Programs group:
 * [Download Metadata ENA](https://github.com/tbcgit/omdctk/wiki/Download-Metadata-ENA-Program) (Exclusive for ENA Dataset Workflow) 
 * [Download Fastqs](https://github.com/tbcgit/omdctk/wiki/Download-Fastqs-Program)
 
