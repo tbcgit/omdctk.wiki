@@ -4,7 +4,7 @@ Omics Dataset Curation Toolkit (**OMD Curation Toolkit**) is a suite of programs
 
 ## Implementation
 
-OMD Curation Toolkit is an open source omics dataset curation package implemented entirely in Python3 (>=3.10). The core functionality depends mainly on standard Python libraries, whereas other aesthetics options (_termcolor_ and _tabulate_ libraries) and functionalities (_pandas_, _mg-toolkit_ and _parfive_ libraries) are carried out by third-party open source Python libraries. OMD Curation Toolkit is implemented in a workflow fashion in which each program corresponds to a different curation step. Furthermore, it is single dataset oriented, meaning that it is intended to be run for each dataset independently, except for the Multidatasets Programs ([Concat Datasets](https://github.com/tbcgit/omdctk/wiki/Concat-Datasets-Program) and [Check Metadata Values](https://github.com/tbcgit/omdctk/wiki/Check-Metadata-Values-Program)).       
+OMD Curation Toolkit is an open source omics dataset curation package implemented entirely in Python3 (>=3.10). The core functionality depends mainly on standard Python libraries, whereas other aesthetics options (_termcolor_ and _tabulate_ libraries) and functionalities (_pandas_, _mg-toolkit_ and _parfive_ libraries) are carried out by third-party open source Python libraries. OMD Curation Toolkit is implemented in a workflow fashion in which each program corresponds to a different curation step.      
 
 ## Workflow and Programs included in OMD Curation Toolkit
 
