@@ -74,5 +74,9 @@ concat_datasets -i datasets_directory -d variables_dictionary_example.tsv -o Exa
 ```
 concat_datasets -i datasets_directory -d variables_dictionary_example.tsv -op meta-example 
 ```
+* Concatenate final metadata files with different pattern: 
+```
+concat_datasets -i datasets_directory -d variables_dictionary_example.tsv -p "_def.tsv"
+```
 
 To see a full and detailed example of dataset curation, see the [Tutorial Full Example](https://github.com/tbcgit/omdctk/wiki/Tutorial-Full-Example) page.
