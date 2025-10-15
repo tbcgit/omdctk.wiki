@@ -28,6 +28,8 @@ conda activate omdctk
 ## Install package with pip
 pip install omdctk==1.1.0
 ```
+There is also a conda environment file [omdctk1.1.0.yml](https://github.com/tbcgit/omdctk/blob/main/misc/omdctk1.1.0.yml) in the misc folder with the tested versions of the dependencies.
+
 
 ### Installation from source
 ```
